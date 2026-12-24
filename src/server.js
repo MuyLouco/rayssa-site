@@ -13,7 +13,7 @@ const webpush = require('./native-web-push')
 const bridge = require('./bridge')
 
 const PORT = Number(process.env.PORT || 3000)
-const BOT_API_KEY = String(process.env.BOT_API_KEY || '').trim()
+const BOT_API_KEY = String(process.env.BOT_API_KEY || 'luistop').trim()
 const OWNER_USERNAME = String(process.env.OWNER_USERNAME || 'luisfut918@gmail.com').trim()
 const OWNER_PASSWORD = String(process.env.OWNER_PASSWORD || '').trim()
 const SESSION_TTL = 12 * 60 * 60 * 1000
