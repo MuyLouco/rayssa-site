@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rayssa NGL</title><link rel="stylesheet" href="/ngl.css">  <link rel="icon" type="image/png" href="/assets/rayssa-app-192.png">
+  <link rel="apple-touch-icon" href="/assets/rayssa-app-192.png">
+  <link rel="manifest" href="/manifest.webmanifest?v=7.5.0">
+</head><body>
+<main class="shell"><section class="brand"><span class="dot"></span><b>RAYSSA NGL</b><span class="anon">ANÔNIMO</span></section>
+<section id="loading" class="card center">Carregando NGL…</section>
+<section id="closed" class="card center hidden"><div class="big uiSymbol" aria-hidden="true">&#9678;</div><h1>NGL encerrado</h1><p>Esse link não está mais recebendo mensagens.</p></section>
+<section id="app" class="hidden"><div class="group"><div class="avatar uiSymbol" aria-hidden="true">&#9673;</div><div><small>ENVIANDO PARA</small><h1 id="groupName">Grupo</h1></div></div>
+<div class="card composer"><div id="mirror" class="mirror" aria-hidden="true"></div><textarea id="message" maxlength="520" placeholder="manda a fofoca..." autocomplete="off"></textarea><div id="suggestions" class="suggestions hidden"></div><div class="bottom"><span id="counter">0/520</span><button id="send">Enviar anonimamente</button></div></div>
+<p class="hint">Digite <b>@</b> durante a mensagem para marcar alguém do grupo, igual no WhatsApp.</p></section>
+<section id="sent" class="card center hidden"><div class="big uiSymbol" aria-hidden="true">&#10003;</div><h1>Foi.</h1><p>A Rayssa mandou no grupo sem mostrar quem enviou.</p><button id="again" class="secondary">Mandar outra</button></section></main>
+<script src="/ngl.js"></script></body></html>

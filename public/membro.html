@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07080c">
+  <title>Área do membro · Rayssa MD</title>
+  <link rel="stylesheet" href="/styles.css?v=9.0.0">
+  <link rel="icon" type="image/png" href="/assets/rayssa-app-192.png">
+  <link rel="apple-touch-icon" href="/assets/rayssa-app-192.png">
+  <link rel="manifest" href="/manifest.webmanifest?v=7.8.0">
+</head>
+<body class="memberV3 memberV52">
+<header class="memberTop">
+  <div class="memberTopInner">
+    <button class="rsBackButton" id="memberBack" data-back-target="/inicio.html" type="button" aria-label="Voltar"><i></i></button>
+    <a class="rsLogo memberLogo" href="/inicio.html"><span class="rsLogoMark"><span>R</span></span><span class="rsLogoType">RAYSSA <b>MD</b></span></a>
+    <div class="memberTopActions">
+      <span class="memberTopLabel">MEMBRO</span>
+      <div class="notificationWrap"><button class="notificationBell" id="notificationBell" type="button" aria-label="Notificações"><svg class="notificationBellIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.2a5.5 5.5 0 0 1 11 0v2.7c0 2.3.8 3.6 1.9 4.8H4.6c1.1-1.2 1.9-2.5 1.9-4.8V9.2Z"/><path d="M9.7 19.1c.6.9 1.4 1.4 2.3 1.4s1.7-.5 2.3-1.4"/></svg><b id="notificationCount" hidden></b></button><section class="notificationPanel" id="notificationPanel"><div class="notificationPanelHead"><div><small>CENTRAL</small><b>Notificações</b><span id="notificationPanelMeta">Carregando...</span></div><button id="markNotificationsRead" type="button" hidden>Marcar lidas</button></div><div class="notificationList" id="notificationList"></div><a class="notificationPanelAll" href="/membro.html#notificacoes">Abrir central de notificações <span>›</span></a></section></div>
+    </div>
+  </div>
+</header>
+
+<main class="memberShell memberAppShell">
+  <section class="memberIntro memberIntroCompact">
+    <span>CONTA RAYSSA</span>
+    <h1 id="memberPageTitle">Meu perfil.</h1>
+    <p id="memberPageSubtitle">Dados da conta e assinatura da Rayssa.</p>
+  </section>
+
+  <nav class="memberTabs memberRouteTabs" aria-label="Navegação da área do membro">
+    <a href="#perfil" data-member-route="perfil">Perfil</a>
+    <a href="#carteira" data-member-route="carteira">Carteira</a>
+    <a href="#loja" data-member-route="loja">Loja</a>
+    <a href="#assinaturas" data-member-route="assinaturas">Assinaturas</a>
+    <a href="#pagamentos" data-member-route="pagamentos">Pagamentos</a>
+    <a href="#notificacoes" data-member-route="notificacoes">Notificações</a>
+    <a href="#conta" data-member-route="conta">Configurações</a>
+  </nav>
+
+  <div class="memberRouteStage">
+    <section class="memberSection memberRoutePage" data-member-page="perfil">
+      <div class="memberSectionHead"><span>01 / PERFIL</span><h2>Minha conta</h2></div>
+      <div class="memberProfileGrid">
+        <article class="memberProfileMain"><div class="memberAvatarWrap"><button class="memberAvatar memberAvatarButton" id="memberAvatar" type="button" aria-label="Alterar foto de perfil">R</button><button class="memberAvatarEdit" id="memberAvatarEdit" type="button" aria-label="Alterar foto de perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5V20h3.5L18 9.5 14.5 6z"/><path d="m13.5 7 3.5 3.5"/></svg></button><input id="memberAvatarInput" type="file" accept="image/*" hidden></div><div class="memberProfileIdentity"><small>MEMBRO</small><h3 id="memberIdentity">Carregando conta...</h3><p id="memberEmail">Verificando acesso.</p><div class="memberProfileActions"><button class="memberInlineEditBtn" id="memberNameEdit" type="button">Editar nome</button><span id="memberAvatarStatus" role="status" aria-live="polite"></span></div><form class="memberInlineNameForm" id="memberInlineNameForm" hidden><label for="memberInlineNameInput">NOME</label><div><input id="memberInlineNameInput" maxlength="60" autocomplete="name"><button type="submit">Salvar</button><button class="ghost" id="memberInlineNameCancel" type="button">Cancelar</button></div><small id="memberInlineNameStatus" role="status" aria-live="polite"></small></form></div></article>
+        <article class="memberData" id="profileRent" hidden><small>ALUGUEL</small><strong></strong><span></span></article>
+        <article class="memberData" id="profileGroup" hidden><small>GRUPO</small><strong></strong><span></span></article>
+        <article class="memberData" id="profileExpiry" hidden><small>VENCIMENTO</small><strong></strong><span></span></article>
+      </div>
+    </section>
+
+    <section class="memberSection memberRoutePage" data-member-page="carteira">
+      <div class="memberSectionHead"><span>02 / CARTEIRA</span><h2>Saldo</h2><p>Saldo, recargas e movimentações da sua conta.</p></div>
+      <div class="walletPanel walletLive"><div><small>SALDO DISPONÍVEL</small><strong id="walletBalance">—</strong><p>Use seu saldo para comprar planos direto na loja.</p></div><div class="walletActions"><button type="button" class="walletAdd" id="walletAdd">Adicionar saldo</button><button type="button" id="walletRefresh">Atualizar</button></div></div><div class="walletHistoryHead" id="walletHistoryHead" hidden><span>MOVIMENTAÇÕES</span><b>Histórico da carteira</b></div><div class="walletHistory" id="walletHistory" hidden></div>
+    </section>
+
+    <section class="memberSection memberRoutePage" data-member-page="loja">
+      <div class="memberSectionHead"><span>03 / LOJA</span><h2>Planos da Rayssa</h2><p>Valores carregados diretamente da configuração de aluguéis da Rayssa.</p></div>
+      <div class="storeSyncLine"><span class="storeSyncDot" id="storeSyncDot"></span><b id="storeSyncText">Carregando planos…</b><button id="reloadPlans" type="button">Atualizar</button></div><div class="storeVerifyGate" id="storeVerifyGate" hidden><div><small>WHATSAPP NECESSÁRIO</small><b>Verifique seu número para comprar</b><p>A loja usa o WhatsApp verificado da sua conta automaticamente.</p></div><button type="button" id="storeVerifyBtn">Verificar WhatsApp</button></div>
+      <div class="storeGrid storePlansGrid" id="memberPlans"><article class="storePlanSkeleton"></article><article class="storePlanSkeleton"></article><article class="storePlanSkeleton"></article></div>
+      <div class="vipStoreHead"><div><small>VIP RAYSSA</small><h3>Mais recursos para você e seu grupo</h3><p>O VIP usa o saldo da sua carteira e pode ser renovado a qualquer momento.</p></div><div class="vipStoreSwitch"><button type="button" class="active" data-vip-kind="user">VIP pessoal</button><button type="button" data-vip-kind="group">VIP do grupo</button></div></div>
+      <div class="vipGroupPicker" id="vipGroupPicker" hidden><label>GRUPO<select id="vipGroupSelect"></select></label></div>
+      <div class="storeGrid vipPlansGrid" id="vipPlans"><article class="storePlanSkeleton"></article><article class="storePlanSkeleton"></article></div>
+      <div class="storePaymentNote"><div class="storePaymentMark">MP</div><div><small>CHECKOUT</small><b>Mercado Pago</b><p>Pagamento PIX integrado ao fluxo da Rayssa. A aprovação e a ativação continuam pelo próprio site.</p></div><span>ATIVO</span></div>
+    </section>
+
+    <section class="memberSection memberRoutePage" data-member-page="assinaturas">
+      <div class="memberSectionHead"><span>04 / ASSINATURAS</span><h2>Suas assinaturas</h2><p>Gerencie grupos, validade e VIP sem precisar falar com o suporte.</p></div>
+      <div class="subscriptionHero" id="subscriptionVipHero" hidden></div>
+      <div class="subscriptionList" id="subscriptionList"><div class="storePlanSkeleton"></div></div>
+    </section>
+
+    <section class="memberSection memberRoutePage" data-member-page="pagamentos">
+      <div class="memberSectionHead"><span>05 / PAGAMENTOS</span><h2>Pagamentos</h2><p>Vencimentos, confirmações e histórico da conta.</p></div>
+      <div class="paymentPanel" id="paymentSummary" hidden><div id="paymentNextBlock"><small>PRÓXIMO VENCIMENTO</small><strong id="paymentNextExpiry"></strong><span id="paymentNextMeta"></span></div><div id="paymentLastBlock"><small>ÚLTIMO PAGAMENTO</small><strong id="paymentLastValue"></strong><span id="paymentLastMeta"></span></div></div><div class="paymentHistoryHead" id="paymentHistoryHead" hidden><span>HISTÓRICO</span><b>Movimentações recentes</b></div><div class="paymentHistory" id="paymentHistory" hidden></div>
+    </section>
+
+
+    <section class="memberSection memberRoutePage" data-member-page="notificacoes">
+      <div class="memberSectionHead"><span>06 / NOTIFICAÇÕES</span><h2>Notificações</h2><p>Avisos da Rayssa, pagamentos e vencimentos em um só lugar.</p></div>
+      <div class="memberNotificationBox"><div class="pushState"><span class="pushStateDot"></span><div><small>NOTIFICAÇÕES NO CELULAR</small><b id="memberPushStateText">Não ativadas</b><p id="memberPushStateNote">Receba avisos mesmo com o site fechado.</p></div></div><div class="memberPushActions"><button id="memberEnablePush" type="button">Ativar notificações</button><button id="memberTestPush" type="button" class="memberTestPush">Testar</button></div></div><div class="notificationCenterToolbar"><div class="notificationFilters"><button type="button" class="active" data-notify-filter="all">Todas</button><button type="button" data-notify-filter="unread">Não lidas</button></div><button id="memberMarkAllRead" type="button">Marcar todas como lidas</button></div>
+      <div class="notificationList memberNotificationList" id="memberNotificationList"></div>
+    </section>
+
+    <section class="memberSection memberRoutePage" data-member-page="conta">
+      <div class="memberSectionHead"><span>07 / CONTA</span><h2>Configurações</h2><p>Acesso, vínculo da conta e preferências.</p></div>
+      <div class="accountRows accountSummary"><div><span>Login</span><b id="accountLoginMethod">Conta Rayssa</b></div><div><span>E-mail</span><b id="accountEmail">—</b></div><div><span>Sessão</span><b>Ativa neste dispositivo</b></div></div>
+      <div class="memberSettingsBlock"><div class="memberSettingsHead"><small>PREFERÊNCIAS</small><b>Escolha como a Rayssa fala com você</b></div><label class="settingToggle"><div><b>Notificações no celular</b><small>Permite avisos push neste dispositivo.</small></div><input type="checkbox" id="settingPush"><i></i></label><label class="settingToggle"><div><b>Aluguel e vencimento</b><small>Avisos de renovação e prazo do seu grupo.</small></div><input type="checkbox" id="settingRent"><i></i></label><label class="settingToggle"><div><b>Pagamentos</b><small>Confirmações e atualizações financeiras.</small></div><input type="checkbox" id="settingPayments"><i></i></label><label class="settingToggle"><div><b>Novidades da Rayssa</b><small>Avisos gerais enviados pela equipe.</small></div><input type="checkbox" id="settingGeneral"><i></i></label><label class="settingToggle"><div><b>Reduzir animações</b><small>Deixa a interface mais discreta neste acesso.</small></div><input type="checkbox" id="settingMotion"><i></i></label><small class="memberSettingsStatus" id="memberSettingsStatus"></small></div>
+      <a class="memberSupportShortcut" href="/suporte.html"><span>SUPORTE</span><div><b>Precisa de ajuda?</b><small>Fale direto com o atendimento da Rayssa.</small></div><i></i></a><form class="accountForm" id="accountForm"><label><span>NOME</span><input id="accountNameInput" maxlength="60" autocomplete="name"></label><label><span>WHATSAPP CADASTRADO</span><input id="accountWhatsappInput" inputmode="tel" autocomplete="tel" placeholder="55 11 99999-9999"></label><button type="submit">Salvar dados</button><small id="accountSaveStatus"></small></form><button class="memberLogout" id="memberLogout" type="button">Sair da conta</button>
+    </section>
+  </div>
+</main>
+<div class="pushPrompt" id="pushPrompt"><button id="closePushPrompt" type="button" aria-label="Fechar">×</button><small>NOTIFICAÇÕES</small><b>Receba avisos da Rayssa.</b><p>Pagamento aprovado, ativação, renovação e vencimento direto no celular.</p><button id="enablePush" type="button">Permitir notificações</button></div>
+<script src="/membro.js?v=9.0.0" defer></script><script src="/notifications.js?v=7.8.0" defer></script>
+
+<dialog class="checkoutDialog walletDialog" id="walletTopupDialog">
+  <form method="dialog" class="checkoutCard">
+    <button class="checkoutClose" value="cancel" aria-label="Fechar">×</button>
+    <div id="walletTopupChoose"><small>CARTEIRA RAYSSA</small><h2>Adicionar saldo</h2><p class="dialogLead">Escolha o valor. O crédito entra automaticamente após a confirmação do PIX.</p><div class="walletQuickValues"><button type="button" data-wallet-value="10">R$ 10</button><button type="button" data-wallet-value="20">R$ 20</button><button type="button" data-wallet-value="50">R$ 50</button><button type="button" data-wallet-value="100">R$ 100</button></div><label>VALOR<input id="walletTopupAmount" inputmode="decimal" placeholder="R$ 20,00"></label><button class="checkoutPrimary" id="walletTopupGenerate" type="button">Gerar PIX</button><p class="checkoutStatus" id="walletTopupError"></p></div>
+    <div id="walletTopupPix" hidden><small>RECARGA VIA PIX</small><h2>Finalize no seu banco</h2><img id="walletTopupQr" class="checkoutQr" alt="QR Code PIX"><textarea id="walletTopupCopy" readonly></textarea><button class="checkoutPrimary" id="walletTopupCopyBtn" type="button">Copiar PIX</button><p class="checkoutStatus" id="walletTopupStatus">Aguardando pagamento…</p></div>
+    <div id="walletTopupDone" hidden><small>SALDO ATUALIZADO</small><h2>Crédito confirmado.</h2><strong id="walletTopupNewBalance">R$ 0,00</strong><p class="dialogLead">O valor já está disponível para usar na loja.</p><button class="checkoutPrimary" value="done">Fechar</button></div>
+  </form>
+</dialog>
+
+<dialog class="checkoutDialog" id="walletPurchaseDialog">
+  <form method="dialog" class="checkoutCard">
+    <button class="checkoutClose" value="cancel" aria-label="Fechar">×</button>
+    <div><small>COMPRAR COM SALDO</small><h2 id="walletPurchasePlan">Plano</h2><div class="walletPurchaseSummary"><span>Valor</span><strong id="walletPurchasePrice">R$ —</strong><span>Seu saldo</span><strong id="walletPurchaseBalance">R$ —</strong></div><p class="dialogLead">Cole o link do grupo. O saldo só é debitado depois que a Rayssa entrar e a ativação for confirmada.</p><label>Link do grupo<input id="walletPurchaseGroup" type="url" placeholder="https://chat.whatsapp.com/..."></label><button class="checkoutPrimary" id="walletPurchaseConfirm" type="button">Comprar e ativar</button><p class="checkoutStatus" id="walletPurchaseStatus"></p></div>
+  </form>
+</dialog>
+
+<dialog class="checkoutDialog" id="checkoutDialog">
+  <form method="dialog" class="checkoutCard" id="checkoutCard">
+    <button class="checkoutClose" value="cancel" aria-label="Fechar">×</button>
+    <div id="checkoutChoose">
+      <small>CHECKOUT RAYSSA</small><h2 id="checkoutPlanName">Plano</h2><strong id="checkoutPlanPrice">R$ —</strong><p class="dialogLead">O pagamento será vinculado automaticamente à sua conta verificada.</p>
+      <button class="checkoutPrimary" id="generatePix" type="button">Gerar PIX</button>
+    </div>
+    <div id="checkoutPix" hidden>
+      <small>PAGAMENTO PIX</small><h2>Finalize no seu banco</h2><img id="checkoutQr" class="checkoutQr" alt="QR Code PIX"><textarea id="checkoutCopy" readonly></textarea>
+      <button class="checkoutPrimary" id="copyPix" type="button">Copiar PIX</button><p class="checkoutStatus" id="checkoutStatus">Aguardando pagamento…</p>
+    </div>
+    <div id="checkoutActivate" hidden>
+      <small>PAGAMENTO APROVADO</small><h2>Ative a Rayssa no seu grupo</h2><p>Cole o link de convite. A Rayssa entra, ativa o aluguel e confirma no próprio grupo.</p>
+      <label>Link do grupo<input id="checkoutGroup" type="url" placeholder="https://chat.whatsapp.com/..."></label>
+      <button class="checkoutPrimary" id="activateRent" type="button">Entrar e ativar</button><p class="checkoutStatus" id="activationStatus"></p>
+    </div>
+    <div id="checkoutDone" hidden><small>ATIVAÇÃO CONCLUÍDA</small><h2>Rayssa ativa.</h2><p id="checkoutDoneText"></p><button class="checkoutPrimary" value="done">Fechar</button></div>
+  </form>
+</dialog>
+
+
+  <dialog class="checkoutDialog vipPurchaseDialog" id="vipPurchaseDialog">
+    <div class="checkoutCard">
+      <button class="checkoutClose" id="vipPurchaseClose" type="button" aria-label="Fechar">×</button>
+      <small id="vipPurchaseKicker">VIP RAYSSA</small><h2 id="vipPurchaseTitle">VIP</h2>
+      <div class="walletPurchaseSummary"><span>Valor</span><strong id="vipPurchasePrice">R$ —</strong><span>Destino</span><strong id="vipPurchaseTarget">Sua conta</strong></div>
+      <p class="dialogLead">O valor será debitado do seu saldo somente quando a ativação for concluída.</p>
+      <button class="checkoutPrimary" id="vipPurchaseConfirm" type="button">Confirmar assinatura</button>
+      <p class="checkoutStatus" id="vipPurchaseStatus"></p>
+    </div>
+  </dialog>
+
+  <dialog class="checkoutDialog rentManageDialog" id="rentManageDialog">
+    <div class="checkoutCard">
+      <button class="checkoutClose" id="rentManageClose" type="button" aria-label="Fechar">×</button>
+      <small>GERENCIAR ALUGUEL</small><h2 id="rentManageTitle">Seu grupo</h2>
+      <div id="rentManageHome" class="rentManageActions"><button type="button" data-rent-action="renew"><b>Adicionar dias</b><span>Renove usando o saldo da carteira.</span></button><button type="button" data-rent-action="move"><b>Trocar grupo</b><span>Mantém o tempo restante no novo grupo.</span></button><button type="button" class="danger" data-rent-action="cancel"><b>Cancelar aluguel</b><span>Encerra o acesso sem reembolso.</span></button></div>
+      <div id="rentManageRenew" hidden><label>PLANO<select id="rentRenewPlan"></select></label><button class="checkoutPrimary" id="rentRenewConfirm" type="button">Adicionar dias</button></div>
+      <div id="rentManageMove" hidden><p class="dialogLead">A Rayssa entra no novo grupo primeiro. Só depois o vínculo anterior é encerrado.</p><label>LINK DO NOVO GRUPO<input id="rentMoveLink" type="url" placeholder="https://chat.whatsapp.com/..."></label><button class="checkoutPrimary" id="rentMoveConfirm" type="button">Trocar grupo</button></div>
+      <div id="rentManageCancel" hidden><div class="cancelWarning"><b>Cancelamento sem reembolso</b><p>A Rayssa sairá do grupo e o tempo restante será encerrado.</p></div><button class="checkoutPrimary danger" id="rentCancelConfirm" type="button">Confirmar cancelamento</button></div>
+      <p class="checkoutStatus" id="rentManageStatus"></p>
+    </div>
+  </dialog>
+
+  <dialog class="checkoutDialog waAppChoiceDialog" id="waAppChoiceDialog">
+    <button class="dialogClose" id="waAppChoiceClose" type="button" aria-label="Fechar">×</button>
+    <div class="waAppChoiceBody">
+      <small>VERIFICAÇÃO DO WHATSAPP</small>
+      <h2>Onde você usa esse número?</h2>
+      <p>Abra o aplicativo que possui o número que deseja vincular. A mensagem já vai pronta — é só enviar.</p>
+      <div class="waAppChoiceButtons">
+        <a id="waOpenNormal" href="#">
+          <span class="waChoiceIcon">WA</span><div><small>WHATSAPP</small><b>Abrir WhatsApp normal</b></div><i></i>
+        </a>
+        <a id="waOpenBusiness" href="#">
+          <span class="waChoiceIcon business">B</span><div><small>WHATSAPP BUSINESS</small><b>Abrir WhatsApp Business</b></div><i></i>
+        </a>
+      </div>
+      <p class="waChoiceHint" id="waChoiceHint"></p>
+    </div>
+  </dialog>
+  <script src="/navigation.js?v=1"></script>
+</body>
+</html>

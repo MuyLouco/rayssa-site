@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07080c">
+  <title>Painel do dono · Rayssa MD</title>
+  <link rel="stylesheet" href="/styles.css?v=9.0.0">
+  <link rel="icon" type="image/png" href="/assets/rayssa-app-192.png">
+  <link rel="apple-touch-icon" href="/assets/rayssa-app-192.png">
+  <link rel="manifest" href="/manifest.webmanifest?v=7.6.0">
+</head>
+<body>
+<main id="accessGuard" class="loginPage"><div class="loginShell ownerGate"><a class="brand" href="/inicio.html"><span class="mark">R</span><span>Rayssa <small>MD</small></span></a><span class="kicker loginKicker">ACESSO DO DONO</span><h1>Validando sua conta.</h1><p>O painel só é liberado para a conta oficial do proprietário.</p></div></main>
+
+<main id="panelView" class="panelPage hidden">
+  <div class="wrap panelWrap">
+    <header class="panelTopbar">
+      <div class="ownerTitle"><span class="kicker">RAYSSA CONTROL · DONO</span><h1>Painel administrativo</h1><small id="ownerIdentity">Conta oficial</small></div>
+      <div class="topActions"><a class="iconBtn" href="/inicio.html" aria-label="Voltar ao site" title="Voltar ao site"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.7l8.5 6.8v9a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M9.2 21.3v-6.2h5.6v6.2"/></svg></a><button class="iconBtn" id="logout" type="button" aria-label="Sair da conta" title="Sair da conta"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19H10"/><path d="M13 8l4 4-4 4M17 12H9"/></svg></button></div>
+    </header>
+
+    <div class="panelLayout">
+      <aside class="sidebar" aria-label="Navegação do painel">
+        <div class="sideLabel">PAINEL</div>
+        <button class="sideitem active" data-tab="overview" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.7l8.5 6.8v9a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M9.2 21.3v-6.2h5.6v6.2"/></svg></span><b>Visão geral</b></button>
+        <div class="sideLabel sideLabelGap">OPERAÇÃO</div>
+        <button class="sideitem" data-tab="groups" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M2.8 19.2c.5-3.1 2.3-5 5.4-5s5 1.9 5.5 5"/><path d="M16.4 10.4a2.6 2.6 0 1 0 0-5.2"/><path d="M15.2 14.4c3.2 0 5.2 1.6 5.8 4.4"/></svg></span><b>Grupos</b></button>
+        <button class="sideitem" data-tab="rent" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><b>Aluguéis</b></button>
+        <button class="sideitem" data-tab="customers" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.5 2.4-5.5 5.5-5.5s5 2 5.5 5.5"/><path d="M17 7v6M14 10h6"/></svg></span><b>Clientes</b></button>
+        <button class="sideitem" data-tab="notifications" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 9.8a5.6 5.6 0 0 1 11.2 0c0 6.2 2.2 6.1 2.2 7.4H4.2c0-1.3 2.2-1.2 2.2-7.4Z"/><path d="M9.8 20.1c.6.8 1.3 1.2 2.2 1.2s1.7-.4 2.2-1.2"/></svg></span><b>Notificações</b></button>
+        <div class="sideLabel sideLabelGap">SISTEMA</div>
+        <button class="sideitem" data-tab="logs" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15M4.5 12h15M4.5 18.5h15"/><path d="M7 3.5v4M12 10v4M17 16.5v4"/></svg></span><b>Logs</b></button>
+        <button class="sideitem" data-tab="settings" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="M19 13.4v-2.8l-2.1-.6a7.2 7.2 0 0 0-.7-1.6l1-1.9-2-2-1.9 1a7.2 7.2 0 0 0-1.6-.7L11.1 3H8.3l-.6 2.1a7.2 7.2 0 0 0-1.6.7l-1.9-1-2 2 1 1.9a7.2 7.2 0 0 0-.7 1.6L.4 11v2.8l2.1.6c.2.6.4 1.1.7 1.6l-1 1.9 2 2 1.9-1c.5.3 1 .5 1.6.7l.6 2.1h2.8l.6-2.1c.6-.2 1.1-.4 1.6-.7l1.9 1 2-2-1-1.9c.3-.5.5-1 .7-1.6z" transform="translate(2) scale(.83)"/></svg></span><b>Ajustes</b></button>
+      </aside>
+
+      <section class="panelMain">
+        <section class="panelSection active" data-view="overview">
+          <div class="panelCard heroPanelCard">
+            <div class="panelHeader compactHeader"><div><span class="kicker">Status</span><h2>Central da Rayssa</h2><p class="muted">Visão rápida da conexão e dos módulos.</p></div><span class="statusPill" id="ownerStatus">verificando...</span></div>
+            <div class="dashgrid ownerMetrics"><div class="metric"><small>API</small><b id="oApi">—</b></div><div class="metric"><small>RAYSSA</small><b id="oBot">—</b></div><div class="metric"><small>GRUPOS</small><b id="oGroups">0</b></div><div class="metric"><small>SESSÃO</small><b>Ativa</b></div></div>
+            <div class="ownerLiveStats">
+              <div><small>CONTAS REGISTRADAS</small><b id="dashAccounts">—</b><span id="dashAccountsMeta">carregando</span></div>
+              <div><small>ALUGUÉIS ATIVOS</small><b id="dashRents">—</b><span id="dashRentsMeta">direto da Rayssa</span></div>
+              <div><small>PUSH ATIVOS</small><b id="dashPush">—</b><span>dispositivos inscritos</span></div>
+              <div><small>PEDIDOS</small><b id="dashOrders">—</b><span id="dashOrdersMeta">histórico do site</span></div>
+            </div>
+          </div>
+
+          <div class="quickGrid">
+            <button class="quickCard" type="button" data-go="groups"><span class="quickIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M2.8 19.2c.5-3.1 2.3-5 5.4-5s5 1.9 5.5 5"/><path d="M16.4 10.4a2.6 2.6 0 1 0 0-5.2"/><path d="M15.2 14.4c3.2 0 5.2 1.6 5.8 4.4"/></svg></span><div><b>Gerenciar grupos</b><small>Listar grupos e enviar mensagens</small></div><span class="arrow"><svg class="uiIcon uiChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></button>
+            <button class="quickCard" type="button" data-go="customers"><span class="quickIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.5 2.4-5.5 5.5-5.5s5 2 5.5 5.5"/><path d="M17 7v6M14 10h6"/></svg></span><div><b>Clientes e saldo</b><small>Contas, carteira e ajustes</small></div><span class="arrow"><svg class="uiIcon uiChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></button>
+            <button class="quickCard" type="button" data-go="logs"><span class="quickIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15M4.5 12h15M4.5 18.5h15"/><path d="M7 3.5v4M12 10v4M17 16.5v4"/></svg></span><div><b>Ver atividade</b><small>Acompanhar eventos deste painel</small></div><span class="arrow"><svg class="uiIcon uiChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></button>
+            <button class="quickCard" type="button" data-go="settings"><span class="quickIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19 6v5.3c0 4.5-2.6 7.7-7 9.5-4.4-1.8-7-5-7-9.5V6z"/><path d="m8.8 12 2.1 2.1 4.4-4.5"/></svg></span><div><b>Segurança</b><small>Informações seguras da sessão</small></div><span class="arrow"><svg class="uiIcon uiChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></button>
+          </div>
+
+          <div class="panelCard hostMonitorCard">
+            <div class="panelHeader"><div><span class="kicker">Host</span><h2>Saúde do servidor</h2><p class="muted">Uso real da máquina onde o site está rodando.</p></div><button class="btn ghost" id="refreshDashboard" type="button">Atualizar</button></div>
+            <div class="hostMeters">
+              <article><div><small>MEMÓRIA</small><b id="hostMemoryPercent">—</b></div><div class="hostBar"><i id="hostMemoryBar"></i></div><span id="hostMemoryText">—</span></article>
+              <article><div><small>CARGA CPU</small><b id="hostCpuLoad">—</b></div><div class="hostBar"><i id="hostCpuBar"></i></div><span id="hostCpuText">—</span></article>
+              <article><div><small>DISCO</small><b id="hostDiskPercent">—</b></div><div class="hostBar"><i id="hostDiskBar"></i></div><span id="hostDiskText">—</span></article>
+            </div>
+            <div class="hostFacts"><span><small>UPTIME</small><b id="hostUptime">—</b></span><span><small>NODE</small><b id="hostNode">—</b></span><span><small>PROCESSO</small><b id="hostProcessMemory">—</b></span><span><small>SISTEMA</small><b id="hostPlatform">—</b></span></div>
+          </div>
+        </section>
+
+        <section class="panelSection" data-view="groups">
+          <div class="panelCard">
+            <div class="panelHeader"><div><span class="kicker">WhatsApp</span><h2>Grupos da Rayssa</h2><p class="muted">Toque em um grupo para selecioná-lo.</p></div><button class="btn primary mobileFull" id="refreshGroups" type="button">Atualizar grupos</button></div>
+            <div class="groupList" id="groups"><div class="emptyState"><span class="emptyIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M2.8 19.2c.5-3.1 2.3-5 5.4-5s5 1.9 5.5 5"/><path d="M16.4 10.4a2.6 2.6 0 1 0 0-5.2"/><path d="M15.2 14.4c3.2 0 5.2 1.6 5.8 4.4"/></svg></span><b>Nenhum grupo carregado</b><small>Toque em “Atualizar grupos”.</small></div></div>
+          </div>
+          <div class="panelCard sendCard">
+            <span class="kicker">Mensagem</span><h2>Enviar para grupo</h2><p class="selectedGroup" id="selected">Nenhum grupo selecionado.</p>
+            <label class="field noMargin"><span>MENSAGEM</span><textarea class="textarea" id="message" maxlength="700" placeholder="Escreva a mensagem..."></textarea></label>
+            <div class="sendFooter"><small id="charCount">0 / 700</small><button class="btn primary" id="send" type="button">Enviar pelo WhatsApp</button></div>
+          </div>
+        </section>
+
+        <section class="panelSection" data-view="rent">
+          <div class="panelCard rentManagerCard">
+            <div class="panelHeader"><div><span class="kicker">Gestão real</span><h2>Aluguéis</h2><p class="muted">Clientes, vencimentos, transferências e preços direto do sistema da Rayssa.</p></div><button class="btn primary mobileFull" id="refreshRents" type="button">Atualizar dados</button></div>
+            <div class="rentSummary" id="rentSummary">
+              <div><small>ATIVOS</small><b id="rentTotal">—</b></div>
+              <div><small>CLIENTES</small><b id="rentClients">—</b></div>
+              <div><small>DONO</small><b id="rentOwner">—</b></div>
+              <div><small>VENCENDO</small><b id="rentExpiring">—</b></div>
+            </div>
+            <div class="rentToolbar">
+              <label class="rentSearch"><span aria-hidden="true">⌕</span><input id="rentSearch" type="search" autocomplete="off" placeholder="Buscar grupo ou cliente"></label>
+              <div class="rentFilters">
+                <button class="filterChip active" data-rent-filter="all" type="button">Todos</button>
+                <button class="filterChip" data-rent-filter="client" type="button">Clientes</button>
+                <button class="filterChip" data-rent-filter="owner" type="button">Dono</button>
+                <button class="filterChip" data-rent-filter="expiring" type="button">Vencendo</button>
+              </div>
+            </div>
+            <div class="groupList rentList" id="rents"><div class="emptyState"><span class="emptyIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><b>Carregando aluguéis</b><small>Os dados vêm direto da Rayssa.</small></div></div>
+          </div>
+
+          <div class="panelCard rentPlansCard">
+            <div class="panelHeader"><div><span class="kicker">Loja</span><h2>Planos e preços</h2><p class="muted">Os valores salvos aqui passam a ser os valores reais usados pelo sistema de aluguel.</p></div><button class="btn ghost mobileFull" id="refreshPlans" type="button">Atualizar planos</button></div>
+            <div class="rentPlanGrid" id="rentPlans"><div class="emptyState"><span>◌</span><b>Carregando planos</b><small>Aguarde a resposta da Rayssa.</small></div></div>
+          </div>
+
+          <div class="panelCard rentHistoryCard">
+            <div class="panelHeader"><div><span class="kicker">Registro</span><h2>Alterações recentes</h2><p class="muted">Últimas ações feitas pelo painel nos aluguéis e preços.</p></div><button class="btn ghost mobileFull" id="refreshRentHistory" type="button">Atualizar</button></div>
+            <div class="rentHistory" id="rentHistory"><div class="emptyState"><span>⌁</span><b>Nenhuma alteração carregada</b><small>O histórico aparece aqui.</small></div></div>
+          </div>
+        </section>
+
+        <section class="panelSection" data-view="customers">
+          <div class="panelCard">
+            <div class="panelHeader"><div><span class="kicker">Contas</span><h2>Clientes e carteira</h2><p class="muted">Consulte contas e faça ajustes reais no saldo interno.</p></div><button class="btn ghost mobileFull" id="refreshCustomers" type="button">Atualizar</button></div>
+            <label class="field customerSearch"><span>BUSCAR CONTA</span><input class="input" id="customerSearch" type="search" placeholder="Nome ou e-mail"></label>
+            <div class="customerList" id="customerList"><div class="emptyState"><b>Carregando contas...</b></div></div>
+          </div>
+          <div class="panelCard walletAdjustCard" id="walletAdjustCard" hidden>
+            <div class="panelHeader"><div><span class="kicker">Carteira</span><h2 id="walletCustomerName">Conta</h2><p class="muted" id="walletCustomerEmail"></p></div><strong class="walletAdminBalance" id="walletAdminBalance">R$ 0,00</strong></div>
+            <div class="walletAdjustGrid"><label><span>TIPO</span><select class="input" id="walletAdjustMode"><option value="credit">Adicionar crédito</option><option value="debit">Retirar saldo</option></select></label><label><span>VALOR</span><input class="input" id="walletAdjustAmount" inputmode="decimal" placeholder="0,00"></label><label class="walletReason"><span>MOTIVO</span><input class="input" id="walletAdjustReason" maxlength="120" placeholder="Ex.: bônus, correção, estorno"></label><button class="btn primary" id="walletAdjustSubmit" type="button">Aplicar ajuste</button><small class="walletAdjustStatus" id="walletAdjustStatus" aria-live="polite"></small></div>
+            <div class="walletAdminHistory" id="walletAdminHistory"></div>
+          </div>
+        </section>
+
+        <section class="panelSection" data-view="notifications">
+          <div class="panelCard ownerEventCard">
+            <div class="panelHeader"><div><span class="kicker">Atividade comercial</span><h2>Eventos recentes</h2><p class="muted">Novos aluguéis, renovações, VIP, trocas e cancelamentos.</p></div><button class="btn ghost" id="markOwnerAlertsRead" type="button">Marcar como lidas</button></div>
+            <div class="ownerAlertList" id="ownerAlertList"></div>
+          </div>
+          <div class="panelCard">
+            <div class="panelHeader"><div><span class="kicker">Push / Site</span><h2>Notificações</h2><p class="muted">Envie avisos gerais ou para um dispositivo específico. Vencimentos do aluguel são avisados automaticamente quando o cliente permitir notificações.</p></div><button class="btn ghost mobileFull" id="refreshNotifyRecipients" type="button">Atualizar pessoas</button></div>
+            <div class="notificationAdminGrid">
+              <label><span>DESTINO</span><select class="input" id="notifyTarget"><option value="all">Todos que permitiram notificações</option></select></label>
+              <label><span>TÍTULO</span><input class="input" id="notifyTitle" maxlength="80" value="Rayssa MD" placeholder="Título da notificação"></label>
+              <label class="notifyBodyField"><span>MENSAGEM</span><textarea class="input" id="notifyBody" maxlength="240" placeholder="Escreva a notificação..."></textarea></label>
+              <button class="btn primary" id="sendSiteNotification" type="button">Enviar notificação</button>
+            </div>
+            <div class="notifyAdminStatus" id="notifyAdminStatus">Pronto para enviar.</div>
+          </div>
+        </section>
+
+        <section class="panelSection" data-view="logs">
+          <div class="panelCard"><div class="panelHeader"><div><span class="kicker">Tempo real</span><h2>Atividade do painel</h2><p class="muted">Mostra apenas eventos desta sessão administrativa.</p></div><button class="btn ghost" id="clearLogs" type="button">Limpar</button></div><div class="logs" id="logs" aria-live="polite"></div></div>
+        </section>
+
+        <section class="panelSection" data-view="settings">
+          <div class="panelCard">
+            <div class="panelHeader"><div><span class="kicker">Sistema</span><h2>Configurações e dados</h2><p class="muted">Informações reais da aplicação e ferramentas seguras de manutenção.</p></div></div>
+            <div class="ownerConfigStats"><div><small>CONTAS</small><b id="settingsAccounts">—</b></div><div><small>SESSÕES ATIVAS</small><b id="settingsSessions">—</b></div><div><small>CARTEIRAS</small><b id="settingsWallets">—</b></div><div><small>SALDO TOTAL</small><b id="settingsWalletTotal">—</b></div></div>
+            <div class="settingsList"><div><span class="settingsIcon"><svg class="uiIcon" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.3c0 4.5-2.6 7.7-7 9.5-4.4-1.8-7-5-7-9.5V6z"/><path d="m8.8 12 2.1 2.1 4.4-4.5"/></svg></span><div><b>Rotas administrativas protegidas</b><small>Sessão segura, mesma origem e limite de requisições.</small></div></div><div><span class="settingsIcon"><svg class="uiIcon" viewBox="0 0 24 24"><path d="M4 7h16M7 4v6M17 4v6M5 12h14v8H5z"/></svg></span><div><b>Dados persistentes</b><small>Contas, carteiras, notificações e preferências ficam fora da pasta pública.</small></div></div></div>
+            <div class="maintenanceGrid"><button class="maintenanceAction" id="pruneSessions" type="button"><b>Limpar sessões expiradas</b><small>Remove somente sessões que já perderam a validade.</small></button><button class="maintenanceAction" id="pruneNotifications" type="button"><b>Compactar notificações</b><small>Mantém as 300 mais recentes e remove excesso antigo.</small></button></div>
+            <small class="maintenanceStatus" id="maintenanceStatus"></small>
+          </div>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <nav class="mobileNav adminDock" aria-label="Navegação móvel">
+    <button class="mobileNavItem active" data-tab="overview" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.7l8.5 6.8v9a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M9.2 21.3v-6.2h5.6v6.2"/></svg></span><small>Início</small></button>
+    <button class="mobileNavItem" data-tab="groups" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M2.8 19.2c.5-3.1 2.3-5 5.4-5s5 1.9 5.5 5"/><path d="M16.4 10.4a2.6 2.6 0 1 0 0-5.2"/></svg></span><small>Grupos</small></button>
+    <button class="mobileNavItem" data-tab="rent" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><small>Aluguéis</small></button>
+    <button class="mobileNavItem adminMoreTrigger" id="adminMoreTrigger" type="button" aria-expanded="false"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.35"/><circle cx="12" cy="12" r="1.35"/><circle cx="19" cy="12" r="1.35"/></svg></span><small>Mais</small></button>
+  </nav>
+  <div class="adminMoreBackdrop" id="adminMoreBackdrop" hidden></div>
+  <section class="adminMoreSheet" id="adminMoreSheet" aria-hidden="true">
+    <div class="adminSheetHandle"></div>
+    <div class="adminSheetHead"><div><small>NAVEGAÇÃO</small><b>Mais opções</b></div><button id="adminMoreClose" type="button" aria-label="Fechar"><svg class="uiIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="adminSheetGrid">
+      <button data-tab="customers" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.5 2.4-5.5 5.5-5.5s5 2 5.5 5.5"/><path d="M17 7v6M14 10h6"/></svg></span><b>Clientes</b><small>Contas e saldo</small></button>
+      <button data-tab="notifications" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24"><path d="M6.4 9.8a5.6 5.6 0 0 1 11.2 0c0 6.2 2.2 6.1 2.2 7.4H4.2c0-1.3 2.2-1.2 2.2-7.4Z"/><path d="M9.8 20.1c.6.8 1.3 1.2 2.2 1.2s1.7-.4 2.2-1.2"/></svg></span><b>Notificações</b><small>Avisos e push</small></button>
+      <button data-tab="logs" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24"><path d="M4.5 5.5h15M4.5 12h15M4.5 18.5h15"/></svg></span><b>Logs</b><small>Atividade</small></button>
+      <button data-tab="settings" type="button"><span class="navIcon"><svg class="uiIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><b>Ajustes</b><small>Conta e sistema</small></button>
+    </div>
+  </section>
+</main>
+<dialog id="rentDialog" class="rentDialog">
+  <form method="dialog" class="rentModal">
+    <button class="rentClose" value="cancel" aria-label="Fechar">×</button>
+    <span class="kicker">Aluguel real</span>
+    <h2 id="rentModalName">Grupo</h2>
+    <p class="muted" id="rentModalMeta"></p>
+
+    <div class="rentStats rentStatsV2">
+      <div><small>RESTANTE</small><b id="rentModalRemaining">—</b></div>
+      <div><small>STATUS</small><b id="rentModalStatus">—</b></div>
+      <div><small>TIPO</small><b id="rentModalType">—</b></div>
+      <div><small>VENCIMENTO</small><b id="rentModalExpires">—</b></div>
+    </div>
+
+    <section class="rentModalSection">
+      <div class="rentModalSectionHead"><b>Renovação</b><small>Adiciona tempo ao aluguel atual.</small></div>
+      <label class="field noMargin"><span>ADICIONAR DIAS</span><input class="input" id="rentDays" type="number" inputmode="numeric" min="1" max="3650" value="30"></label>
+      <div class="presetDays"><button type="button" data-days="7">+7</button><button type="button" data-days="15">+15</button><button type="button" data-days="30">+30</button><button type="button" data-days="90">+90</button></div>
+      <button class="btn primary fullBtn" id="renewRent" type="button">Renovar aluguel</button>
+    </section>
+
+    <section class="rentModalSection">
+      <div class="rentModalSectionHead"><b>Cliente</b><small id="rentClientHint">Troque o número sem perder o tempo restante.</small></div>
+      <label class="field noMargin"><span>NÚMERO DO CLIENTE</span><input class="input" id="rentClientNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="5599999999999"></label>
+      <button class="btn ghost fullBtn" id="saveRentClient" type="button">Salvar como cliente</button>
+      <button class="btn ghost fullBtn rentOwnerBtn" id="setRentOwner" type="button">Transformar em aluguel do dono</button>
+    </section>
+
+    <section class="rentModalSection">
+      <div class="rentModalSectionHead"><b>Grupo vinculado</b><small>Move este mesmo aluguel para outro grupo da Rayssa.</small></div>
+      <label class="field noMargin"><span>GRUPO DE DESTINO</span><select class="input rentSelect" id="rentGroupTarget"><option value="">Carregando grupos...</option></select></label>
+      <button class="btn ghost fullBtn" id="moveRentGroup" type="button">Mover aluguel para este grupo</button>
+    </section>
+
+    <section class="rentModalSection dangerZone">
+      <div class="rentModalSectionHead"><b>Cancelar aluguel</b><small>Remove o aluguel e faz a Rayssa sair do grupo atual.</small></div>
+      <button class="btn danger fullBtn" id="cancelRent" type="button">Cancelar definitivamente</button>
+    </section>
+  </form>
+</dialog>
+<script src="/painel.js?v=9.0.0" defer></script>
+</body></html>

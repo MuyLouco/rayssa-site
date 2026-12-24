@@ -1,0 +1,24 @@
+{
+  "name": "Rayssa MD",
+  "short_name": "Rayssa",
+  "description": "Automação, moderação e gestão para WhatsApp.",
+  "start_url": "/inicio.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07080c",
+  "theme_color": "#ff4f9d",
+  "icons": [
+    {
+      "src": "/assets/rayssa-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/rayssa-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

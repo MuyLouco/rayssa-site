@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07080c">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Rayssa MD — automação, moderação e gestão para WhatsApp.">
+  <title>Rayssa MD — Automação para WhatsApp</title>
+  <link rel="stylesheet" href="/styles.css?v=7.5.0">
+  <link rel="icon" type="image/png" href="/assets/rayssa-app-192.png">
+  <link rel="apple-touch-icon" href="/assets/rayssa-app-192.png">
+  <link rel="manifest" href="/manifest.webmanifest?v=7.5.0">
+</head>
+<body class="rsSite rsSiteV5">
+  <div class="rsNoise" aria-hidden="true"></div><div class="rsGrid" aria-hidden="true"></div>
+
+  <header class="rsHeader rsHeaderV5">
+    <a class="rsLogo" href="/inicio.html" aria-label="Rayssa MD — início"><span class="rsLogoMark"><span>R</span></span><span class="rsLogoType">RAYSSA <b>MD</b></span></a>
+    <div class="rsHeaderActions"><div class="notificationWrap"><button class="notificationBell" id="notificationBell" type="button" aria-label="Notificações"><svg class="notificationBellIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.2a5.5 5.5 0 0 1 11 0v2.7c0 2.3.8 3.6 1.9 4.8H4.6c1.1-1.2 1.9-2.5 1.9-4.8V9.2Z"/><path d="M9.7 19.1c.6.9 1.4 1.4 2.3 1.4s1.7-.5 2.3-1.4"/></svg><b id="notificationCount" hidden></b></button><section class="notificationPanel" id="notificationPanel"><div class="notificationPanelHead"><div><small>CENTRAL</small><b>Notificações</b><span id="notificationPanelMeta">Carregando...</span></div><button id="markNotificationsRead" type="button" hidden>Marcar lidas</button></div><div class="notificationList" id="notificationList"></div><a class="notificationPanelAll" href="/membro.html#notificacoes">Abrir central de notificações <span>›</span></a></section></div>
+      <a class="rsMemberMini" href="/membro.html">ÁREA DO MEMBRO</a>
+      <button class="rsMenuButton" id="siteMenuButton" type="button" aria-label="Abrir navegação" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <aside class="rsDrawer" id="siteDrawer" aria-hidden="true">
+    <div class="rsDrawerTop"><span>SUA CONTA</span><button id="siteMenuClose" type="button" aria-label="Fechar">×</button></div>
+    <div class="rsDrawerIdentity"><span class="rsAccountAvatar" id="drawerAvatar">R</span><div><small id="drawerRole">RAYSSA MD</small><b id="drawerAccountName">Área pessoal</b><em id="drawerAccountMeta">Entre para ver seus dados</em></div></div>
+    <nav>
+      <a class="rsDrawerAccountLink" href="/membro.html#perfil"><span class="rsNavIcon rsIconUser"></span><b>Meu perfil</b><i></i></a>
+      <a class="rsDrawerAccountLink" href="/membro.html#carteira"><span class="rsNavIcon rsIconWallet"></span><b>Carteira</b><i></i></a>
+      <a class="rsDrawerAccountLink" href="/membro.html#loja"><span class="rsNavIcon rsIconBag"></span><b>Loja</b><i></i></a>
+      <a class="rsDrawerAccountLink" href="/membro.html#pagamentos"><span class="rsNavIcon rsIconCard"></span><b>Pagamentos</b><i></i></a>
+      <a class="rsDrawerAccountLink" href="/membro.html#conta"><span class="rsNavIcon rsIconSettings"></span><b>Configurações</b><i></i></a>
+      <a class="rsDrawerAccountLink" href="/suporte.html"><span class="rsNavIcon rsIconSupport"></span><b>Suporte</b><i></i></a>
+      <a class="rsDrawerAccountLink" href="/canal.html"><span class="rsNavIcon rsIconChannel"></span><b>Canal oficial</b><i></i></a>
+    </nav>
+    <div class="rsDrawerAccess"><a href="/membro.html">Abrir área do membro</a><a class="rsOwnerAccess" id="ownerDrawerAccess" href="/painel.html" hidden><span><small>DONO</small><b>Painel administrativo</b></span><i></i></a></div>
+  </aside>
+  <div class="rsDrawerShade" id="siteDrawerShade"></div>
+
+  <main>
+    <section class="rsHero rsHeroV5" id="inicio">
+      <div class="rsHeroAura" aria-hidden="true"></div><div class="rsHeroLines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="rsHeroMeta rsReveal"><span class="rsStatusDot" id="heroDot"></span><span id="heroStatus">VERIFICANDO</span><i></i><span>RAYSSA MD</span></div>
+      <div class="rsHeroTitle rsReveal" data-delay="60"><p class="rsOverline">AUTOMAÇÃO / WHATSAPP</p><h1><span>RAYSSA</span><strong>MD</strong></h1></div>
+      <div class="rsHeroBottom rsReveal" data-delay="110">
+        <div class="rsHeroIntro"><h2>Automação e gestão para WhatsApp.</h2><p>Automação, moderação e controle de grupos em uma plataforma conectada ao WhatsApp.</p><div class="rsHeroActions"><button class="rsPrimary" data-open-tab="overview"><span class="rsBtnLabel">CONHECER A RAYSSA</span><span class="rsBtnLine"></span></button><a class="rsBare" href="/membro.html"><span>ÁREA DO MEMBRO</span><i></i></a></div></div>
+        <div class="rsCore" aria-label="Estado da Rayssa"><div class="rsCoreRing rsCoreRingA"></div><div class="rsCoreRing rsCoreRingB"></div><div class="rsCoreScan"></div><div class="rsCoreCenter"><span class="rsCoreR">R</span><small id="runtimeState">SYNC</small></div><span class="rsCoreLabel rsCoreLabelA">AUTOMATION</span><span class="rsCoreLabel rsCoreLabelB">LIVE</span><span class="rsCoreLabel rsCoreLabelC">CONTROL</span></div>
+        <div class="rsHeroFact"><small>OPERAÇÃO</small><strong id="heroFactState">SINCRONIZANDO</strong><p id="runtimeText">Lendo estado do bot</p></div>
+      </div>
+      <div class="rsScrollCode" aria-hidden="true"><span>EXPLORAR</span><i></i><b>01</b></div>
+    </section>
+
+    <section class="rsProduct rsShell" id="produto">
+      <div class="rsProductHead rsReveal"><div><span>RAYSSA / PRODUTO</span><h2>Controle sem bagunça.</h2></div><p>As funções ficam organizadas por área. Você entra no que precisa sem atravessar uma página inteira.</p></div>
+      <div class="rsProductLayout rsReveal" data-delay="80">
+        <nav class="rsProductNav" aria-label="Áreas da Rayssa">
+          <button class="active" data-tab="overview"><span>01</span><b>Visão geral</b></button>
+          <button data-tab="automation"><span>02</span><b>Automação</b></button>
+          <button data-tab="moderation"><span>03</span><b>Moderação</b></button>
+          <button data-tab="management"><span>04</span><b>Gestão</b></button>
+          <button data-tab="resources"><span>05</span><b>Recursos</b></button>
+          <button data-tab="status"><span>06</span><b>Status</b></button>
+        </nav>
+
+        <div class="rsProductContent">
+          <article class="rsProductPanel active" data-panel="overview"><div class="rsPanelEyebrow">VISÃO GERAL</div><h3>Controle real para grupos que precisam funcionar bem.</h3><p>A Rayssa concentra rotinas, moderação e gestão em uma operação única, com painel web e ações no WhatsApp.</p><div class="rsFeatureGrid"><div><small>01</small><b>Automação</b><span>Rotinas e ações que reduzem trabalho manual.</span></div><div><small>02</small><b>Moderação</b><span>Controles para manter grupos organizados.</span></div><div><small>03</small><b>Gestão</b><span>Painel, grupos, acessos e operação.</span></div></div></article>
+          <article class="rsProductPanel" data-panel="automation"><div class="rsPanelEyebrow">AUTOMAÇÃO</div><h3>Rotinas que acontecem sem depender de trabalho manual.</h3><p>Fluxos, respostas, eventos e rotinas podem ser executados pela Rayssa sem depender de alguém fazendo tudo manualmente.</p><div class="rsTechList"><span>Eventos de grupo</span><span>Rotinas programadas</span><span>Processamento de mídia</span><span>Ações integradas</span></div></article>
+          <article class="rsProductPanel" data-panel="moderation"><div class="rsPanelEyebrow">MODERAÇÃO</div><h3>Ferramentas para administrar grupos ativos.</h3><p>Controles administrativos, proteção contra abuso e recursos de organização ficam concentrados em uma área própria.</p><div class="rsTechList"><span>Controles administrativos</span><span>Anti-spam</span><span>Eventos e participantes</span><span>Regras por grupo</span></div></article>
+          <article class="rsProductPanel" data-panel="management"><div class="rsPanelEyebrow">GESTÃO</div><h3>O controle não precisa ficar preso ao WhatsApp.</h3><p>O painel web organiza aluguéis, grupos, clientes, configurações e operações sem transformar o WhatsApp em painel de controle.</p><div class="rsPanelPreview"><div><span>PAINEL</span><b>Operação central</b></div><i></i><i></i><i></i></div></article>
+          <article class="rsProductPanel" data-panel="resources"><div class="rsPanelEyebrow">RECURSOS</div><h3>Funções extras ficam aqui — não na frente do produto.</h3><p>NGL, PPP, rankings, jogos e utilidades continuam disponíveis, mas organizados como recursos complementares.</p><div class="rsTechList"><span>NGL anônimo</span><span>PPP em grupo</span><span>Rankings</span><span>Mídia e utilidades</span></div></article>
+          <article class="rsProductPanel" data-panel="status"><div class="rsPanelEyebrow">STATUS</div><h3>Estado da operação agora.</h3><div class="rsStatusCompact"><div><span><i class="rsServiceDot" id="apiDot"></i>API / BRIDGE</span><b id="apiStatus">VERIFICANDO</b></div><div><span><i class="rsServiceDot" id="botDot"></i>RAYSSA / WHATSAPP</span><b id="botStatus">VERIFICANDO</b></div><div><span><i class="rsServiceDot online"></i>PLATAFORMA</span><b class="online">ATIVA</b></div></div><div class="rsStatusSummary"><i id="statusPulse"></i><span id="statusSummary">CONSULTANDO</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsEnd rsShell rsReveal rsEndV5"><div class="rsEndIndex">ACESSO</div><h2>Entre no <span>sistema.</span></h2><div class="rsEndLinks" id="systemAccessLinks"><a href="/membro.html"><small>MEMBRO</small><strong>Área do membro</strong><i></i></a><a href="/suporte.html"><small>SUPORTE</small><strong>Falar com atendimento</strong><i></i></a><a href="/canal.html"><small>WHATSAPP</small><strong>Canal oficial da Rayssa</strong><i></i></a><a class="rsOwnerEndAccess" id="ownerEndAccess" href="/painel.html" hidden><small>DONO</small><strong>Painel administrativo</strong><i></i></a></div></section>
+  </main>
+  <footer class="rsFooter rsShell"><span>RAYSSA MD © 2026</span><span>MUYLOUCO LABS</span><a href="#inicio">VOLTAR AO TOPO</a></footer>
+  <div class="pushPrompt" id="pushPrompt"><button id="closePushPrompt" type="button" aria-label="Fechar">×</button><small>NOTIFICAÇÕES</small><b>Receba avisos da Rayssa.</b><p>Pagamento aprovado, ativação, renovação e vencimento direto no celular.</p><button id="enablePush" type="button">Permitir notificações</button></div>
+  <script src="/site.js?v=7.5.0" defer></script><script src="/notifications.js?v=7.5.0" defer></script>
+</body></html>

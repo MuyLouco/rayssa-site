@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07080c">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Rayssa MD — acesso à plataforma.">
+  <title>Rayssa MD — Acesso</title>
+  <link rel="stylesheet" href="/styles.css?v=7.5.0">
+  <link rel="stylesheet" href="/auth.css">
+  <link rel="icon" type="image/png" href="/assets/rayssa-app-192.png">
+  <link rel="apple-touch-icon" href="/assets/rayssa-app-192.png">
+  <link rel="manifest" href="/manifest.webmanifest?v=7.5.0">
+</head>
+<body class="authPage">
+  <div class="authGrid" aria-hidden="true"></div><div class="authGlow" aria-hidden="true"></div>
+  <main class="authShell">
+    <section class="authCard" aria-live="polite">
+      <div class="authTop">
+        <div class="authLogo"><span>R</span></div>
+        <div class="authIdentity"><small>RAYSSA MD</small><b>Acesse sua conta</b></div>
+      </div>
+
+      <div class="authMode" role="tablist">
+        <button class="active" id="showLogin" type="button">Entrar</button>
+        <button id="showRegister" type="button">Criar conta</button>
+      </div>
+
+      <button class="authGoogle" id="googleLogin" type="button">
+        <svg class="googleIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.4 3-7.4Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.2H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9l3.3-2.6Z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.7 9.7 0 0 0 12 2a10 10 0 0 0-8.9 5.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9Z"/></svg>
+        <b>Continuar com Google</b>
+      </button>
+      <div class="authDivider"><span></span><b>OU</b><span></span></div>
+
+      <form id="authForm" novalidate>
+        <label id="nameField" hidden><span>Nome</span><input id="authName" autocomplete="name" maxlength="60" placeholder="Seu nome"></label>
+        <label><span>E-mail</span><input id="authEmail" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
+        <label><span>Senha</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Sua senha"></label>
+        <button class="authPrimary" id="authSubmit" type="submit">Entrar</button>
+        <p class="authStatus" id="authStatus"></p>
+      </form>
+
+      <button class="authGuestButton" id="guestAccess" type="button"><span>Entrar sem login</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M14 7l5 5-5 5"/></svg></button>
+      <p class="authGuestNote">Só quer conhecer o site? Entre como visitante.</p>
+      <footer><span>rayssamd.shop</span><i></i><span>RAYSSA MD</span></footer>
+    </section>
+  </main>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/auth.js" defer></script>
+</body>
+</html>
