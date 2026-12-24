@@ -1,0 +1,25 @@
+{
+  "name": "rayssa-bridge",
+  "version": "1.7.0",
+  "private": true,
+  "description": "Ponte em tempo real entre Rayssa MD, API e site",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/bridge.js && node --check bot/bridge-client.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "install": "^0.13.0",
+    "npm": "^11.19.1",
+    "ws": "^8.18.0"
+  }
+}
