@@ -74,7 +74,8 @@ async function proxyAuth(request) {
   const headers = new Headers(request.headers);
   headers.delete("host");
   headers.set("Origin", "https://node.waifly.com:27306");
-  headers.set("X-Forwarded-Host", "rayssamd.shop");
+  headers.set("X-Forwarded-Host", "node.waifly.com:27306");
+  headers.set("X-Forwarded-Proto", "https");
   const target = new URL(request.url);
   let upstream;
   try {
