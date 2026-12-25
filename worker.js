@@ -76,12 +76,20 @@ async function proxyAuth(request) {
   headers.set("Origin", "https://node.waifly.com:27306");
   headers.set("X-Forwarded-Host", "rayssamd.shop");
   const target = new URL(request.url);
-  const upstream = await fetch(BACKEND + target.pathname + target.search, {
-    method: request.method,
-    headers,
-    body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
-    redirect: "manual"
-  });
+  let upstream;
+  try {
+    upstream = await fetch(BACKEND + target.pathname + target.search, {
+      method: request.method,
+      headers,
+      body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
+      redirect: "manual"
+    });
+  } catch (error) {
+    return Response.json({ ok: false, error: "auth_backend_unreachable", message: "O serviço de autenticação não está disponível neste endereço." }, {
+      status: 502,
+      headers: { "Cache-Control": "no-store" }
+    });
+  }
   const out = new Response(upstream.body, upstream);
   if (SITE_ORIGINS.has(origin)) {
     out.headers.set("Access-Control-Allow-Origin", origin);
