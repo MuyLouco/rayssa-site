@@ -73,7 +73,7 @@ async function proxyAuth(request) {
   }
   const headers = new Headers(request.headers);
   headers.delete("host");
-  headers.set("Origin", "https://api.rayssamd.shop");
+  headers.set("Origin", BACKEND);
   headers.set("X-Forwarded-Host", "rayssamd.shop");
   const target = new URL(request.url);
   const upstream = await fetch(BACKEND + target.pathname + target.search, {
