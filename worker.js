@@ -55,8 +55,46 @@ export class RayssaBridge {
   }
 }
 
+const SITE_ORIGINS = new Set(["https://rayssamd.shop", "https://www.rayssamd.shop"]);
+const BACKEND = "http://node.waifly.com:27306";
+
+async function proxyAuth(request) {
+  const origin = request.headers.get("Origin") || "";
+  if (request.method === "OPTIONS") {
+    if (!SITE_ORIGINS.has(origin)) return new Response(null, { status: 403 });
+    return new Response(null, { status: 204, headers: {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Credentials": "true",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400",
+      "Vary": "Origin"
+    }});
+  }
+  const headers = new Headers(request.headers);
+  headers.delete("host");
+  headers.set("Origin", "https://api.rayssamd.shop");
+  headers.set("X-Forwarded-Host", "rayssamd.shop");
+  const target = new URL(request.url);
+  const upstream = await fetch(BACKEND + target.pathname + target.search, {
+    method: request.method,
+    headers,
+    body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
+    redirect: "manual"
+  });
+  const out = new Response(upstream.body, upstream);
+  if (SITE_ORIGINS.has(origin)) {
+    out.headers.set("Access-Control-Allow-Origin", origin);
+    out.headers.set("Access-Control-Allow-Credentials", "true");
+    out.headers.append("Vary", "Origin");
+  }
+  return out;
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/auth/")) return proxyAuth(request);
     const id = env.RAYSSA_BRIDGE.idFromName("main");
     return env.RAYSSA_BRIDGE.get(id).fetch(request);
   }
