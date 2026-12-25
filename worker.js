@@ -73,7 +73,7 @@ async function proxyAuth(request) {
   }
   const headers = new Headers(request.headers);
   headers.delete("host");
-  headers.set("Origin", BACKEND);
+  headers.set("Origin", "https://node.waifly.com:27306");
   headers.set("X-Forwarded-Host", "rayssamd.shop");
   const target = new URL(request.url);
   const upstream = await fetch(BACKEND + target.pathname + target.search, {
