@@ -150,6 +150,18 @@ if (!BOT_API_KEY) {
 
 const app = express()
 app.set('trust proxy', 1)
+
+// Diagnóstico temporário de autenticação: nunca registra corpo, senha, cookie ou token.
+app.use((req, res, next) => {
+  if (!req.path.startsWith('/api/auth/')) return next()
+  const startedAt = Date.now()
+  const safeOrigin = String(req.headers.origin || 'sem-origin').slice(0, 120)
+  console.log(`[AUTH TRACE] IN ${req.method} ${req.path} | origin=${safeOrigin} | content-type=${String(req.headers['content-type'] || '').slice(0, 80)}`)
+  res.on('finish', () => {
+    console.log(`[AUTH TRACE] OUT ${req.method} ${req.path} | status=${res.statusCode} | ms=${Date.now() - startedAt} | content-type=${String(res.getHeader('content-type') || 'none')}`)
+  })
+  next()
+})
 app.use(cors({
   origin: 'https://rayssamd.shop',
   credentials: true,
@@ -298,8 +310,24 @@ app.post('/api/auth/register', sameOrigin, loginLimiter, (req,res)=>{
   const p=hashPassword(password),user={id:crypto.randomUUID(),name,email,passwordSalt:p.salt,passwordHash:p.hash,provider:'password',emailVerified:false,createdAt:Date.now()}; st.users.push(user); writeMemberAuth(st); createMemberSession(user.id,res); res.status(201).json({ok:true,user:publicUser(user)})
 })
 app.post('/api/auth/login', sameOrigin, loginLimiter, (req,res)=>{
-  const email=normEmail(req.body?.email),password=String(req.body?.password||''),st=readMemberAuth(),user=st.users.find(u=>u.email===email)
-  if(!user||!verifyPassword(password,user))return res.status(401).json({ok:false,error:'invalid_credentials'}); createMemberSession(user.id,res); res.json({ok:true,user:publicUser(user)})
+  try {
+    console.log('[AUTH TRACE] LOGIN handler reached')
+    const email=normEmail(req.body?.email),password=String(req.body?.password||'')
+    const st=readMemberAuth()
+    console.log(`[AUTH TRACE] LOGIN data loaded | users=${st.users.length}`)
+    const user=st.users.find(u=>u.email===email)
+    if(!user||!verifyPassword(password,user)) {
+      console.log('[AUTH TRACE] LOGIN rejected | invalid_credentials')
+      return res.status(401).json({ok:false,error:'invalid_credentials'})
+    }
+    createMemberSession(user.id,res)
+    console.log('[AUTH TRACE] LOGIN session created')
+    return res.json({ok:true,user:publicUser(user)})
+  } catch (err) {
+    console.error('[AUTH TRACE] LOGIN failed:', String(err?.stack || err?.message || err).slice(0,1600))
+    if (!res.headersSent) return res.status(500).json({ok:false,error:'auth_internal_error'})
+    return res.end()
+  }
 })
 app.post('/api/auth/logout', sameOrigin, (req,res)=>{const token=parseCookies(req.headers.cookie||'')['__Host-rayssa_member_session'];if(token){const st=readMemberAuth();st.sessions=(st.sessions||[]).filter(s=>s.token!==token);writeMemberAuth(st)}clearMemberCookie(res);res.json({ok:true})})
 
