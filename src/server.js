@@ -4,6 +4,7 @@ const http = require('http')
 const path = require('path')
 const crypto = require('crypto')
 const express = require('express')
+const cors = require('cors')
 const helmet = require('helmet')
 const rateLimit = require('express-rate-limit')
 const { WebSocketServer } = require('ws')
@@ -149,6 +150,12 @@ if (!BOT_API_KEY) {
 
 const app = express()
 app.set('trust proxy', 1)
+app.use(cors({
+  origin: 'https://rayssamd.shop',
+  credentials: true,
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}))
 const server = http.createServer(app)
 const wss = new WebSocketServer({ noServer: true })
 
@@ -245,8 +252,10 @@ function sameOrigin(req, res, next) {
   const origin = req.headers.origin
   if (origin) {
     try {
+      const requestOrigin = new URL(origin).origin
       const expected = `${req.protocol}://${req.get('host')}`
-      if (new URL(origin).origin !== expected) return res.status(403).json({ ok: false, error: 'origin_not_allowed' })
+      const allowedOrigins = new Set(['https://rayssamd.shop'])
+      if (requestOrigin !== expected && !allowedOrigins.has(requestOrigin)) return res.status(403).json({ ok: false, error: 'origin_not_allowed' })
     } catch { return res.status(403).json({ ok: false, error: 'invalid_origin' }) }
   }
   next()
