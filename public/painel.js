@@ -586,7 +586,7 @@ function fmtMoney(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency
 async function loadCustomers(){
   const q=$('#customerSearch')?.value?.trim()||''
   const box=$('#customerList'); if(box)box.innerHTML='<div class="emptyState"><b>Carregando contas...</b></div>'
-  try{const r=await fetch(`/api/owner/wallets?q=${encodeURIComponent(q)}`,{cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível carregar as contas.');customerRows=d.accounts||[];renderCustomers()}catch(e){if(box)box.innerHTML=`<div class="emptyState"><b>${e.message}</b></div>`}
+  try{const r=await apiFetch(`/api/owner/wallets?q=${encodeURIComponent(q)}`,{cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível carregar as contas.');customerRows=d.accounts||[];renderCustomers()}catch(e){if(box)box.innerHTML=`<div class="emptyState"><b>${e.message}</b></div>`}
 }
 function renderCustomers(){
   const box=$('#customerList');if(!box)return;box.replaceChildren();
@@ -595,7 +595,7 @@ function renderCustomers(){
 }
 async function openCustomer(email){
   selectedCustomerEmail=email;const card=$('#walletAdjustCard');if(card)card.hidden=false;
-  try{const r=await fetch(`/api/owner/wallets/${encodeURIComponent(email)}`,{cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível abrir a carteira.');
+  try{const r=await apiFetch(`/api/owner/wallets/${encodeURIComponent(email)}`,{cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível abrir a carteira.');
     $('#walletCustomerName').textContent=d.profile?.displayName||email;$('#walletCustomerEmail').textContent=email;$('#walletAdminBalance').textContent=fmtMoney(d.wallet?.balance||0);renderWalletAdminHistory(d.wallet?.ledger||[]);card?.scrollIntoView({behavior:'smooth',block:'start'})
   }catch(e){log(e.message,'bad')}
 }
