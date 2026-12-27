@@ -187,11 +187,18 @@ $('#refreshGroups').addEventListener('click', async e => {
   btn.textContent = 'Carregando...'
   try {
     log('Pedindo à Rayssa a lista real de grupos...')
-    await ownerEvent('whatsapp.groups.list')
+    const data = await ownerControl('whatsapp.groups.list')
+    groups = Array.isArray(data?.groups) ? data.groups : []
+    selectedGroup = null
+    $('#selected').textContent = 'Nenhum grupo selecionado'
+    $('#oGroups').textContent = String(groups.length)
+    renderGroups()
+    log(`Rayssa retornou ${groups.length} grupo(s).`, 'good')
   } catch (err) {
-    log(err.message, 'bad')
+    log(err.message || 'Não foi possível carregar os grupos.', 'bad')
   } finally {
-    setTimeout(() => { btn.disabled = false; btn.textContent = 'Atualizar grupos' }, 700)
+    btn.disabled = false
+    btn.textContent = 'Atualizar grupos'
   }
 })
 
