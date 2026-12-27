@@ -520,43 +520,20 @@ function renderRentHistory() {
 // API administrativa genérica: novas telas podem usar capacidades já expostas pela Rayssa
 // sem precisar alterar o servidor da Bridge.
 async function ownerControl(action, args = {}) {
-  if (!ws || ws.readyState !== WebSocket.OPEN) {
-    connect()
-    await new Promise((resolve, reject) => {
-      const started = Date.now()
-      const t = setInterval(() => {
-        if (ws?.readyState === WebSocket.OPEN) { clearInterval(t); resolve() }
-        else if (Date.now() - started > 5000) { clearInterval(t); reject(new Error('Painel ainda não conectou com a API.')) }
-      }, 80)
-    })
-  }
   const r = await apiFetch('/api/owner/control', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     credentials: 'include',
+    cache: 'no-store',
     body: JSON.stringify({ action, args })
   })
-  if (r.status === 401) {
+  if (r.status === 401 || r.status === 403) {
     show(false)
-    throw new Error('Sua sessão expirou. Entre novamente.')
+    throw new Error('Sua sessão expirou ou não tem permissão de dono. Entre novamente.')
   }
   const d = await r.json().catch(() => ({}))
-  if (!r.ok || !d.ok) throw new Error(d.error || 'Falha no controle da Rayssa')
-  const requestId = String(d.eventId || '')
-  if (!requestId) throw new Error('A API não retornou o identificador da ação.')
-  const early = controlEarly.get(requestId)
-  if (early) {
-    controlEarly.delete(requestId)
-    if (early.ok) return early.payload.data || {}
-    throw new Error(early.payload.detail || early.payload.error || 'Falha no controle da Rayssa')
-  }
-  return await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      controlPending.delete(requestId)
-      reject(new Error('A Rayssa demorou demais para responder.'))
-    }, 12000)
-    controlPending.set(requestId, { resolve, reject, timer })
-  })
+  if (!r.ok || !d.ok) throw new Error(d.detail || d.error || 'Falha no controle da Rayssa')
+  return d.data && typeof d.data === 'object' ? d.data : {}
 }
 window.RayssaOwnerControl = ownerControl
 
