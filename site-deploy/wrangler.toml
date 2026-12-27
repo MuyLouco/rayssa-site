@@ -1,0 +1,5 @@
+name = "rayssa-site"
+compatibility_date = "2026-12-26"
+
+[assets]
+directory = "../public"
