@@ -37,9 +37,12 @@
     }catch{}return false;
   }
   async function start(){
+    const phoneInput=document.getElementById('accountWhatsappInput');
+    const phone=String(phoneInput?.value||'').replace(/\\D/g,'');
+    if(phone.length<10||phone.length>15){st.textContent='Digite seu número completo com DDD e código do país.';phoneInput?.focus();return}
     btn.disabled=true;st.textContent='Gerando verificação…';
-    try{const r=await apiFetch('/api/member/whatsapp/verification/start',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:'{}'}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.detail||'Não foi possível iniciar a verificação.');
-      deadline=Number(d.expiresAt||0);st.textContent='Escolha o WhatsApp certo e envie a mensagem pronta. A Rayssa não responde.';btn.textContent='Aguardando mensagem…';showChoice(d);stop();timer=setInterval(status,1500);
+    try{const r=await apiFetch('/api/member/whatsapp/verification/start',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({phone})}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.detail||'Não foi possível iniciar a verificação.');
+      deadline=Number(d.expiresAt||0);st.textContent='Envie a mensagem pelo WhatsApp do número informado: +'+phone+'. A Rayssa confirma automaticamente.';btn.textContent='Aguardando mensagem…';showChoice(d);stop();timer=setInterval(status,1500);
     }catch(e){btn.disabled=false;btn.textContent=currentVerified?'Trocar WhatsApp':'Verificar WhatsApp';st.textContent=e.message}
   }
   btn.addEventListener('click',start);close?.addEventListener('click',()=>dlg?.close());
