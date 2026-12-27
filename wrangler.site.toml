@@ -1,0 +1,7 @@
+name = "rayssamd-site"
+compatibility_date = "2026-12-26"
+
+# Publica somente os arquivos do site.
+# A API/Bridge continua separada no Worker rayssa-bridge.
+[assets]
+directory = "./public"
