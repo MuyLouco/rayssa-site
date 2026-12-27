@@ -1,6 +1,8 @@
 'use strict'
 const $ = s => document.querySelector(s)
-const $$ = s => [...document.querySelectorAll(s)]
+const $ = s => [...document.querySelectorAll(s)]
+const API_BASE = 'https://api.rayssamd.shop'
+const apiFetch = (path, options = {}) => fetch(API_BASE + path, { ...options, credentials: 'include' })
 let ws = null
 let selectedGroup = null
 let groups = []
@@ -45,7 +47,7 @@ function bindNavigation() {
 
 async function session() {
   try {
-    const r = await fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store' })
+    const r = await apiFetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
     const d = await r.json()
     if (!r.ok || !d.authenticated || d.user?.role !== 'owner') return location.replace('/inicio.html')
     show(true, d.user)
@@ -68,13 +70,13 @@ function show(ok, user = null) {
 }
 
 $('#logout').addEventListener('click', async () => {
-  try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }) } catch {}
+  try { await apiFetch('/api/auth/logout', { method: 'POST', credentials: 'include' }) } catch {}
   location.replace('/')
 })
 
 async function refreshStatus() {
   try {
-    const r = await fetch('/api/status', { cache: 'no-store' })
+    const r = await apiFetch('/api/status', { cache: 'no-store' })
     const d = await r.json()
     const botOn = Boolean(d.botConnected)
     $('#oApi').textContent = d.ok ? 'Online' : 'Offline'
@@ -95,7 +97,7 @@ function fmtUptime(sec){sec=Math.max(0,Number(sec||0));const d=Math.floor(sec/86
 function setBar(id,value){const el=$(id);if(el)el.style.width=`${Math.max(0,Math.min(100,Number(value||0)))}%`}
 async function loadOwnerDashboard(){
   const btn=$('#refreshDashboard');if(btn){btn.disabled=true;btn.textContent='Atualizando…'}
-  try{const r=await fetch('/api/owner/dashboard',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha ao carregar estatísticas.');
+  try{const r=await apiFetch('/api/owner/dashboard',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha ao carregar estatísticas.');
     $('#dashAccounts').textContent=d.accounts.total;$('#dashAccountsMeta').textContent=`${d.accounts.activeSessions} sessão(ões) ativa(s)`;$('#dashRents').textContent=d.rent.total==null?'—':d.rent.total;$('#dashRentsMeta').textContent=d.rent.total==null?'Rayssa indisponível':`${d.rent.clients} clientes · ${d.rent.owner} dono`;$('#dashPush').textContent=d.notifications.subscriptions;$('#dashOrders').textContent=d.commerce.orders;$('#dashOrdersMeta').textContent=`${d.commerce.paid} pago(s) · ${d.commerce.pendingTopups} recarga(s) pendente(s)`;
     $('#settingsAccounts').textContent=d.accounts.total;$('#settingsSessions').textContent=d.accounts.activeSessions;$('#settingsWallets').textContent=d.commerce.wallets;$('#settingsWalletTotal').textContent=Number(d.commerce.walletTotal||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
     const mem=d.host.memory?.percent||0;$('#hostMemoryPercent').textContent=`${mem}%`;setBar('#hostMemoryBar',mem);$('#hostMemoryText').textContent=`${fmtBytes(d.host.memory?.used)} de ${fmtBytes(d.host.memory?.total)}`;
@@ -105,14 +107,14 @@ async function loadOwnerDashboard(){
   }catch(e){log(e.message,'bad')}finally{if(btn){btn.disabled=false;btn.textContent='Atualizar'}}
 }
 $('#refreshDashboard')?.addEventListener('click',loadOwnerDashboard)
-async function runMaintenance(action,label){const st=$('#maintenanceStatus');if(st)st.textContent='Executando…';try{const r=await fetch('/api/owner/maintenance',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({action})}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível executar.');if(st)st.textContent=`${label}: ${d.removed||0} item(ns) removido(s).`;loadOwnerDashboard()}catch(e){if(st)st.textContent=e.message}}
+async function runMaintenance(action,label){const st=$('#maintenanceStatus');if(st)st.textContent='Executando…';try{const r=await apiFetch('/api/owner/maintenance',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({action})}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível executar.');if(st)st.textContent=`${label}: ${d.removed||0} item(ns) removido(s).`;loadOwnerDashboard()}catch(e){if(st)st.textContent=e.message}}
 $('#pruneSessions')?.addEventListener('click',()=>runMaintenance('prune-sessions','Sessões expiradas'))
 $('#pruneNotifications')?.addEventListener('click',()=>runMaintenance('prune-notifications','Notificações antigas'))
 
 function connect() {
   clearTimeout(reconnectTimer)
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return
-  ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/owner`)
+  ws = new WebSocket('wss://api.rayssamd.shop/ws/owner')
   ws.onopen = () => log('Conexão segura do painel ativa.', 'good')
   ws.onmessage = e => {
     let ev
@@ -164,10 +166,10 @@ function connect() {
 }
 
 async function ownerEvent(type, payload = {}) {
-  const r = await fetch('/api/owner/event', {
+  const r = await apiFetch('/api/owner/event', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    credentials: 'same-origin',
+    credentials: 'include',
     body: JSON.stringify({ type, payload })
   })
   if (r.status === 401) {
@@ -521,10 +523,10 @@ async function ownerControl(action, args = {}) {
       }, 80)
     })
   }
-  const r = await fetch('/api/owner/control', {
+  const r = await apiFetch('/api/owner/control', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    credentials: 'same-origin',
+    credentials: 'include',
     body: JSON.stringify({ action, args })
   })
   if (r.status === 401) {
@@ -554,9 +556,9 @@ window.RayssaOwnerControl = ownerControl
 
 async function loadNotifyRecipients(){
   const sel=$('#notifyTarget'); if(!sel)return;
-  try{const r=await fetch('/api/owner/notifications/recipients',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(r.status===401){show(false);return}const current=sel.value;sel.innerHTML='<option value="all">Todos que permitiram notificações</option>';for(const x of (d.recipients||[])){const o=document.createElement('option');o.value=x.deviceId;o.textContent=x.phone?`${x.phone} · ${x.label||'dispositivo'}`:(x.label||'Dispositivo');sel.appendChild(o)}if([...sel.options].some(o=>o.value===current))sel.value=current;$('#notifyAdminStatus').textContent=`${(d.recipients||[]).length} dispositivo(s) com notificações ativas.`}catch{$('#notifyAdminStatus').textContent='Não foi possível carregar os dispositivos.'}}
+  try{const r=await apiFetch('/api/owner/notifications/recipients',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(r.status===401){show(false);return}const current=sel.value;sel.innerHTML='<option value="all">Todos que permitiram notificações</option>';for(const x of (d.recipients||[])){const o=document.createElement('option');o.value=x.deviceId;o.textContent=x.phone?`${x.phone} · ${x.label||'dispositivo'}`:(x.label||'Dispositivo');sel.appendChild(o)}if([...sel.options].some(o=>o.value===current))sel.value=current;$('#notifyAdminStatus').textContent=`${(d.recipients||[]).length} dispositivo(s) com notificações ativas.`}catch{$('#notifyAdminStatus').textContent='Não foi possível carregar os dispositivos.'}}
 $('#refreshNotifyRecipients')?.addEventListener('click',loadNotifyRecipients);
-$('#sendSiteNotification')?.addEventListener('click',async e=>{const btn=e.currentTarget,body=$('#notifyBody').value.trim(),title=$('#notifyTitle').value.trim()||'Rayssa MD',target=$('#notifyTarget').value;if(!body)return $('#notifyAdminStatus').textContent='Escreva uma mensagem.';btn.disabled=true;btn.textContent='Enviando...';try{const r=await fetch('/api/owner/notifications/send',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({target,title,body})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.detail||d.error||'Falha');$('#notifyAdminStatus').textContent=`Notificação enviada para ${d.targets||0} dispositivo(s).`;$('#notifyBody').value=''}catch(err){$('#notifyAdminStatus').textContent=err.message}finally{btn.disabled=false;btn.textContent='Enviar notificação'}});
+$('#sendSiteNotification')?.addEventListener('click',async e=>{const btn=e.currentTarget,body=$('#notifyBody').value.trim(),title=$('#notifyTitle').value.trim()||'Rayssa MD',target=$('#notifyTarget').value;if(!body)return $('#notifyAdminStatus').textContent='Escreva uma mensagem.';btn.disabled=true;btn.textContent='Enviando...';try{const r=await apiFetch('/api/owner/notifications/send',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({target,title,body})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.detail||d.error||'Falha');$('#notifyAdminStatus').textContent=`Notificação enviada para ${d.targets||0} dispositivo(s).`;$('#notifyBody').value=''}catch(err){$('#notifyAdminStatus').textContent=err.message}finally{btn.disabled=false;btn.textContent='Enviar notificação'}});
 
 const adminMoreTrigger = document.getElementById('adminMoreTrigger')
 const adminMoreSheet = document.getElementById('adminMoreSheet')
@@ -610,7 +612,7 @@ $('#walletAdjustSubmit')?.addEventListener('click',async()=>{
   if(amount>10000000){if(status){status.textContent='O limite por ajuste é R$ 10.000.000,00.';status.classList.add('bad')}return}
   btn.disabled=true;btn.textContent='Aplicando...';if(status)status.textContent='Processando ajuste...';
   try{
-    const r=await fetch('/api/owner/wallets/adjust',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:selectedCustomerEmail,amount,mode,reason})});
+    const r=await apiFetch('/api/owner/wallets/adjust',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:selectedCustomerEmail,amount,mode,reason})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.ok){const msg=d.error==='insufficient_balance'?'Saldo insuficiente para retirar esse valor.':d.error==='invalid_adjustment'?'Valor de ajuste inválido.':d.error==='whatsapp_required'?'Essa conta precisa ter um WhatsApp vinculado antes de receber saldo.':d.error==='owner_only'?'Sua sessão de dono expirou.':d.detail||'Não foi possível ajustar o saldo.';throw new Error(msg)}
     $('#walletAdjustAmount').value='';$('#walletAdjustReason').value='';$('#walletAdminBalance').textContent=fmtMoney(d.wallet.balance);renderWalletAdminHistory(d.wallet.ledger||[]);
@@ -620,6 +622,6 @@ $('#walletAdjustSubmit')?.addEventListener('click',async()=>{
 })
 
 
-async function loadOwnerAlerts(){const box=$('#ownerAlertList');if(!box)return;box.innerHTML='<div class="muted">Carregando eventos…</div>';try{const r=await fetch('/api/owner/alerts',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha');const items=d.items||[];box.innerHTML=items.length?items.map(x=>`<article class="ownerAlertItem ${x.read?'':'unread'}"><span></span><div><small>${String(x.type||'EVENTO').toUpperCase()}</small><b>${escapePanel(x.title)}</b><p>${escapePanel(x.body)}</p></div><time>${new Date(x.createdAt).toLocaleString('pt-BR')}</time></article>`).join(''):'<div class="muted">Nenhum evento recente.</div>'}catch{box.innerHTML='<div class="muted">Não foi possível carregar os eventos.</div>'}}
+async function loadOwnerAlerts(){const box=$('#ownerAlertList');if(!box)return;box.innerHTML='<div class="muted">Carregando eventos…</div>';try{const r=await apiFetch('/api/owner/alerts',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha');const items=d.items||[];box.innerHTML=items.length?items.map(x=>`<article class="ownerAlertItem ${x.read?'':'unread'}"><span></span><div><small>${String(x.type||'EVENTO').toUpperCase()}</small><b>${escapePanel(x.title)}</b><p>${escapePanel(x.body)}</p></div><time>${new Date(x.createdAt).toLocaleString('pt-BR')}</time></article>`).join(''):'<div class="muted">Nenhum evento recente.</div>'}catch{box.innerHTML='<div class="muted">Não foi possível carregar os eventos.</div>'}}
 function escapePanel(v=''){const d=document.createElement('div');d.textContent=String(v);return d.innerHTML}
-$('#markOwnerAlertsRead')?.addEventListener('click',async()=>{try{await fetch('/api/owner/alerts/read',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:'{}'});loadOwnerAlerts()}catch{}})
+$('#markOwnerAlertsRead')?.addEventListener('click',async()=>{try{await apiFetch('/api/owner/alerts/read',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:'{}'});loadOwnerAlerts()}catch{}})
