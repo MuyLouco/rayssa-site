@@ -315,8 +315,18 @@ app.post('/api/auth/login', sameOrigin, loginLimiter, (req,res)=>{
     const email=normEmail(req.body?.email),password=String(req.body?.password||'')
     const st=readMemberAuth()
     console.log(`[AUTH TRACE] LOGIN data loaded | users=${st.users.length}`)
-    const user=st.users.find(u=>u.email===email)
-    if(!user||!verifyPassword(password,user)) {
+    let user=st.users.find(u=>u.email===email)
+    const ownerPasswordLogin=isOwnerEmail(email)&&!!OWNER_PASSWORD&&safeEqual(password,OWNER_PASSWORD)
+    if(!user&&!ownerPasswordLogin) {
+      console.log('[AUTH TRACE] LOGIN rejected | invalid_credentials')
+      return res.status(401).json({ok:false,error:'invalid_credentials'})
+    }
+    if(ownerPasswordLogin&&!user) {
+      user={id:crypto.randomUUID(),name:'Luis',email,provider:'password',emailVerified:true,createdAt:Date.now()}
+      st.users.push(user)
+      writeMemberAuth(st)
+    }
+    if(!ownerPasswordLogin&&!verifyPassword(password,user)) {
       console.log('[AUTH TRACE] LOGIN rejected | invalid_credentials')
       return res.status(401).json({ok:false,error:'invalid_credentials'})
     }
@@ -752,10 +762,12 @@ app.delete('/api/member/avatar', sameOrigin, requireMember, avatarLimiter, (req,
 const whatsappVerifyLimiter=rateLimit({windowMs:10*60_000,limit:8,standardHeaders:'draft-7',legacyHeaders:false})
 app.post('/api/member/whatsapp/verification/start', sameOrigin, requireMember, whatsappVerifyLimiter, (req,res)=>{
   if(!runtimeVerifyPhone||runtimeVerifyPhone.length<10)return res.status(503).json({ok:false,error:'verify_phone_unavailable',detail:'A Rayssa precisa estar online para iniciar a verificação.'})
+  const requestedPhone=String(req.body?.phone||'').replace(/\D/g,'').slice(0,15)
+  if(requestedPhone.length<10||requestedPhone.length>15)return res.status(400).json({ok:false,error:'invalid_whatsapp',detail:'Digite seu número completo com DDD e código do país.'})
   const email=normEmail(req.memberSession.user.email), now=Date.now()
   const token='RAY-'+crypto.randomBytes(5).toString('hex').toUpperCase()
   const tokenHash=verifyTokenHash(token), expiresAt=now+VERIFY_TTL
-  mutateState(st=>{cleanupVerifications(st);for(const v of(st.whatsappVerifications||[]))if(normEmail(v.email)===email&&!v.usedAt)v.expiresAt=0;st.whatsappVerifications.push({id:crypto.randomUUID(),email,tokenHash,createdAt:now,expiresAt,usedAt:0});return st})
+  mutateState(st=>{cleanupVerifications(st);for(const v of(st.whatsappVerifications||[]))if(normEmail(v.email)===email&&!v.usedAt)v.expiresAt=0;st.whatsappVerifications.push({id:crypto.randomUUID(),email,expectedPhone:requestedPhone,tokenHash,createdAt:now,expiresAt,usedAt:0});return st})
   const message=`VERIFICAR RAYSSA ${token}`
   const deepLink=`https://wa.me/${runtimeVerifyPhone}?text=${encodeURIComponent(message)}`
   // O frontend mostra as duas opções (WhatsApp e Business). Não abrimos app automaticamente.
@@ -1061,7 +1073,7 @@ wss.on('connection', (ws, _req, pathname) => {
           if(!/^RAY-[A-F0-9]{10}$/.test(token)||phone.length<10)return
           const hash=verifyTokenHash(token), now=Date.now()
           let matched=false,matchedEmail='',oldPhone=''
-          mutateState(st=>{cleanupVerifications(st);const v=(st.whatsappVerifications||[]).find(x=>x.tokenHash===hash&&!x.usedAt&&Number(x.expiresAt||0)>now);if(!v)return st;v.usedAt=now;v.phone=phone;const p=memberProfile(st,v.email);oldPhone=String(p.whatsapp||'').replace(/\D/g,'');matchedEmail=normEmail(v.email);p.whatsapp=phone;p.whatsappVerifiedAt=now;p.updatedAt=now;matched=true;return st})
+          mutateState(st=>{cleanupVerifications(st);const v=(st.whatsappVerifications||[]).find(x=>x.tokenHash===hash&&!x.usedAt&&Number(x.expiresAt||0)>now);if(!v||String(v.expectedPhone||'')!==phone)return st;v.usedAt=now;v.phone=phone;const p=memberProfile(st,v.email);oldPhone=String(p.whatsapp||'').replace(/\D/g,'');matchedEmail=normEmail(v.email);p.whatsapp=phone;p.whatsappVerifiedAt=now;p.updatedAt=now;matched=true;return st})
           if(matched){console.log(`[VERIFY] WhatsApp confirmado: ${phone}`);if(oldPhone&&oldPhone!==phone){invokePublicControl('member.rent.transfer_phone',{oldPhone,newPhone:phone},10000).catch(()=>{});createOwnerAlert({title:'WhatsApp atualizado',body:`${matchedEmail||'Um assinante'} confirmou um novo WhatsApp.`,type:'conta',email:matchedEmail})}bridge.toSites(bridge.event('whatsapp.verified',{phone},'bot'))}
           return
         }
@@ -1132,6 +1144,7 @@ wss.on('connection', (ws, _req, pathname) => {
   if (pathname === '/ws/owner') {
     bridge.addOwner(ws)
     ws.send(JSON.stringify(bridge.event('bridge.ready', bridge.status(), 'api')))
+    if (bridge.status().botConnected) bridge.toBots(bridge.event('whatsapp.groups.list', {}, 'api'))
     return
   }
 
