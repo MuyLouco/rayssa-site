@@ -1,4 +1,6 @@
 (()=>{
+  const API_BASE='https://api.rayssamd.shop';
+  const apiFetch=(path,options={})=>fetch(API_BASE+path,{...options,credentials:'include'});
   const card=document.getElementById('waVerifyCard'),btn=document.getElementById('waVerifyBtn'),title=document.getElementById('waVerifyTitle'),txt=document.getElementById('waVerifyText'),st=document.getElementById('waVerifyStatus');
   const dlg=document.getElementById('waAppChoiceDialog'),close=document.getElementById('waAppChoiceClose'),normal=document.getElementById('waOpenNormal'),business=document.getElementById('waOpenBusiness'),hint=document.getElementById('waChoiceHint');
   if(!card||!btn)return;
@@ -30,20 +32,20 @@
     if(typeof dlg?.showModal==='function')dlg.showModal();
   }
   async function status(){
-    try{const r=await fetch('/api/member/whatsapp/verification/status',{cache:'no-store',credentials:'same-origin'}),d=await r.json();if(r.ok&&d.ok&&paint(d))return true;
+    try{const r=await apiFetch('/api/member/whatsapp/verification/status',{cache:'no-store',credentials:'same-origin'}),d=await r.json();if(r.ok&&d.ok&&paint(d))return true;
       if(deadline&&Date.now()>deadline){stop();deadline=0;btn.disabled=false;btn.textContent=currentVerified?'Trocar WhatsApp':'Gerar novo código';st.textContent='O código expirou. Gere outro para tentar novamente.'}
     }catch{}return false;
   }
   async function start(){
     btn.disabled=true;st.textContent='Gerando verificação…';
-    try{const r=await fetch('/api/member/whatsapp/verification/start',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:'{}'}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.detail||'Não foi possível iniciar a verificação.');
+    try{const r=await apiFetch('/api/member/whatsapp/verification/start',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:'{}'}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.detail||'Não foi possível iniciar a verificação.');
       deadline=Number(d.expiresAt||0);st.textContent='Escolha o WhatsApp certo e envie a mensagem pronta. A Rayssa não responde.';btn.textContent='Aguardando mensagem…';showChoice(d);stop();timer=setInterval(status,1500);
     }catch(e){btn.disabled=false;btn.textContent=currentVerified?'Trocar WhatsApp':'Verificar WhatsApp';st.textContent=e.message}
   }
   btn.addEventListener('click',start);close?.addEventListener('click',()=>dlg?.close());
   normal?.addEventListener('click',()=>{if(hint)hint.textContent='Aguardando a mensagem pelo WhatsApp normal…'});
   business?.addEventListener('click',()=>{if(hint)hint.textContent='Aguardando a mensagem pelo WhatsApp Business…'});
-  fetch('/api/member/whatsapp/verification/status',{cache:'no-store',credentials:'same-origin'}).then(r=>r.json()).then(d=>{
+  apiFetch('/api/member/whatsapp/verification/status',{cache:'no-store',credentials:'same-origin'}).then(r=>r.json()).then(d=>{
     const verified=paint(d);
     if(!verified&&d?.pending){deadline=Number(d.expiresAt||0);btn.disabled=false;btn.textContent='Abrir WhatsApp';st.textContent='Há uma verificação pendente. Você pode gerar outra se precisar.';stop();timer=setInterval(status,1500)}
   }).catch(()=>{});
