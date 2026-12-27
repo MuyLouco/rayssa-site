@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s);
-const $$=s=>[...document.querySelectorAll(s)];
+const $=s=>[...document.querySelectorAll(s)];
+const API_BASE='https://api.rayssamd.shop';
 
 function txt(sel,value){const el=$(sel);if(el)el.textContent=value}
 function cls(sel,base,state){const el=$(sel);if(el)el.className=`${base}${state?` ${state}`:''}`}
@@ -24,7 +25,7 @@ function setLiveState(apiOk,botOk){
 
 async function status(){
   try{
-    const r=await fetch('/api/status',{cache:'no-store'});
+    const r=await fetch(API_BASE+'/api/status',{cache:'no-store',credentials:'include'});
     const d=await r.json();
     setLiveState(!!d.ok,!!d.botConnected);
   }catch{setLiveState(false,false)}
@@ -82,12 +83,12 @@ productNavigation();
 
 async function accountHeader(){
   try{
-    const r=await fetch('/api/auth/me',{cache:'no-store'}); if(!r.ok)return;
+    const r=await fetch(API_BASE+'/api/auth/me',{cache:'no-store',credentials:'include'}); if(!r.ok)return;
     const d=await r.json(); if(!d.ok||!d.user)return;
     const name=d.user.name||d.user.email.split('@')[0]||'Membro';
     txt('#drawerAccountName',name);txt('#drawerAccountMeta',d.user.email);
     txt('#drawerRole',d.user.isOwner?'CONTA DO DONO':'CONTA RAYSSA');
-    const a=$('#drawerAvatar');if(a){a.textContent=name.trim().charAt(0).toUpperCase()||'R';try{const pr=await fetch('/api/member/profile',{cache:'no-store',credentials:'same-origin'}),pd=await pr.json();const av=pd?.profile?.avatarUrl;if(av){const img=document.createElement('img');img.alt='Foto de perfil';img.src=av+(av.includes('?')?'&':'?')+'v='+Date.now();img.onload=()=>{a.textContent='';a.appendChild(img);a.classList.add('hasImage')}}}catch{}}
+    const a=$('#drawerAvatar');if(a){a.textContent=name.trim().charAt(0).toUpperCase()||'R';try{const pr=await fetch(API_BASE+'/api/member/profile',{cache:'no-store',credentials:'include'}),pd=await pr.json();const av=pd?.profile?.avatarUrl;if(av){const img=document.createElement('img');img.alt='Foto de perfil';img.src=av+(av.includes('?')?'&':'?')+'v='+Date.now();img.onload=()=>{a.textContent='';a.appendChild(img);a.classList.add('hasImage')}}}catch{}}
     const mini=$('.rsMemberMini');if(mini)mini.textContent='MINHA CONTA';
     const ownerDrawer=$('#ownerDrawerAccess');if(ownerDrawer)ownerDrawer.hidden=!d.user.isOwner;
     const ownerEnd=$('#ownerEndAccess');if(ownerEnd)ownerEnd.hidden=!d.user.isOwner;
