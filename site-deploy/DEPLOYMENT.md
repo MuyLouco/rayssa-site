@@ -1,0 +1,1 @@
+Static site deployment is configured from this directory. Wrangler config: ./wrangler.toml. Assets are served from ../public. The API bridge remains deployed separately.
