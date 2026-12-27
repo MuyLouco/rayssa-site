@@ -214,9 +214,17 @@
   let accountLoaded=false;
   function prepareWhatsappField(profile={}){
     const w=document.querySelector('#accountWhatsappInput');if(!w)return;
-    w.value=profile.whatsapp||'';w.readOnly=true;w.classList.add('accountWhatsappLocked');w.placeholder='Verifique seu WhatsApp';
+    w.value=profile.whatsapp||'';
+    w.readOnly=false;
+    w.disabled=false;
+    w.type='tel';
+    w.inputMode='tel';
+    w.autocomplete='tel';
+    w.classList.remove('accountWhatsappLocked');
+    w.placeholder='Digite ou cole seu número com DDD';
+    w.setAttribute('aria-label','Número de WhatsApp com DDD');
     let wrap=w.closest('.verifiedPhoneWrap');
-    if(!wrap){wrap=document.createElement('div');wrap.className='verifiedPhoneWrap';w.parentNode.insertBefore(wrap,w);wrap.appendChild(w);const b=document.createElement('button');b.type='button';b.className='accountWhatsappChange';b.textContent=profile.whatsappVerified?'Trocar WhatsApp':'Verificar WhatsApp';b.addEventListener('click',()=>document.getElementById('waVerifyBtn')?.click());wrap.appendChild(b)}
+    if(!wrap){wrap=document.createElement('div');wrap.className='verifiedPhoneWrap';w.parentNode.insertBefore(wrap,w);wrap.appendChild(w);const b=document.createElement('button');b.type='button';b.className='accountWhatsappChange';b.textContent=profile.whatsappVerified?'Trocar WhatsApp':'Verificar WhatsApp';b.addEventListener('click',()=>{const digits=String(w.value||'').replace(/\\D/g,'');if(digits.length<10){const st=document.querySelector('#accountSaveStatus');if(st)st.textContent='Digite seu número com DDD antes de iniciar a verificação.';w.focus();return}document.getElementById('waVerifyBtn')?.click()});wrap.appendChild(b)}
     else {const b=wrap.querySelector('.accountWhatsappChange');if(b)b.textContent=profile.whatsappVerified?'Trocar WhatsApp':'Verificar WhatsApp'}
   }
   async function loadAccountProfile(force=false){
