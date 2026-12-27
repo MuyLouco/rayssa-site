@@ -65,8 +65,8 @@ async function proxyAuth(request) {
     return new Response(null, { status: 204, headers: {
       "Access-Control-Allow-Origin": origin,
       "Access-Control-Allow-Credentials": "true",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
       "Access-Control-Max-Age": "86400",
       "Vary": "Origin"
     }});
@@ -102,7 +102,7 @@ async function proxyAuth(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/auth/")) return proxyAuth(request);
+    if (url.pathname.startsWith("/api/")) return proxyAuth(request);
     const id = env.RAYSSA_BRIDGE.idFromName("main");
     return env.RAYSSA_BRIDGE.get(id).fetch(request);
   }
