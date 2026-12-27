@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const $=s=>[...document.querySelectorAll(s)];
+const $$=s=>[...document.querySelectorAll(s)];
 const API_BASE='https://api.rayssamd.shop';
 
 function txt(sel,value){const el=$(sel);if(el)el.textContent=value}
