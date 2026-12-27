@@ -1,6 +1,6 @@
 'use strict'
 const $ = s => document.querySelector(s)
-const $ = s => [...document.querySelectorAll(s)]
+const $$ = s => [...document.querySelectorAll(s)]
 const API_BASE = 'https://api.rayssamd.shop'
 const apiFetch = (path, options = {}) => fetch(API_BASE + path, { ...options, credentials: 'include' })
 let ws = null
