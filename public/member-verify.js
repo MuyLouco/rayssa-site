@@ -54,3 +54,5 @@
   }).catch(()=>{});
   window.addEventListener('focus',()=>setTimeout(status,350));
 })();
+
+// Deploy trigger: publish WhatsApp verification fix.
