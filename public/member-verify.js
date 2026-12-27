@@ -4,7 +4,7 @@
   const card=document.getElementById('waVerifyCard'),btn=document.getElementById('waVerifyBtn'),title=document.getElementById('waVerifyTitle'),txt=document.getElementById('waVerifyText'),st=document.getElementById('waVerifyStatus');
   const dlg=document.getElementById('waAppChoiceDialog'),close=document.getElementById('waAppChoiceClose'),normal=document.getElementById('waOpenNormal'),business=document.getElementById('waOpenBusiness'),hint=document.getElementById('waChoiceHint');
   if(!card||!btn)return;
-  document.querySelector('[data-member-page="perfil"]')?.appendChild(card);
+  document.querySelector('[data-member-page="conta"]')?.appendChild(card);
   let timer=null,deadline=0,currentVerified=false;
   function stop(){if(timer){clearInterval(timer);timer=null}}
   function syncPhoneInput(phone=''){
