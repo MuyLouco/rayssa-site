@@ -1034,10 +1034,10 @@ server.on('upgrade', (req, socket, head) => {
     let requestOrigin = ''
     try { requestOrigin = new URL(origin || '').origin } catch {}
     if (!allowedOrigins.has(requestOrigin)) {
-      socket.write('HTTP/1.1 403 Forbidden\\r\\n\\r\\n'); socket.destroy(); return
+      socket.write('HTTP/1.1 403 Forbidden\r\n\r\n'); socket.destroy(); return
     }
     if (!getOwnerMemberSession({ headers: req.headers })) {
-      socket.write('HTTP/1.1 403 Forbidden\\r\\n\\r\\n'); socket.destroy(); return
+      socket.write('HTTP/1.1 403 Forbidden\r\n\r\n'); socket.destroy(); return
     }
   }
 
