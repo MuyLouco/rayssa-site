@@ -1,6 +1,7 @@
 name = "rayssa-bridge"
 main = "worker.js"
 compatibility_date = "2026-12-24"
+routes = [{ pattern = "api.rayssamd.shop/*", zone_name = "rayssamd.shop" }]
 
 [durable_objects]
 bindings = [
