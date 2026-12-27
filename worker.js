@@ -90,6 +90,10 @@ async function proxyAuth(request) {
       headers: { "Cache-Control": "no-store" }
     });
   }
+  // WebSocket responses (101) must be returned directly. Wrapping them in
+  // a new Response breaks the upgrade handshake.
+  if (request.headers.get("Upgrade")?.toLowerCase() === "websocket") return upstream;
+
   const out = new Response(upstream.body, upstream);
   if (SITE_ORIGINS.has(origin)) {
     out.headers.set("Access-Control-Allow-Origin", origin);
@@ -102,7 +106,11 @@ async function proxyAuth(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) return proxyAuth(request);
+    // Keep HTTP API and WebSocket traffic on the same Node bridge.
+    // This prevents separate socket registries for the bot and the dashboard.
+    if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/ws/")) {
+      return proxyAuth(request);
+    }
     const id = env.RAYSSA_BRIDGE.idFromName("main");
     return env.RAYSSA_BRIDGE.get(id).fetch(request);
   }
