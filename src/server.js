@@ -976,7 +976,7 @@ app.post('/api/site/event', sameOrigin, siteLimiter, (req, res) => {
 
 
 
-app.post('/api/owner/control', sameOrigin, requireOwner, siteLimiter, (req, res) => {
+app.post('/api/owner/control', sameOrigin, requireOwner, siteLimiter, async (req, res) => {
   const action = String(req.body?.action || '').trim()
   const args = req.body?.args && typeof req.body.args === 'object' && !Array.isArray(req.body.args) ? req.body.args : {}
   if (!action || action.length > 80 || !/^[a-z0-9_.-]+$/i.test(action)) {
@@ -986,10 +986,15 @@ app.post('/api/owner/control', sameOrigin, requireOwner, siteLimiter, (req, res)
   try { encoded = JSON.stringify(args) } catch { return res.status(400).json({ ok: false, error: 'invalid_args' }) }
   if (encoded.length > 16_000) return res.status(413).json({ ok: false, error: 'args_too_large' })
 
-  const evt = bridge.event('control.invoke', { action, args }, 'owner')
-  const deliveredToBots = bridge.toBots(evt)
-  console.log(`[OWNER→BOT] control.invoke:${action} | event=${evt.id} | bots=${deliveredToBots}`)
-  return res.status(deliveredToBots ? 202 : 503).json({ ok: deliveredToBots > 0, eventId: evt.id, action, deliveredToBots })
+  try {
+    const data = await invokePublicControl(action, args, 15000)
+    console.log(`[OWNER→BOT] control.invoke:${action} | result=ok`)
+    return res.json({ ok: true, action, data })
+  } catch (err) {
+    const detail = String(err?.message || err).slice(0, 300)
+    console.warn(`[OWNER→BOT] control.invoke:${action} | error=${detail}`)
+    return res.status(503).json({ ok: false, error: 'control_failed', detail })
+  }
 })
 
 app.post('/api/owner/event', sameOrigin, requireOwner, siteLimiter, (req, res) => {
