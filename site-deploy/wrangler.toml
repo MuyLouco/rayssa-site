@@ -1,5 +1,6 @@
 name = "rayssa-site"
 compatibility_date = "2026-12-26"
 
+# Static website only. Keep the API bridge in the root wrangler.toml.
 [assets]
-directory = "../public"
+directory = "./public"
