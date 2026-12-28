@@ -56,7 +56,7 @@ export class RayssaBridge {
 }
 
 const SITE_ORIGINS = new Set(["https://rayssamd.shop", "https://www.rayssamd.shop"]);
-const BACKEND = "http://node.waifly.com:27306";
+const BACKEND = "http://node5.waifly.com:25183";
 
 async function proxyAuth(request) {
   const origin = request.headers.get("Origin") || "";
