@@ -38,8 +38,14 @@ jobs:
           # A rota existente é administrada separadamente. Publique apenas a
           # versão do Worker, sem modificar os triggers/DNS do domínio.
           TAG="git-${GITHUB_SHA:0:12}"
-          npx --yes wrangler@4 versions upload --config wrangler.toml --tag "$TAG"
-          npx --yes wrangler@4 versions deploy --config wrangler.toml --version-tag "$TAG" --percentage 100 --yes
+          set -euo pipefail
+          NO_COLOR=1 npx --yes wrangler@4 versions upload --config wrangler.toml --tag "$TAG" | tee worker-upload.log
+          VERSION_ID="$(sed -nE 's/^Worker Version ID: ([0-9a-fA-F-]{36})[[:space:]]*$/\1/p' worker-upload.log | tail -n 1)"
+          if [ -z "$VERSION_ID" ]; then
+            echo "::error::Não foi possível identificar a versão enviada do Worker."
+            exit 1
+          fi
+          npx --yes wrangler@4 versions deploy --config wrangler.toml --version-id "$VERSION_ID" --percentage 100 --yes
       - name: Validar autenticação publicada
         shell: bash
         run: |
