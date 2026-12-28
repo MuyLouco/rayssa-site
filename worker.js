@@ -56,7 +56,7 @@ export class RayssaBridge {
 }
 
 const SITE_ORIGINS = new Set(["https://rayssamd.shop", "https://www.rayssamd.shop"]);
-const BACKEND = "http://node5.waifly.com:25183";
+const BACKEND = "https://rayssa-api.wispbyte.app";
 
 function backendUnavailable(origin) {
   const headers = new Headers({ "Cache-Control": "no-store", "X-Rayssa-Proxy": "worker" });
