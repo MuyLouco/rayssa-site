@@ -1,5 +1,6 @@
 name = "rayssa-bridge"
 main = "worker.js"
+keep_vars = true
 compatibility_date = "2026-12-24"
 routes = [{ pattern = "api.rayssamd.shop/*", zone_name = "rayssamd.shop" }]
 

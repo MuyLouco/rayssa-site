@@ -38,7 +38,7 @@ jobs:
           # A rota existente é administrada separadamente. Publique apenas a
           # versão do Worker, sem modificar os triggers/DNS do domínio.
           TAG="git-${GITHUB_SHA:0:12}"
-          npx --yes wrangler@4 versions upload --config wrangler.toml --tag "$TAG" --keep-vars
+          npx --yes wrangler@4 versions upload --config wrangler.toml --tag "$TAG"
           npx --yes wrangler@4 versions deploy --config wrangler.toml --version-tag "$TAG" --percentage 100 --yes
       - name: Validar autenticação publicada
         shell: bash
