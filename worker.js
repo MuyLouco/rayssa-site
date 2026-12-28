@@ -58,6 +58,16 @@ export class RayssaBridge {
 const SITE_ORIGINS = new Set(["https://rayssamd.shop", "https://www.rayssamd.shop"]);
 const BACKEND = "http://node5.waifly.com:25183";
 
+function backendUnavailable(origin) {
+  const headers = new Headers({ "Cache-Control": "no-store", "X-Rayssa-Proxy": "worker" });
+  if (SITE_ORIGINS.has(origin)) {
+    headers.set("Access-Control-Allow-Origin", origin);
+    headers.set("Access-Control-Allow-Credentials", "true");
+    headers.set("Vary", "Origin");
+  }
+  return Response.json({ ok: false, error: "auth_backend_unreachable", message: "O serviço de autenticação está temporariamente indisponível." }, { status: 502, headers });
+}
+
 async function proxyAuth(request) {
   const origin = request.headers.get("Origin") || "";
   if (request.method === "OPTIONS") {
@@ -72,10 +82,10 @@ async function proxyAuth(request) {
     }});
   }
   const headers = new Headers(request.headers);
-  headers.delete("host");
-  headers.set("X-Forwarded-Host", "node.waifly.com:27306");
-  headers.set("X-Forwarded-Proto", "https");
   const target = new URL(request.url);
+  headers.delete("host");
+  headers.set("X-Forwarded-Host", target.host);
+  headers.set("X-Forwarded-Proto", "https");
   let upstream;
   try {
     upstream = await fetch(BACKEND + target.pathname + target.search, {
@@ -85,16 +95,17 @@ async function proxyAuth(request) {
       redirect: "manual"
     });
   } catch (error) {
-    return Response.json({ ok: false, error: "auth_backend_unreachable", message: "O serviço de autenticação não está disponível neste endereço." }, {
-      status: 502,
-      headers: { "Cache-Control": "no-store" }
-    });
+    return backendUnavailable(origin);
   }
   // WebSocket responses (101) must be returned directly. Wrapping them in
   // a new Response breaks the upgrade handshake.
   if (request.headers.get("Upgrade")?.toLowerCase() === "websocket") return upstream;
 
+  // Falhas do host Cloudflare não são respostas válidas da API.
+  if (upstream.status >= 521 && upstream.status <= 526) return backendUnavailable(origin);
+
   const out = new Response(upstream.body, upstream);
+  out.headers.set("X-Rayssa-Proxy", "worker");
   if (SITE_ORIGINS.has(origin)) {
     out.headers.set("Access-Control-Allow-Origin", origin);
     out.headers.set("Access-Control-Allow-Credentials", "true");

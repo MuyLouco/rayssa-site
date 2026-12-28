@@ -35,4 +35,17 @@ jobs:
             echo "::error::Configure CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID nos GitHub Actions Secrets."
             exit 1
           fi
-          npx --yes wrangler@4 deploy --config wrangler.toml
+          # A rota existente é administrada separadamente. Publique apenas a
+          # versão do Worker, sem modificar os triggers/DNS do domínio.
+          TAG="git-${GITHUB_SHA:0:12}"
+          npx --yes wrangler@4 versions upload --config wrangler.toml --tag "$TAG" --keep-vars
+          npx --yes wrangler@4 versions deploy --config wrangler.toml --version-tag "$TAG" --percentage 100 --yes
+      - name: Validar autenticação publicada
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --retry 8 --retry-all-errors --retry-delay 10 --connect-timeout 10 --max-time 20 \
+            https://api.rayssamd.shop/health | jq -e '.ok == true and .service == "rayssa-bridge-worker"' >/dev/null
+          curl --silent --show-error --fail --retry 8 --retry-all-errors --retry-delay 10 --connect-timeout 10 --max-time 20 \
+            https://api.rayssamd.shop/api/auth/google/status | jq -e '.ok == true and .configured == true and (.clientId | type == "string" and length > 0)' >/dev/null
+          echo "Worker e configuração do login Google respondendo corretamente."
