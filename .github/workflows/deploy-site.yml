@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "public/**"
+      - "frontend-v5/**"
       - "site-deploy/**"
       - ".github/workflows/deploy-site.yml"
   workflow_dispatch:
@@ -26,6 +27,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Compilar frontend atualizado
+        working-directory: frontend-v5
+        run: |
+          npm ci
+          node scripts/build-production.mjs
+          cp -R publish/. ../public/
       - name: Publicar arquivos do site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
