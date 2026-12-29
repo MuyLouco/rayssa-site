@@ -41,3 +41,16 @@
 @media(max-width:850px){.cleanHero{gap:26px;padding:40px 0 28px}.cleanLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.cleanHero{grid-template-columns:1fr;padding:36px 0 24px;gap:23px}.cleanStatus{padding:17px}.cleanStatusMain{margin:12px 0}.cleanLinks{grid-template-columns:1fr;gap:8px}.cleanHome .cleanLinks a{min-height:66px;padding:10px 12px}.cleanQuick{padding-bottom:24px}.cleanHelp{margin-top:8px}.cleanHome .rsMemberMini{display:none}.cleanHome .rsHeader{min-height:58px}.cleanHome .cleanMain{min-height:0}.cleanMember .memberRouteTabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px!important;overflow:visible!important;position:static!important;margin:6px 0 14px!important;padding:5px!important}.cleanMember .memberRouteTabs a{white-space:normal!important;text-align:center;line-height:1.15!important;justify-content:center!important;min-height:42px!important;font-size:11px!important;padding:7px 2px!important}.cleanMember .memberRouteTabs a:last-child{grid-column:span 2}}
 @media(max-width:350px){.cleanMember .memberRouteTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.cleanMember .memberRouteTabs a:last-child{grid-column:span 3}}
+
+/* Rose 4.5 — incremental production theme */
+body.cleanHome,body.cleanLogin{--bg:#09080a;--surface:#111013;--surface2:#201820;--line:#361a29;--blue:#ff5a9e;--muted:#c1b4be;background:#09080a!important;color:#faf5f8}
+.cleanHome .rsHeader,.cleanHome .cleanStatus,.cleanHome .cleanLinks a,.cleanLogin .authCard{background:#111013!important;border-color:#361a29!important;box-shadow:none!important}
+.cleanHome .cleanHeroCopy h1 span,.cleanHome .cleanLinks i,.cleanHome .cleanStatusDetails summary,.cleanLogin .authWelcomeBrand b{color:#ff5a9e!important}
+.cleanHome .cleanCTA,.cleanLogin .authPrimary{background:#d51b70!important;border-color:#d51b70!important;color:#fff!important;box-shadow:none!important}
+.cleanHome .cleanCTA:hover,.cleanLogin .authPrimary:hover{background:#c21863!important}
+.cleanHome .quickSymbol,.cleanLogin .authMode .active{background:#361a29!important;border-color:#69304c!important;color:#ff5a9e!important}
+.cleanLogin .authWelcome{background:#111013!important;border-color:#361a29!important}
+.cleanLogin .authGlow,.cleanLogin .authGrid{display:none!important}
+.cleanLogin .authLogo,.cleanLogin .authWelcomeMark{background:#d51b70!important;color:#fff!important;box-shadow:none!important}
+.cleanLogin input{accent-color:#d51b70}
+.cleanLogin input:focus-visible,.cleanHome a:focus-visible,.cleanLogin button:focus-visible{outline:2px solid #ff5a9e;outline-offset:2px}
