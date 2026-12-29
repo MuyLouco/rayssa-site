@@ -211,3 +211,12 @@
 @media(max-width:760px){.studioTheme.studioOwner .panelWrap{width:calc(100% - 24px)!important}.studioTheme.studioOwner .studioOwnerAccount{padding:8px 9px;min-height:38px;font-size:11px}.studioTheme.studioOwner .topActions{flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:440px){.studioTheme.studioOwner .panelTopbar{flex-wrap:wrap;gap:10px}.studioTheme.studioOwner .topActions{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.studioTheme *, .studioTheme *::before,.studioTheme *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Override the previous horizontal hero and image-backed logo rules. */
+.rsSite.studioTheme .studioHeroCopy h1{display:block!important;white-space:normal!important;overflow-wrap:normal!important;font-size:clamp(39px,5.05vw,68px)!important;max-width:100%}
+.rsSite.studioTheme .studioHeroCopy h1 br{display:none!important}
+.rsSite.studioTheme .studioHeroCopy h1 span{display:block!important;white-space:normal!important;max-width:100%;overflow-wrap:break-word}
+.rsSite.studioTheme .rsHeaderV5{display:flex!important;justify-content:space-between!important;align-items:center!important}
+.rsSite.studioTheme .rsHeaderActions{margin-left:auto!important;width:auto!important}
+.studioTheme .authLogo span,.studioTheme .rsLogoMark span{opacity:1!important;visibility:visible!important;color:#fff!important;position:relative!important;font-size:23px!important;font-weight:850!important;line-height:1!important}
+@media(max-width:760px){.rsSite.studioTheme .studioHeroCopy h1{font-size:clamp(36px,9.7vw,56px)!important}.rsSite.studioTheme .rsHeaderActions{gap:6px!important}}
