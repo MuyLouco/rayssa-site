@@ -1,6 +1,6 @@
 (async()=>{
   try{
-    const r=await fetch('/api/support/profile',{cache:'no-store',credentials:'same-origin'});
+    const r=await fetch('https://api.rayssamd.shop/api/support/profile',{cache:'no-store',credentials:'omit'});
     const d=await r.json();
     if(!r.ok||!d?.ok||!d?.profile)return;
     const p=d.profile,a=document.getElementById('supportProfileAvatar'),n=document.getElementById('supportProfileName');

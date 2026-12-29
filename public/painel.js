@@ -10,6 +10,7 @@ let rents = []
 let selectedRent = null
 let rentFilter = 'all'
 let currentTab = 'overview'
+let statusLoading=false, dashboardLoading=false, ownerAuthenticated=false
 let reconnectTimer = null
 let rentPlans = []
 let rentHistory = []
@@ -60,6 +61,7 @@ function show(ok, user = null) {
   const gate = $('#accessGuard')
   if (gate) gate.classList.toggle('hidden', ok)
   $('#panelView').classList.toggle('hidden', !ok)
+  ownerAuthenticated=ok
   if (ok) {
     const label = $('#ownerIdentity')
     if (label && user) label.textContent = `${user.name || 'Luis'} · ${user.email || user.username || ''}`
@@ -75,6 +77,7 @@ $('#logout').addEventListener('click', async () => {
 })
 
 async function refreshStatus() {
+  if(!ownerAuthenticated||statusLoading||document.hidden)return;statusLoading=true;
   try {
     const r = await apiFetch('/api/status', { cache: 'no-store' })
     const d = await r.json()
@@ -88,7 +91,7 @@ async function refreshStatus() {
     $('#oBot').textContent = 'Offline'
     $('#ownerStatus').textContent = '● Sem conexão'
     $('#ownerStatus').classList.add('offlinePill')
-  }
+  } finally {statusLoading=false}
 }
 
 
@@ -96,6 +99,7 @@ function fmtBytes(v){const n=Number(v||0);if(!n)return'—';const u=['B','KB','M
 function fmtUptime(sec){sec=Math.max(0,Number(sec||0));const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60);return d?`${d}d ${h}h`:`${h}h ${m}m`}
 function setBar(id,value){const el=$(id);if(el)el.style.width=`${Math.max(0,Math.min(100,Number(value||0)))}%`}
 async function loadOwnerDashboard(){
+  if(!ownerAuthenticated||dashboardLoading||document.hidden)return;dashboardLoading=true;
   const btn=$('#refreshDashboard');if(btn){btn.disabled=true;btn.textContent='Atualizando…'}
   try{const r=await apiFetch('/api/owner/dashboard',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha ao carregar estatísticas.');
     $('#dashAccounts').textContent=d.accounts.total;$('#dashAccountsMeta').textContent=`${d.accounts.activeSessions} sessão(ões) ativa(s)`;$('#dashRents').textContent=d.rent.total==null?'—':d.rent.total;$('#dashRentsMeta').textContent=d.rent.total==null?'Rayssa indisponível':`${d.rent.clients} clientes · ${d.rent.owner} dono`;$('#dashPush').textContent=d.notifications.subscriptions;$('#dashOrders').textContent=d.commerce.orders;$('#dashOrdersMeta').textContent=`${d.commerce.paid} pago(s) · ${d.commerce.pendingTopups} recarga(s) pendente(s)`;
@@ -104,7 +108,7 @@ async function loadOwnerDashboard(){
     const cpuPct=Math.min(100,Math.round((Number(d.host.load1||0)/Math.max(1,Number(d.host.cpuCount||1)))*100));$('#hostCpuLoad').textContent=`${cpuPct}%`;setBar('#hostCpuBar',cpuPct);$('#hostCpuText').textContent=`load ${Number(d.host.load1||0).toFixed(2)} · ${d.host.cpuCount} vCPU`;
     const disk=d.host.disk?.percent||0;$('#hostDiskPercent').textContent=d.host.disk?`${disk}%`:'—';setBar('#hostDiskBar',disk);$('#hostDiskText').textContent=d.host.disk?`${fmtBytes(d.host.disk.used)} de ${fmtBytes(d.host.disk.total)}`:'não disponível';
     $('#hostUptime').textContent=fmtUptime(d.host.uptime?.system);$('#hostNode').textContent=d.host.node;$('#hostProcessMemory').textContent=fmtBytes(d.host.memory?.processRss);$('#hostPlatform').textContent=`${d.host.platform} · ${d.host.arch}`;
-  }catch(e){log(e.message,'bad')}finally{if(btn){btn.disabled=false;btn.textContent='Atualizar'}}
+  }catch(e){log(e.message,'bad')}finally{dashboardLoading=false;if(btn){btn.disabled=false;btn.textContent='Atualizar'}}
 }
 $('#refreshDashboard')?.addEventListener('click',loadOwnerDashboard)
 async function runMaintenance(action,label){const st=$('#maintenanceStatus');if(st)st.textContent='Executando…';try{const r=await apiFetch('/api/owner/maintenance',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({action})}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível executar.');if(st)st.textContent=`${label}: ${d.removed||0} item(ns) removido(s).`;loadOwnerDashboard()}catch(e){if(st)st.textContent=e.message}}
@@ -251,10 +255,10 @@ $('#send').addEventListener('click', async e => {
 
 $('#clearLogs').addEventListener('click', () => { $('#logs').replaceChildren(); log('Logs limpos.') })
 
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshStatus(); loadOwnerDashboard() } })
+document.addEventListener('visibilitychange', () => { if (!document.hidden&&ownerAuthenticated) { refreshStatus(); if(currentTab==='overview'||currentTab==='settings')loadOwnerDashboard() } })
 bindNavigation()
 session()
-setInterval(()=>{refreshStatus();if(currentTab==='overview')loadOwnerDashboard()}, 20000)
+setInterval(()=>{if(document.hidden||!ownerAuthenticated)return;refreshStatus();if(currentTab==='overview')loadOwnerDashboard()}, 30000)
 
 function rentStatusLabel(r) {
   if (r.infinite || r.status === 'infinite') return 'Infinito'

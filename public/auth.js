@@ -16,7 +16,7 @@
     }
   }
   function safeNext(){if(reauth)return '/membro.html#conta';const n=params.get('next')||'/inicio.html';try{const u=new URL(n,location.origin);return n.startsWith('/')&&u.origin===location.origin?u.pathname+u.search+u.hash:'/inicio.html'}catch{return '/inicio.html'}}
-  function setMode(v){mode=v;const reg=v==='register';loginBtn.classList.toggle('active',!reg);registerBtn.classList.toggle('active',reg);nameField.hidden=!reg;nameInput.required=reg;pass.autocomplete=reg?'new-password':'current-password';submit.textContent=reg?'Criar conta':'Entrar';status.textContent=''}
+  function setMode(v){mode=v;const reg=v==='register';loginBtn.classList.toggle('active',!reg);registerBtn.classList.toggle('active',reg);loginBtn.setAttribute('aria-pressed',String(!reg));registerBtn.setAttribute('aria-pressed',String(reg));pass.minLength=reg?8:1;nameField.hidden=!reg;nameInput.required=reg;pass.autocomplete=reg?'new-password':'current-password';submit.textContent=reg?'Criar conta':'Entrar';status.textContent=''}
   function setGoogleBusy(v){googleBtn.disabled=v;googleBtn.querySelector('b').textContent=v?'Abrindo Google...':'Continuar com Google'}
   async function finishGoogle(credential){
     setGoogleBusy(true);showStatus('');
@@ -33,8 +33,8 @@
       const gs=await apiFetch('/api/auth/google/status',{cache:'no-store'});const g=await readJson(gs);if(!gs.ok||!g.clientId)throw new Error('Google não configurado.');
       await waitGoogle();
       google.accounts.id.initialize({client_id:g.clientId,callback:r=>r?.credential&&finishGoogle(r.credential),auto_select:false,cancel_on_tap_outside:true,use_fedcm_for_prompt:true});
-      googleReady=true;googleBtn.disabled=false;
-    }catch(e){googleBtn.disabled=true;googleBtn.title=e.message||'Google indisponível';if(reauth)showStatus('Não foi possível conectar ao Google. Volte e tente novamente.');}
+      googleReady=true;setGoogleBusy(false);
+    }catch(e){googleBtn.disabled=true;googleBtn.title=e.message||'Google indisponível';googleBtn.querySelector('b').textContent='Google indisponível no momento';showStatus(reauth?'Não foi possível conectar ao Google. Volte e tente novamente.':'Google indisponível agora. Você pode entrar com e-mail e senha ou tentar novamente.');}
   }
   $('#authPasswordToggle')?.addEventListener('click',()=>{const visible=pass.type==='password';pass.type=visible?'text':'password';const toggle=$('#authPasswordToggle');toggle.textContent=visible?'Ocultar':'Mostrar';toggle.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');});
   if(reauth){
@@ -44,6 +44,7 @@
   loginBtn.addEventListener('click',()=>setMode('login'));registerBtn.addEventListener('click',()=>setMode('register'));
   $('#guestAccess').addEventListener('click',()=>{sessionStorage.setItem('rayssa_guest','1');location.href='/inicio.html'});
   googleBtn.disabled=true;
+  googleBtn.querySelector('b').textContent='Conectando ao Google...';
   googleBtn.addEventListener('click',()=>{
     if(!googleReady)return;
     showStatus('');setGoogleBusy(true);
@@ -51,6 +52,7 @@
     setTimeout(()=>{if(!document.hidden)setGoogleBusy(false)},2500);
   });
   form.addEventListener('submit',async e=>{e.preventDefault();status.textContent='';submit.disabled=true;submit.textContent=mode==='register'?'Criando conta...':'Entrando...';try{const payload={email:email.value.trim(),password:pass.value};if(mode==='register')payload.name=nameInput.value.trim();const r=await apiFetch(`/api/auth/${mode==='register'?'register':'login'}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});const d=await readJson(r);if(!r.ok||!d.ok)throw new Error(d.message||({invalid_credentials:'E-mail ou senha incorretos.',email_exists:'Este e-mail já está cadastrado.',weak_password:'Use uma senha com pelo menos 8 caracteres.',invalid_email:'Digite um e-mail válido.'}[d.error])||'Não foi possível continuar.');location.replace(safeNext())}catch(err){status.textContent=err.message}finally{submit.disabled=false;submit.textContent=mode==='register'?'Criar conta':'Entrar'}});
+  setMode('login');
   (async()=>{
     if(params.get('auth')==='google-failed')status.textContent='Não foi possível concluir o acesso com Google.';
     try{const me=await apiFetch('/api/auth/me',{cache:'no-store'});if(me.ok){const d=await readJson(me);if(d.ok&&d.user&&!reauth)return location.replace(safeNext());if(reauth&&(!d.ok||!d.user?.googleLinked)){showStatus('Entre novamente para configurar a senha.');return;}}else if(reauth){showStatus('Sua sessão expirou. Entre novamente.');return;}}catch{if(reauth){showStatus('Não foi possível verificar sua sessão. Tente novamente.');return;}}

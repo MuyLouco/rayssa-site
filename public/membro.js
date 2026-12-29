@@ -108,6 +108,8 @@
     tabs.forEach(t => { const active=t.dataset.memberRoute===route; t.classList.toggle('active',active); if(active)t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
     if (title) title.textContent = routes[route][0];
     if (subtitle) subtitle.textContent = routes[route][1];
+    const activeTab=tabs.find(t=>t.dataset.memberRoute===route);
+    if(activeTab&&matchMedia('(max-width:899px)').matches){const nav=activeTab.parentElement;nav.scrollLeft=activeTab.offsetLeft-nav.offsetLeft-(nav.clientWidth-activeTab.offsetWidth)/2;}
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (route === 'loja') { loadPlans(); loadVipPlans(); }
     if (route === 'assinaturas') loadSubscriptions(true);

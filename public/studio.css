@@ -220,3 +220,24 @@
 .rsSite.studioTheme .rsHeaderActions{margin-left:auto!important;width:auto!important}
 .studioTheme .authLogo span,.studioTheme .rsLogoMark span{opacity:1!important;visibility:visible!important;color:#fff!important;position:relative!important;font-size:23px!important;font-weight:850!important;line-height:1!important}
 @media(max-width:760px){.rsSite.studioTheme .studioHeroCopy h1{font-size:clamp(36px,9.7vw,56px)!important}.rsSite.studioTheme .rsHeaderActions{gap:6px!important}}
+
+/* Shared application refinements – clearer contrast and touch targets. */
+.studioTheme .studioPrimary,.studioTheme .authPrimary,.memberV52.studioTheme :is(.accountForm button[type=submit],.walletAdd,.checkoutPrimary:not(.danger),.storeBuyBtn.wallet,.storeVerifyGate button,.memberPushActions button:first-child),.studioTheme.studioOwner .btn.primary{background:#4265d3!important;border-color:#748ff3!important;color:#fff!important}
+.studioTheme .studioPrimary:hover,.studioTheme .authPrimary:hover{background:#4b73e4!important}
+.memberV52.studioTheme .memberRouteTabs a{min-height:46px!important}
+.memberV52.studioTheme .memberProfileActions a,.memberV52.studioTheme .memberInlineEditBtn{min-height:44px;display:inline-flex;align-items:center}
+.studioTheme .notificationBell,.studioTheme .rsBackButton{min-height:44px;min-width:44px}
+.studioTheme .notificationPanel .notifyItem p,.studioTheme .notificationPanel .notifyItemMeta,.studioTheme .notificationPanelHead span{color:#b2c1d8!important}
+.studioTheme .notificationPanel .notificationPanelAll{color:#b6c8ff!important}
+.studioTheme .memberSettingsBlock,.studioTheme .studioSecurity{scroll-margin-top:135px}
+.studioTheme .studioPasswordInput button{min-height:44px}
+@media(max-width:899px){
+ .memberV52.studioTheme .memberRouteTabs{overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#52678b #111b2b}
+ .memberV52.studioTheme .memberRouteStage{min-width:0}
+ .memberV52.studioTheme .studioPasswordForm input,.memberV52.studioTheme .accountForm input{font-size:16px!important}
+}
+@media(max-width:420px){
+ .authPage.studioTheme .authCard{padding:22px 18px}
+ .studioTheme.studioOwner .topActions{gap:7px}
+}
+.studioTheme :is(.memberBrandMark,.panelBrandMark){background-image:url('/rayssa-brand.svg')!important;background-size:cover!important;background-position:center!important}
