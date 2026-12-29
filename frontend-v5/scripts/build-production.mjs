@@ -1,0 +1,10 @@
+import {build} from "esbuild";
+import {readFile,writeFile,mkdir,copyFile} from "node:fs/promises";
+import {resolve} from "node:path";
+const root=resolve(import.meta.dirname,".."),out=resolve(root,"publish");
+await mkdir(resolve(out,"fonts"),{recursive:true});
+await copyFile(resolve(root,"node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2"),resolve(out,"fonts/geist.woff2"));
+await copyFile(resolve(root,"node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"),resolve(out,"fonts/manrope.woff2"));
+await build({stdin:{contents:'import React from "react";import {createRoot} from "react-dom/client";import Rayssa from "./components/Rayssa";createRoot(document.getElementById("root")).render(<Rayssa/>);',resolveDir:root,loader:"tsx"},bundle:true,minify:true,jsx:"automatic",platform:"browser",format:"iife",define:{"process.env.NODE_ENV":'"production"'},outfile:resolve(out,"rayssa-v5.js")});
+await writeFile(resolve(out,"rayssa-v5.css"),await readFile(resolve(root,"app/production.css")));
+await writeFile(resolve(out,"nova.html"),'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080709"><meta name="robots" content="noindex"><title>Rayssa — Seu grupo. Em sintonia.</title><link rel="icon" href="/rayssa-app-192.png"><link rel="stylesheet" href="/rayssa-v5.css"></head><body><div id="root"></div><noscript>Ative o JavaScript para acessar a Rayssa.</noscript><script defer src="/rayssa-v5.js"></script></body></html>');
