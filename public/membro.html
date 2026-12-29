@@ -7,34 +7,34 @@
   <title>Área do membro · Rayssa MD</title>
   <link rel="stylesheet" href="/styles.css?v=9.0.0">
   <link rel="stylesheet" href="/studio.css?v=11.0.0">
+  <link rel="stylesheet" href="/clean-v13.css">
   <link rel="icon" type="image/png" href="/rayssa-app-192.png">
   <link rel="apple-touch-icon" href="/rayssa-app-192.png">
   <link rel="manifest" href="/manifest.webmanifest?v=11.0.0">
 </head>
-<body class="memberV3 memberV52 studioTheme">
+<body class="memberV3 memberV52 studioTheme cleanMember">
 <header class="memberTop">
   <div class="memberTopInner">
     <button class="rsBackButton" id="memberBack" data-back-target="/inicio.html" type="button" aria-label="Voltar"><i></i></button>
     <a class="rsLogo memberLogo" href="/inicio.html"><span class="rsLogoMark"><span>R</span></span><span class="rsLogoType">RAYSSA <b>MD</b></span></a>
     <div class="memberTopActions">
-      <span class="memberTopLabel">MEMBRO</span>
-      <div class="notificationWrap"><button class="notificationBell" id="notificationBell" type="button" aria-label="Notificações"><svg class="notificationBellIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.2a5.5 5.5 0 0 1 11 0v2.7c0 2.3.8 3.6 1.9 4.8H4.6c1.1-1.2 1.9-2.5 1.9-4.8V9.2Z"/><path d="M9.7 19.1c.6.9 1.4 1.4 2.3 1.4s1.7-.5 2.3-1.4"/></svg><b id="notificationCount" hidden></b></button><section class="notificationPanel" id="notificationPanel"><div class="notificationPanelHead"><div><small>CENTRAL</small><b>Notificações</b><span id="notificationPanelMeta">Carregando...</span></div><button id="markNotificationsRead" type="button" hidden>Marcar lidas</button></div><div class="notificationList" id="notificationList"></div><a class="notificationPanelAll" href="/membro.html#notificacoes">Abrir central de notificações <span>›</span></a></section></div>
+      
+      <div class="notificationWrap"><button class="notificationBell" id="notificationBell" type="button" aria-label="Notificações"><svg class="notificationBellIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.2a5.5 5.5 0 0 1 11 0v2.7c0 2.3.8 3.6 1.9 4.8H4.6c1.1-1.2 1.9-2.5 1.9-4.8V9.2Z"/><path d="M9.7 19.1c.6.9 1.4 1.4 2.3 1.4s1.7-.5 2.3-1.4"/></svg><b id="notificationCount" hidden></b></button><section class="notificationPanel" id="notificationPanel"><div class="notificationPanelHead"><div><b>Notificações</b><span id="notificationPanelMeta">Carregando...</span></div><button id="markNotificationsRead" type="button" hidden>Marcar lidas</button></div><div class="notificationList" id="notificationList"></div><a class="notificationPanelAll" href="/membro.html#notificacoes">Abrir central de notificações <span>›</span></a></section></div>
     </div>
   </div>
 </header>
 
 <main class="memberShell memberAppShell">
   <section class="memberIntro memberIntroCompact">
-    <span>CONTA RAYSSA</span>
-    <h1 id="memberPageTitle">Meu perfil.</h1>
-    <p id="memberPageSubtitle">Dados da conta e assinatura da Rayssa.</p>
+    <h1 id="memberPageTitle">Meu perfil</h1>
+    <p id="memberPageSubtitle">Seus dados e foto de perfil.</p>
   </section>
 
   <nav class="memberTabs memberRouteTabs" aria-label="Navegação da área do membro">
     <a href="#perfil" data-member-route="perfil">Perfil</a>
     <a href="#carteira" data-member-route="carteira">Carteira</a>
     <a href="#loja" data-member-route="loja">Loja</a>
-    <a href="#assinaturas" data-member-route="assinaturas">Assinaturas</a>
+    <a href="#assinaturas" data-member-route="assinaturas">Meus grupos</a>
     <a href="#pagamentos" data-member-route="pagamentos">Pagamentos</a>
     <a href="#notificacoes" data-member-route="notificacoes">Notificações</a>
     <a href="#conta" data-member-route="conta">Configurações</a>
@@ -42,9 +42,8 @@
 
   <div class="memberRouteStage">
     <section class="memberSection memberRoutePage" data-member-page="perfil">
-      <div class="memberSectionHead"><span>01 / PERFIL</span><h2>Minha conta</h2></div>
       <div class="memberProfileGrid">
-        <article class="memberProfileMain"><div class="memberAvatarWrap"><button class="memberAvatar memberAvatarButton" id="memberAvatar" type="button" aria-label="Alterar foto de perfil">R</button><button class="memberAvatarEdit" id="memberAvatarEdit" type="button" aria-label="Alterar foto de perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5V20h3.5L18 9.5 14.5 6z"/><path d="m13.5 7 3.5 3.5"/></svg></button><input id="memberAvatarInput" type="file" accept="image/*" hidden></div><div class="memberProfileIdentity"><small>MEMBRO</small><h3 id="memberIdentity">Carregando conta...</h3><p id="memberEmail">Verificando acesso.</p><div class="memberProfileActions"><button class="memberInlineEditBtn" id="memberNameEdit" type="button">Editar nome</button><span id="memberAvatarStatus" role="status" aria-live="polite"></span></div><form class="memberInlineNameForm" id="memberInlineNameForm" hidden><label for="memberInlineNameInput">NOME</label><div><input id="memberInlineNameInput" maxlength="60" autocomplete="name"><button type="submit">Salvar</button><button class="ghost" id="memberInlineNameCancel" type="button">Cancelar</button></div><small id="memberInlineNameStatus" role="status" aria-live="polite"></small></form></div></article>
+        <article class="memberProfileMain"><div class="memberAvatarWrap"><button class="memberAvatar memberAvatarButton" id="memberAvatar" type="button" aria-label="Alterar foto de perfil">R</button><button class="memberAvatarEdit" id="memberAvatarEdit" type="button" aria-label="Alterar foto de perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5V20h3.5L18 9.5 14.5 6z"/><path d="m13.5 7 3.5 3.5"/></svg></button><input id="memberAvatarInput" type="file" accept="image/*" hidden></div><div class="memberProfileIdentity"><h3 id="memberIdentity">Carregando conta...</h3><p id="memberEmail">Verificando acesso.</p><div class="memberProfileActions"><button class="memberInlineEditBtn" id="memberNameEdit" type="button">Editar nome</button><span id="memberAvatarStatus" role="status" aria-live="polite"></span></div><form class="memberInlineNameForm" id="memberInlineNameForm" hidden><label for="memberInlineNameInput">NOME</label><div><input id="memberInlineNameInput" maxlength="60" autocomplete="name"><button type="submit">Salvar</button><button class="ghost" id="memberInlineNameCancel" type="button">Cancelar</button></div><small id="memberInlineNameStatus" role="status" aria-live="polite"></small></form></div></article>
         <article class="memberData" id="profileRent" hidden><small>ALUGUEL</small><strong></strong><span></span></article>
         <article class="memberData" id="profileGroup" hidden><small>GRUPO</small><strong></strong><span></span></article>
         <article class="memberData" id="profileExpiry" hidden><small>VENCIMENTO</small><strong></strong><span></span></article>
@@ -52,40 +51,34 @@
     </section>
 
     <section class="memberSection memberRoutePage" data-member-page="carteira">
-      <div class="memberSectionHead"><span>02 / CARTEIRA</span><h2>Saldo</h2><p>Saldo, recargas e movimentações da sua conta.</p></div>
-      <div class="walletPanel walletLive"><div><small>SALDO DISPONÍVEL</small><strong id="walletBalance">—</strong><p>Use seu saldo para comprar planos direto na loja.</p></div><div class="walletActions"><button type="button" class="walletAdd" id="walletAdd">Adicionar saldo</button><button type="button" id="walletRefresh">Atualizar</button></div></div><div class="walletHistoryHead" id="walletHistoryHead" hidden><span>MOVIMENTAÇÕES</span><b>Histórico da carteira</b></div><div class="walletHistory" id="walletHistory" hidden></div>
+      <div class="walletPanel walletLive"><div><small>SALDO DISPONÍVEL</small><strong id="walletBalance">—</strong></div><div class="walletActions"><button type="button" class="walletAdd" id="walletAdd">Adicionar saldo</button><button type="button" id="walletRefresh">Atualizar</button></div></div><div class="walletHistoryHead" id="walletHistoryHead" hidden><b>Histórico</b></div><div class="walletHistory" id="walletHistory" hidden></div>
     </section>
 
     <section class="memberSection memberRoutePage" data-member-page="loja">
-      <div class="memberSectionHead"><span>03 / LOJA</span><h2>Planos da Rayssa</h2><p>Valores carregados diretamente da configuração de aluguéis da Rayssa.</p></div>
       <div class="storeSyncLine"><span class="storeSyncDot" id="storeSyncDot"></span><b id="storeSyncText">Carregando planos…</b><button id="reloadPlans" type="button">Atualizar</button></div><div class="storeVerifyGate" id="storeVerifyGate" hidden><div><small>WHATSAPP NECESSÁRIO</small><b>Verifique seu número para comprar</b><p>A loja usa o WhatsApp verificado da sua conta automaticamente.</p></div><button type="button" id="storeVerifyBtn">Verificar WhatsApp</button></div>
       <div class="storeGrid storePlansGrid" id="memberPlans"><article class="storePlanSkeleton"></article><article class="storePlanSkeleton"></article><article class="storePlanSkeleton"></article></div>
-      <div class="vipStoreHead"><div><small>VIP RAYSSA</small><h3>Mais recursos para você e seu grupo</h3><p>O VIP usa o saldo da sua carteira e pode ser renovado a qualquer momento.</p></div><div class="vipStoreSwitch"><button type="button" class="active" data-vip-kind="user">VIP pessoal</button><button type="button" data-vip-kind="group">VIP do grupo</button></div></div>
+      <div class="vipStoreHead"><div><h3>VIP</h3><p>Use o saldo da carteira para assinar.</p></div><div class="vipStoreSwitch"><button type="button" class="active" data-vip-kind="user">VIP pessoal</button><button type="button" data-vip-kind="group">VIP do grupo</button></div></div>
       <div class="vipGroupPicker" id="vipGroupPicker" hidden><label>GRUPO<select id="vipGroupSelect"></select></label></div>
       <div class="storeGrid vipPlansGrid" id="vipPlans"><article class="storePlanSkeleton"></article><article class="storePlanSkeleton"></article></div>
-      <div class="storePaymentNote"><div class="storePaymentMark">MP</div><div><small>CHECKOUT</small><b>Mercado Pago</b><p>Pagamento PIX integrado ao fluxo da Rayssa. A aprovação e a ativação continuam pelo próprio site.</p></div><span>ATIVO</span></div>
+      <div class="storePaymentNote"><div class="storePaymentMark">MP</div><div><b>Mercado Pago</b><p>Pagamento por PIX.</p></div></div>
     </section>
 
     <section class="memberSection memberRoutePage" data-member-page="assinaturas">
-      <div class="memberSectionHead"><span>04 / ASSINATURAS</span><h2>Suas assinaturas</h2><p>Gerencie grupos, validade e VIP sem precisar falar com o suporte.</p></div>
       <div class="subscriptionHero" id="subscriptionVipHero" hidden></div>
       <div class="subscriptionList" id="subscriptionList"><div class="storePlanSkeleton"></div></div>
     </section>
 
     <section class="memberSection memberRoutePage" data-member-page="pagamentos">
-      <div class="memberSectionHead"><span>05 / PAGAMENTOS</span><h2>Pagamentos</h2><p>Vencimentos, confirmações e histórico da conta.</p></div>
-      <div class="paymentPanel" id="paymentSummary" hidden><div id="paymentNextBlock"><small>PRÓXIMO VENCIMENTO</small><strong id="paymentNextExpiry"></strong><span id="paymentNextMeta"></span></div><div id="paymentLastBlock"><small>ÚLTIMO PAGAMENTO</small><strong id="paymentLastValue"></strong><span id="paymentLastMeta"></span></div></div><div class="paymentHistoryHead" id="paymentHistoryHead" hidden><span>HISTÓRICO</span><b>Movimentações recentes</b></div><div class="paymentHistory" id="paymentHistory" hidden></div>
+      <div class="paymentPanel" id="paymentSummary" hidden><div id="paymentNextBlock"><small>PRÓXIMO VENCIMENTO</small><strong id="paymentNextExpiry"></strong><span id="paymentNextMeta"></span></div><div id="paymentLastBlock"><small>ÚLTIMO PAGAMENTO</small><strong id="paymentLastValue"></strong><span id="paymentLastMeta"></span></div></div><div class="paymentHistoryHead" id="paymentHistoryHead" hidden><b>Movimentações recentes</b></div><div class="paymentHistory" id="paymentHistory" hidden></div>
     </section>
 
 
     <section class="memberSection memberRoutePage" data-member-page="notificacoes">
-      <div class="memberSectionHead"><span>06 / NOTIFICAÇÕES</span><h2>Notificações</h2><p>Avisos da Rayssa, pagamentos e vencimentos em um só lugar.</p></div>
       <div class="memberNotificationBox"><div class="pushState"><span class="pushStateDot"></span><div><small>NOTIFICAÇÕES NO CELULAR</small><b id="memberPushStateText">Não ativadas</b><p id="memberPushStateNote">Receba avisos mesmo com o site fechado.</p></div></div><div class="memberPushActions"><button id="memberEnablePush" type="button">Ativar notificações</button><button id="memberTestPush" type="button" class="memberTestPush">Testar</button></div></div><div class="notificationCenterToolbar"><div class="notificationFilters"><button type="button" class="active" data-notify-filter="all">Todas</button><button type="button" data-notify-filter="unread">Não lidas</button></div><button id="memberMarkAllRead" type="button">Marcar todas como lidas</button></div>
       <div class="notificationList memberNotificationList" id="memberNotificationList"></div>
     </section>
 
     <section class="memberSection memberRoutePage" data-member-page="conta">
-      <div class="memberSectionHead"><span>07 / CONTA</span><h2>Configurações</h2><p>Acesso, vínculo da conta e preferências.</p></div>
       <div class="accountRows accountSummary"><div><span>Login</span><b id="accountLoginMethod">Conta Rayssa</b></div><div><span>E-mail</span><b id="accountEmail">—</b></div><div><span>Sessão</span><b>Ativa neste dispositivo</b></div></div>
       <section class="studioSecurity" id="passwordSecurityCard" aria-labelledby="passwordTitle" hidden>
         <div class="studioSecurityHead"><div><h3 id="passwordTitle">Senha da conta</h3><p id="passwordDescription">Gerencie seu método de acesso.</p></div><span id="passwordState" class="studioMethodBadge"></span></div>
@@ -98,7 +91,7 @@
         </form>
         <p id="passwordStatus" class="studioSecurityStatus" role="status" aria-live="polite"></p>
       </section>
-      <div class="memberSettingsBlock"><div class="memberSettingsHead"><small>PREFERÊNCIAS</small><b>Escolha como a Rayssa fala com você</b></div><label class="settingToggle"><div><b>Notificações no celular</b><small>Permite avisos push neste dispositivo.</small></div><input type="checkbox" id="settingPush"><i></i></label><label class="settingToggle"><div><b>Aluguel e vencimento</b><small>Avisos de renovação e prazo do seu grupo.</small></div><input type="checkbox" id="settingRent"><i></i></label><label class="settingToggle"><div><b>Pagamentos</b><small>Confirmações e atualizações financeiras.</small></div><input type="checkbox" id="settingPayments"><i></i></label><label class="settingToggle"><div><b>Novidades da Rayssa</b><small>Avisos gerais enviados pela equipe.</small></div><input type="checkbox" id="settingGeneral"><i></i></label><label class="settingToggle"><div><b>Reduzir animações</b><small>Deixa a interface mais discreta neste acesso.</small></div><input type="checkbox" id="settingMotion"><i></i></label><small class="memberSettingsStatus" id="memberSettingsStatus"></small></div>
+      <div class="memberSettingsBlock"><div class="memberSettingsHead"><b>Preferências</b></div><label class="settingToggle"><div><b>Notificações no celular</b><small>Permite avisos push neste dispositivo.</small></div><input type="checkbox" id="settingPush"><i></i></label><label class="settingToggle"><div><b>Aluguel e vencimento</b><small>Avisos de renovação e prazo do seu grupo.</small></div><input type="checkbox" id="settingRent"><i></i></label><label class="settingToggle"><div><b>Pagamentos</b><small>Confirmações e atualizações financeiras.</small></div><input type="checkbox" id="settingPayments"><i></i></label><label class="settingToggle"><div><b>Novidades da Rayssa</b><small>Avisos gerais enviados pela equipe.</small></div><input type="checkbox" id="settingGeneral"><i></i></label><label class="settingToggle"><div><b>Reduzir animações</b><small>Deixa a interface mais discreta neste acesso.</small></div><input type="checkbox" id="settingMotion"><i></i></label><small class="memberSettingsStatus" id="memberSettingsStatus"></small></div>
       <a class="memberSupportShortcut" href="/suporte.html"><span>SUPORTE</span><div><b>Precisa de ajuda?</b><small>Fale direto com o atendimento da Rayssa.</small></div><i></i></a><div class="memberSettingsBlock" id="waVerifyCard">
         <div class="memberSettingsHead"><small>VERIFICAÇÃO DO WHATSAPP</small><b id="waVerifyTitle">Verificação rápida</b><p id="waVerifyText">Confirme seu número enviando uma única mensagem para a Rayssa.</p></div>
         <button class="checkoutPrimary" id="waVerifyBtn" type="button">Verificar WhatsApp</button>
@@ -108,8 +101,7 @@
     </section>
   </div>
 </main>
-<div class="pushPrompt" id="pushPrompt"><button id="closePushPrompt" type="button" aria-label="Fechar">×</button><small>NOTIFICAÇÕES</small><b>Receba avisos da Rayssa.</b><p>Pagamento aprovado, ativação, renovação e vencimento direto no celular.</p><button id="enablePush" type="button">Permitir notificações</button></div>
-<script src="/membro.js?v=11.0.0" defer></script><script src="/member-verify.js?v=1.0.1" defer></script><script src="/notifications-v11.js" defer></script>
+<script src="/member-v13.js" defer></script><script src="/member-verify.js?v=1.0.1" defer></script><script src="/notifications-v11.js" defer></script>
 
 <dialog class="checkoutDialog walletDialog" id="walletTopupDialog">
   <form method="dialog" class="checkoutCard">

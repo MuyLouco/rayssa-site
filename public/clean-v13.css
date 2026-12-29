@@ -1,0 +1,43 @@
+/* Rayssa — interface essencial. Mantém as rotas e os controles existentes. */
+.cleanHome{--bg:#0c1020;--surface:#151c30;--surface2:#202941;--line:#2b354e;--blue:#b0baff;--muted:#aab7d0;background:radial-gradient(ellipse at 24% 0,#211b45 0,transparent 50%),var(--bg)}
+.cleanHome .rsHeader{background:#12192bea;box-shadow:none}
+.cleanHome .rsHeader,.cleanHome .rsShell{max-width:1080px}
+.cleanHome .cleanMain{min-height:calc(100vh - 172px)}
+.cleanHero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,5vw,78px);padding:clamp(40px,6vw,86px) 0 38px}
+.cleanHeroCopy h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.06em;margin:0 0 18px;font-weight:800;color:#f3f3ff}
+.cleanHeroCopy h1 span{color:#bba7ff}
+.cleanHeroCopy p{margin:0 0 24px;color:var(--muted);font-size:clamp(15px,1.55vw,18px);max-width:390px}
+.cleanHome .cleanCTA{min-width:180px;justify-content:space-between;background:#6755cf;border-color:#8a78ef;color:#fff}
+.cleanHome .cleanCTA:hover{background:#7967e2}
+.cleanStatus{border:1px solid var(--line);background:linear-gradient(145deg,#1c2540,#151c30);padding:22px;border-radius:16px}
+.cleanStatusHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cleanStatusHead h2{font-size:15px;margin:0;font-weight:650;color:#c8d1e7}
+.cleanStatusMain{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:10px;align-items:center;margin:22px 0}
+.cleanStatusMain strong{font-size:clamp(26px,3vw,36px);font-weight:750;letter-spacing:-.04em}
+.cleanStatusMain>span{grid-column:2;color:var(--muted);font-size:13px}
+.cleanStatusDetails{border-top:1px solid var(--line);padding-top:10px}
+.cleanStatusDetails summary{cursor:pointer;min-height:36px;padding:7px 0;color:#b8c3f1;font-size:13px;font-weight:650}
+.cleanStatusDetails .rsStatusCompact{margin-top:0}
+.cleanQuick{padding:8px 0 42px}
+.cleanQuick h2{font-size:22px;letter-spacing:-.035em;margin:0 0 12px}
+.cleanLinks{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:0}
+.cleanHome .cleanLinks a{min-height:86px;padding:14px;background:#151c30;border-color:var(--line);gap:12px}
+.cleanHome .cleanLinks a:hover{background:#222c43;border-color:#5b568f}
+.cleanHome .quickSymbol{background:#28263f;border:1px solid #484467;color:#c5b9ff}
+.cleanHome .quickSymbol .rsNavIcon{margin:0;color:inherit}
+.cleanHome .cleanLinks i{color:#aa9ce9}
+.cleanHelp{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0 0;color:#bbc4e4;font-size:13px}
+.cleanHelp a{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.cleanHelp a:hover{text-decoration:underline}
+.cleanHome .rsFooter{padding:15px 0 24px}
+.cleanHome .rsDrawerAccess:has(.rsOwnerAccess[hidden]){display:none}
+.cleanMember .memberIntroCompact h1{margin-bottom:4px!important}
+.cleanMember .memberIntroCompact p{margin-bottom:6px!important}
+.cleanMember .memberRoutePage{padding-top:0!important}
+.cleanMember .memberRoutePage .memberSectionHead{margin:0}
+.cleanMember .memberRouteTabs a{line-height:1.2!important}
+.cleanLogin .authWelcomeContent h1{margin-top:0}
+.cleanLogin .authGuestButton{margin-bottom:10px}
+@media(max-width:850px){.cleanHero{gap:26px;padding:40px 0 28px}.cleanLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cleanHero{grid-template-columns:1fr;padding:36px 0 24px;gap:23px}.cleanStatus{padding:17px}.cleanStatusMain{margin:12px 0}.cleanLinks{grid-template-columns:1fr;gap:8px}.cleanHome .cleanLinks a{min-height:66px;padding:10px 12px}.cleanQuick{padding-bottom:24px}.cleanHelp{margin-top:8px}.cleanHome .rsMemberMini{display:none}.cleanHome .rsHeader{min-height:58px}.cleanHome .cleanMain{min-height:0}.cleanMember .memberRouteTabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px!important;overflow:visible!important;position:static!important;margin:6px 0 14px!important;padding:5px!important}.cleanMember .memberRouteTabs a{white-space:normal!important;text-align:center;line-height:1.15!important;justify-content:center!important;min-height:42px!important;font-size:11px!important;padding:7px 2px!important}.cleanMember .memberRouteTabs a:last-child{grid-column:span 2}}
+@media(max-width:350px){.cleanMember .memberRouteTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.cleanMember .memberRouteTabs a:last-child{grid-column:span 3}}

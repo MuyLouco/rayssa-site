@@ -94,3 +94,20 @@ test('NGL distinguishes temporary failure from an expired invitation',async()=>{
   await new Promise(setImmediate);
   assert.equal(closed.nodes.get('retry').hidden,true);
 });
+
+test('homepage is concise and keeps account, group, shop, wallet and status access',()=>{
+ const h=source('inicio.html');
+ for(const route of ['membro.html','membro.html#assinaturas','membro.html#loja','membro.html#carteira','suporte.html','canal.html','painel.html'])assert.ok(h.includes('/'+route),route);
+ for(const id of ['heroFactState','apiStatus','botStatus','refreshStatus','ownerDrawerAccess','ownerEndAccess','notificationBell'])assert.ok(h.includes('id="'+id+'"'),id);
+ assert.doesNotMatch(h,/rsProductPanel|id="pushPrompt"/);
+});
+test('member pages retain every route, purchase/security controls and manual notifications',()=>{
+ const before=source('membro.html');
+ for(const route of ['perfil','carteira','loja','assinaturas','pagamentos','notificacoes','conta']){
+   assert.ok(before.includes('data-member-route="'+route+'"'));
+   assert.ok(before.includes('data-member-page="'+route+'"'));
+ }
+ for(const id of ['walletAdd','memberPlans','vipPlans','subscriptionList','paymentSummary','memberEnablePush','passwordForm','accountForm','waVerifyBtn','checkoutDialog','rentManageDialog'])assert.ok(before.includes('id="'+id+'"'),id);
+ assert.doesNotMatch(before,/id="pushPrompt"|memberSectionHead"><span>\d/);
+ assert.ok(before.includes('/member-v13.js'));
+});
