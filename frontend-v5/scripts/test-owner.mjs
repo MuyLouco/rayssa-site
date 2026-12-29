@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright-core";
+import serverChromium from "@sparticuz/chromium";
+import {spawn} from "node:child_process";
+const origin="http://127.0.0.1:8776";
+const server=spawn("python3",["-m","http.server","8776","--bind","127.0.0.1","--directory","publish"],{stdio:"ignore"});
+const browser=await chromium.launch({executablePath:await serverChromium.executablePath(),args:serverChromium.args,headless:true});
+const errors=[];
+const groups=[{name:"Grupo de teste",participants:12,token:"group-a"},{name:"Outro grupo",participants:3,token:"group-b"}];
+const rent={token:"rent-a",groupName:"Grupo de teste",type:"client",client:"5511000000000",remaining:"18 dias",status:"active",expiresAt:Date.now()+86400000};
+const dashboard={ok:true,accounts:{total:14,activeSessions:3},rent:{total:2,clients:1,owner:1},notifications:{subscriptions:3},commerce:{orders:9,paid:7,pendingTopups:1,wallets:4,walletTotal:48.5},host:{memory:{percent:42,used:1024,total:2048,processRss:1234},load1:0.5,cpuCount:2,disk:{percent:35,used:1234,total:5678},uptime:{system:123456},node:"v22",platform:"linux",arch:"x64"}};
+async function setup(width,role="owner"){
+ const page=await browser.newPage({viewport:{width,height:900}}),posts=[],requests=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.addInitScript(()=>{window.WebSocket=class {static OPEN=1;static CONNECTING=0;readyState=1;constructor(){setTimeout(()=>this.onopen?.(),0)}close(){this.readyState=3;this.onclose?.()}}});
+ await page.route("**/*",async r=>{const u=new URL(r.request().url());if(u.origin===origin)return r.continue();if(u.hostname!=="api.rayssamd.shop")return r.abort();const method=r.request().method(),path=u.pathname,headers={"access-control-allow-origin":origin,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type"};if(method==="OPTIONS")return r.fulfill({status:204,headers});requests.push(path);let d={ok:true},body;if(method==="POST"){body=r.request().postDataJSON();posts.push({path,body})}
+ if(path==="/api/auth/session")d={authenticated:role!=="guest",user:{role,name:"Luis Teste",email:"owner@example.test"}};
+ else if(path==="/api/status")d.botConnected=true;
+ else if(path==="/api/owner/dashboard")d=dashboard;
+ else if(path==="/api/owner/control"){let data={};if(body.action==="whatsapp.groups.list")data.groups=groups;else if(body.action==="rent.list")data.rents=[rent];else if(body.action==="rent.plans.list")data.plans=[{id:1,label:"30 dias",days:30,hours:720,price:25}];else if(body.action==="rent.history")data.history=[];d.data=data}
+ else if(path==="/api/owner/wallets")d.accounts=[{email:"cliente@example.test",name:"Cliente Teste",balance:48.5}];
+ else if(path==="/api/owner/wallets/cliente%40example.test"||path==="/api/owner/wallets/cliente@example.test")d={ok:true,profile:{displayName:"Cliente Teste"},wallet:{balance:48.5,ledger:[]}};
+ else if(path==="/api/owner/wallets/adjust")d.wallet={balance:53.5,ledger:[]};
+ else if(path==="/api/owner/notifications/recipients")d.recipients=[{deviceId:"test",label:"Dispositivo"}];
+ else if(path==="/api/owner/notifications/send")d.targets=1;
+ else if(path==="/api/owner/alerts")d.items=[{type:"rent",title:"Novo aluguel",body:"Evento de teste",createdAt:Date.now()}];
+ else if(path==="/api/owner/maintenance")d.removed=2;
+ return r.fulfill({status:200,headers,json:d})});
+ return {page,posts,requests}
+}
+try {
+for(const width of [320,390,1440]){
+ const {page,posts}=await setup(width);page.on("dialog",d=>d.accept());
+ await page.goto(origin+"/painel.html");await page.locator("#panelView").waitFor({state:"visible"});await page.waitForFunction(()=>document.getElementById("dashAccounts").textContent==="14");
+ const check=async()=>{const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth-innerWidth,off:[...document.querySelectorAll("body *")].map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right,left:e.getBoundingClientRect().left})).filter(e=>e.right>innerWidth+1||e.left< -1).slice(0,15)}));if(overflow.width)console.log(overflow);assert.equal(overflow.width,0,"horizontal overflow")};
+ const tab=async name=>{const direct=page.locator(`[data-tab="${name}"]:visible`);if(!await direct.count())await page.locator("#adminMoreTrigger").click();await page.locator(`[data-tab="${name}"]:visible`).first().click();await page.locator(`[data-view="${name}"]`).waitFor({state:"visible"});await check()};
+ await check();await page.screenshot({path:"/tmp/rayssa-owner-"+width+".png",fullPage:true});
+ await tab("groups");await page.locator("#refreshGroups").click();await page.locator("#groups button").first().click();await page.locator("#message").fill("Teste simulado");await page.locator("#send").click();await page.waitForFunction(()=>document.getElementById("message").value==="");
+ await tab("rent");await page.locator("#rents button").first().click();await page.locator("#rentDialog").waitFor({state:"visible"});await page.locator('[data-days="15"]').click();await page.locator("#renewRent").click();await page.waitForFunction(()=>!document.getElementById("renewRent").disabled);
+ await page.locator("#rentClientNumber").fill("5511000000001");await page.locator("#saveRentClient").click();await page.waitForFunction(()=>!document.getElementById("saveRentClient").disabled);
+ await page.locator("#setRentOwner").click();await page.waitForFunction(()=>!document.getElementById("setRentOwner").disabled);
+ await page.locator("#rentGroupTarget").selectOption("group-b");await page.locator("#moveRentGroup").click();await page.locator("#rentDialog").waitFor({state:"hidden"});
+ await page.locator("#rents button").first().click();await page.locator("#cancelRent").click();await page.locator("#rentDialog").waitFor({state:"hidden"});
+ await page.locator("#rentPlans input").fill("27");await page.locator("#rentPlans button").click();await page.waitForFunction(()=>!document.querySelector("#rentPlans button").disabled);
+ await tab("customers");await page.locator("#customerList button").first().click();await page.waitForFunction(()=>document.getElementById("walletCustomerName").textContent==="Cliente Teste");await page.locator("#walletAdjustAmount").fill("5");await page.locator("#walletAdjustReason").fill("Teste");await page.locator("#walletAdjustSubmit").click();await page.waitForFunction(()=>document.getElementById("walletAdjustStatus").textContent.includes("Saldo atualizado"));
+ await tab("notifications");await page.locator("#notifyBody").fill("Teste simulado");await page.locator("#sendSiteNotification").click();await page.waitForFunction(()=>document.getElementById("notifyAdminStatus").textContent.includes("Notificação enviada"));await page.locator("#markOwnerAlertsRead").click();
+ await tab("logs");await page.locator("#clearLogs").click();await page.getByText(/Logs limpos/).waitFor();
+ await tab("settings");await page.locator("#pruneSessions").click();await page.waitForFunction(()=>document.getElementById("maintenanceStatus").textContent.includes("removido"));await page.locator("#pruneNotifications").click();await page.waitForFunction(()=>document.getElementById("maintenanceStatus").textContent.includes("removido"));
+ await page.locator("#ownerTheme").click();assert.equal(await page.locator(".ownerApp").evaluate(el=>el.classList.contains("dark")),false);await check();
+ for(const action of ["whatsapp.groups.list","rent.list","rent.renew","rent.client.set","rent.owner.set","rent.move_group","rent.cancel","rent.plan.price_set"])assert(posts.some(p=>p.body?.action===action),action);
+ for(const path of ["/api/owner/event","/api/owner/wallets/adjust","/api/owner/notifications/send","/api/owner/alerts/read","/api/owner/maintenance"])assert(posts.some(p=>p.path===path),path);
+ console.log("OK",width,"7 módulos, ações e responsividade");await page.close();
+}
+for(const role of ["guest","member"]){const {page,requests}=await setup(390,role);await page.goto(origin+"/painel.html");await page.waitForURL("**/inicio.html");assert(!requests.some(p=>p.startsWith("/api/owner/")));console.log("OK acesso negado:",role);await page.close()}
+assert.deepEqual(errors,[]);
+}finally{await browser.close();server.kill()}

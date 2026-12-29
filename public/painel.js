@@ -2,7 +2,11 @@
 const $ = s => document.querySelector(s)
 const $$ = s => [...document.querySelectorAll(s)]
 const API_BASE = 'https://api.rayssamd.shop'
-const apiFetch = (path, options = {}) => fetch(API_BASE + path, { ...options, credentials: 'include' })
+const apiFetch = async (path, options = {}) => {
+  const response = await fetch(API_BASE + path, { ...options, credentials: 'include' })
+  if (path.startsWith('/api/owner/') && [401,403].includes(response.status)) show(false)
+  return response
+}
 let ws = null
 let selectedGroup = null
 let groups = []
@@ -12,6 +16,7 @@ let rentFilter = 'all'
 let currentTab = 'overview'
 let statusLoading=false, dashboardLoading=false, ownerAuthenticated=false
 let reconnectTimer = null
+let feedbackTimer = null
 let rentPlans = []
 let rentHistory = []
 let rentSearch = ''
@@ -25,6 +30,7 @@ function log(msg, type = '') {
   d.className = `log ${type}`.trim()
   d.textContent = `${new Date().toLocaleTimeString('pt-BR')} — ${msg}`
   box.prepend(d)
+  if (['good','bad'].includes(type) && msg !== 'Conexão segura do painel ativa.') { const feedback = $('#ownerFeedback'); if(feedback) {feedback.textContent=msg;feedback.className='ownerFeedback '+type;feedback.hidden=false;clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>{feedback.hidden=true},5500)} }
 }
 
 function setTab(name) {
@@ -32,7 +38,8 @@ function setTab(name) {
   if (!view) return
   currentTab = name
   $$('.panelSection').forEach(el => el.classList.toggle('active', el.dataset.view === name))
-  $$('[data-tab]').forEach(el => el.classList.toggle('active', el.dataset.tab === name))
+  $$('[data-tab]').forEach(el => { const active=el.dataset.tab===name;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current') })
+  $('#adminMoreTrigger')?.classList.toggle('active', ['notifications','logs','settings'].includes(name))
   window.scrollTo({ top: 0, behavior: 'smooth' })
   if (name === 'groups' && groups.length === 0) log('Aba de grupos aberta.')
   if (name === 'rent' && rents.length === 0) loadRentDashboard()
@@ -62,6 +69,7 @@ function show(ok, user = null) {
   if (gate) gate.classList.toggle('hidden', ok)
   $('#panelView').classList.toggle('hidden', !ok)
   ownerAuthenticated=ok
+  if (!ok) { clearTimeout(reconnectTimer); try { ws?.close(); $('#rentDialog')?.close() } catch {} location.replace('/inicio.html'); return }
   if (ok) {
     const label = $('#ownerIdentity')
     if (label && user) label.textContent = `${user.name || 'Luis'} · ${user.email || user.username || ''}`
@@ -164,7 +172,7 @@ function connect() {
     }
   }
   ws.onclose = () => {
-    if (!$('#panelView').classList.contains('hidden')) reconnectTimer = setTimeout(connect, 2500)
+    if (ownerAuthenticated && !$('#panelView').classList.contains('hidden')) reconnectTimer = setTimeout(connect, 2500)
   }
   ws.onerror = () => { try { ws.close() } catch {} }
 }
@@ -357,7 +365,7 @@ function renderRents() {
     const badge = document.createElement('span'); badge.className = `rentStatus ${rentStatusClass(r)}`; badge.textContent = rentStatusLabel(r)
     top.append(titleWrap, badge)
     const foot = document.createElement('div'); foot.className = 'rentItemFoot'
-    const time = document.createElement('span'); time.innerHTML = `<small>RESTANTE</small><b>${r.infinite ? '∞' : (r.remaining || '—')}</b>`
+    const time = document.createElement('span'); time.innerHTML = `<small>RESTANTE</small><b>${r.infinite ? '∞' : escapeHtml(r.remaining || '—')}</b>`
     const type = document.createElement('span'); type.innerHTML = `<small>TIPO</small><b>${r.type === 'owner' ? 'Dono' : (r.courtesy ? 'Cortesia' : 'Cliente')}</b>`
     const expiry = document.createElement('span'); expiry.innerHTML = `<small>VENCIMENTO</small><b>${r.infinite ? 'Sem limite' : fmtDate(r.expiresAt).split(' ')[0]}</b>`
     foot.append(time, type, expiry)
@@ -563,6 +571,7 @@ function toggleAdminMore(open){
 adminMoreTrigger?.addEventListener('click', ()=>toggleAdminMore(true))
 adminMoreClose?.addEventListener('click', ()=>toggleAdminMore(false))
 adminMoreBackdrop?.addEventListener('click', ()=>toggleAdminMore(false))
+document.addEventListener('keydown', e=>{if(e.key==='Escape'&&adminMoreSheet?.classList.contains('open')){toggleAdminMore(false);adminMoreTrigger?.focus()}})
 document.querySelectorAll('#adminMoreSheet [data-tab]').forEach(btn=>btn.addEventListener('click', ()=>toggleAdminMore(false)))
 
 function escapeHtml(v=''){const d=document.createElement('div');d.textContent=String(v);return d.innerHTML}
@@ -574,12 +583,12 @@ function fmtMoney(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency
 async function loadCustomers(){
   const q=$('#customerSearch')?.value?.trim()||''
   const box=$('#customerList'); if(box)box.innerHTML='<div class="emptyState"><b>Carregando contas...</b></div>'
-  try{const r=await apiFetch(`/api/owner/wallets?q=${encodeURIComponent(q)}`,{cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível carregar as contas.');customerRows=d.accounts||[];renderCustomers()}catch(e){if(box)box.innerHTML=`<div class="emptyState"><b>${e.message}</b></div>`}
+  try{const r=await apiFetch(`/api/owner/wallets?q=${encodeURIComponent(q)}`,{cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Não foi possível carregar as contas.');customerRows=d.accounts||[];renderCustomers()}catch(e){if(box)box.innerHTML=`<div class="emptyState"><b>${escapeHtml(e.message)}</b></div>`}
 }
 function renderCustomers(){
   const box=$('#customerList');if(!box)return;box.replaceChildren();
   if(!customerRows.length){box.innerHTML='<div class="emptyState"><b>Nenhuma conta encontrada.</b></div>';return}
-  customerRows.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='customerRow';b.innerHTML=`<div class="customerAvatar">${String(c.name||c.email||'R').trim().charAt(0).toUpperCase()}</div><div><b>${escapeHtml(c.name||'Sem nome')}</b><small>${escapeHtml(c.email)}</small>${c.whatsapp?`<em>${escapeHtml(c.whatsapp)}</em>`:''}</div><strong>${c.balance==null?'—':fmtMoney(c.balance)}</strong>`;b.addEventListener('click',()=>openCustomer(c.email));box.appendChild(b)})
+  customerRows.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='customerRow';b.innerHTML=`<div class="customerAvatar">${escapeHtml(String(c.name||c.email||'R').trim().charAt(0).toUpperCase())}</div><div><b>${escapeHtml(c.name||'Sem nome')}</b><small>${escapeHtml(c.email)}</small>${c.whatsapp?`<em>${escapeHtml(c.whatsapp)}</em>`:''}</div><strong>${c.balance==null?'—':fmtMoney(c.balance)}</strong>`;b.addEventListener('click',()=>openCustomer(c.email));box.appendChild(b)})
 }
 async function openCustomer(email){
   selectedCustomerEmail=email;const card=$('#walletAdjustCard');if(card)card.hidden=false;
@@ -610,6 +619,7 @@ $('#walletAdjustSubmit')?.addEventListener('click',async()=>{
 })
 
 
-async function loadOwnerAlerts(){const box=$('#ownerAlertList');if(!box)return;box.innerHTML='<div class="muted">Carregando eventos…</div>';try{const r=await apiFetch('/api/owner/alerts',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha');const items=d.items||[];box.innerHTML=items.length?items.map(x=>`<article class="ownerAlertItem ${x.read?'':'unread'}"><span></span><div><small>${String(x.type||'EVENTO').toUpperCase()}</small><b>${escapePanel(x.title)}</b><p>${escapePanel(x.body)}</p></div><time>${new Date(x.createdAt).toLocaleString('pt-BR')}</time></article>`).join(''):'<div class="muted">Nenhum evento recente.</div>'}catch{box.innerHTML='<div class="muted">Não foi possível carregar os eventos.</div>'}}
+async function loadOwnerAlerts(){const box=$('#ownerAlertList');if(!box)return;box.innerHTML='<div class="muted">Carregando eventos…</div>';try{const r=await apiFetch('/api/owner/alerts',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha');const items=d.items||[];box.innerHTML=items.length?items.map(x=>`<article class="ownerAlertItem ${x.read?'':'unread'}"><span></span><div><small>${escapePanel(String(x.type||'EVENTO').toUpperCase())}</small><b>${escapePanel(x.title)}</b><p>${escapePanel(x.body)}</p></div><time>${new Date(x.createdAt).toLocaleString('pt-BR')}</time></article>`).join(''):'<div class="muted">Nenhum evento recente.</div>'}catch{box.innerHTML='<div class="muted">Não foi possível carregar os eventos.</div>'}}
 function escapePanel(v=''){const d=document.createElement('div');d.textContent=String(v);return d.innerHTML}
 $('#markOwnerAlertsRead')?.addEventListener('click',async()=>{try{await apiFetch('/api/owner/alerts/read',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:'{}'});loadOwnerAlerts()}catch{}})
+
