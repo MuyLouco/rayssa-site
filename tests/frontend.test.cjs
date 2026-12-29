@@ -59,3 +59,38 @@ test('notification center uses the API origin and includes cookies',async()=>{
   assert.equal(nodes.get('#notificationPanelMeta').textContent,'Tudo lido');
   assert.equal(nodes.get('#notificationPanel').hidden,true);
 });
+
+test('old PPP and NGL link paths serve their static pages',()=>{
+  const redirects=source('_redirects');
+  assert.match(redirects,/\/ngl\/:token \/ngl 200/);
+  assert.match(redirects,/\/ppp\/:token \/ppp 200/);
+});
+function linkFixture(kind, response){
+  const nodes=new Map(), calls=[], timers=[];
+  const elementFor=id=>{if(!nodes.has(id))nodes.set(id,{...element(),value:'',innerHTML:'',focus(){},setSelectionRange(){}});return nodes.get(id)};
+  const document={hidden:false,querySelector:s=>elementFor(s.slice(1)),getElementById:elementFor,addEventListener(){}};
+  const token='test_token_fixture_123456';
+  const context={document,location:{pathname:'/'+kind+'/'+token},fetch:async(url,options)=>{calls.push({url,options});return {ok:response.ok,status:response.status||200,json:async()=>response.data}},Date,alert(){},addEventListener(){},setInterval(fn,ms){timers.push({fn,ms})}};
+  vm.runInNewContext(source(kind+'-link-v12.js'),context);
+  return {nodes,calls,timers,token};
+}
+test('PPP and NGL preserve the invitation token and use the real API origin',async()=>{
+  for(const kind of ['ppp','ngl']){
+    const f=linkFixture(kind,{ok:true,data:{ok:true,groupName:'Grupo teste',members:[],serverNow:Date.now()}});
+    await new Promise(setImmediate);
+    assert.equal(f.calls[0].url,'https://api.rayssamd.shop/api/'+kind+'/'+f.token);
+    assert.equal(f.calls[0].options.credentials,'omit');
+    assert.equal(f.nodes.get('groupName').textContent,'Grupo teste');
+    if(kind==='ppp'){assert.equal(f.nodes.get('picker').disabled,false);assert.equal(f.nodes.get('sendBtn').disabled,true);}
+    else assert.equal(f.nodes.get('app').classList.contains('hidden'),false);
+  }
+});
+test('NGL distinguishes temporary failure from an expired invitation',async()=>{
+  const f=linkFixture('ngl',{ok:false,status:502,data:{}});
+  await new Promise(setImmediate);
+  assert.equal(f.nodes.get('closedTitle').textContent,'NGL temporariamente indisponível');
+  assert.equal(f.nodes.get('retry').hidden,false);
+  const closed=linkFixture('ngl',{ok:false,status:404,data:{detail:'Este NGL não está mais ativo.'}});
+  await new Promise(setImmediate);
+  assert.equal(closed.nodes.get('retry').hidden,true);
+});

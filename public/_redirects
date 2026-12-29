@@ -1,0 +1,5 @@
+# Preserve tokenized invite URLs while serving the static app.
+/ngl/:token /ngl 200
+/ppp/:token /ppp 200
+/ngl/:token/ /ngl 200
+/ppp/:token/ /ppp 200
