@@ -4,10 +4,10 @@
   "description": "",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build-production.mjs",
     "typecheck": "tsc --noEmit",
-    "preview:offline": "node scripts/preview.mjs",
-    "test": "node scripts/smoke.mjs"
+    "test": "node scripts/test-production.mjs",
+    "build:next": "next build"
   },
   "keywords": [],
   "author": "",

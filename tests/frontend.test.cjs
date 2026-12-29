@@ -95,19 +95,18 @@ test('NGL distinguishes temporary failure from an expired invitation',async()=>{
   assert.equal(closed.nodes.get('retry').hidden,true);
 });
 
-test('homepage is concise and keeps account, group, shop, wallet and status access',()=>{
- const h=source('inicio.html');
- for(const route of ['membro.html','membro.html#assinaturas','membro.html#loja','membro.html#carteira','suporte.html','canal.html','painel.html'])assert.ok(h.includes('/'+route),route);
- for(const id of ['heroFactState','apiStatus','botStatus','refreshStatus','ownerDrawerAccess','ownerEndAccess','notificationBell'])assert.ok(h.includes('id="'+id+'"'),id);
- assert.doesNotMatch(h,/rsProductPanel|id="pushPrompt"/);
+test('all principal URLs use the standalone React frontend, never legacy styles',()=>{
+ const paths=['index.html','inicio.html','membro.html','nova.html'];
+ for(const p of paths){const html=source(p);assert.match(html,/id="root"/);assert.match(html,/rayssa-v5\.js/);assert.match(html,/rayssa-v5\.css/);assert.doesNotMatch(html,/home\.css|clean-v13\.css|rose-v46\.css|member-v13\.js|auth\.js/)}
+ assert.equal(source('index.html'),source('membro.html'));
 });
-test('member pages retain every route, purchase/security controls and manual notifications',()=>{
- const before=source('membro.html');
- for(const route of ['perfil','carteira','loja','assinaturas','pagamentos','notificacoes','conta']){
-   assert.ok(before.includes('data-member-route="'+route+'"'));
-   assert.ok(before.includes('data-member-page="'+route+'"'));
- }
- for(const id of ['walletAdd','memberPlans','vipPlans','subscriptionList','paymentSummary','memberEnablePush','passwordForm','accountForm','waVerifyBtn','checkoutDialog','rentManageDialog'])assert.ok(before.includes('id="'+id+'"'),id);
- assert.doesNotMatch(before,/id="pushPrompt"|memberSectionHead"><span>\d/);
- assert.ok(before.includes('/member-v13.js'));
+test('independent frontend keeps old route aliases, real endpoints and reference dashboard',()=>{
+ const app=readFileSync(join(root,'..','frontend-v5','components','Rayssa.tsx'),'utf8');
+ const api=readFileSync(join(root,'..','frontend-v5','components','api.ts'),'utf8');
+ for(const route of ['perfil','carteira','loja','assinaturas','pagamentos','notificacoes','conta'])assert.ok(app.includes(route+':"'),route);
+ for(const endpoint of ['/api/auth/me','/api/auth/google/credential','/api/auth/password','/api/member/wallet','/api/member/subscriptions','/api/store/plans','/api/store/checkout','/api/member/whatsapp/verification/start','/api/push/subscribe','/api/notifications/read','/api/member/rent/renew','/api/member/rent/change-group','/api/member/rent/cancel'])assert.ok(app.includes(endpoint),endpoint);
+ for(const section of ['overviewIntro','referenceMetrics','referenceConnection','mobileDock'])assert.ok(app.includes(section),section);
+ assert.match(api,/https:\/\/api\.rayssamd\.shop/);
+ assert.match(api,/credentials:/);
+ assert.doesNotMatch(app,/Comunidade Ray|Equipe Next|48,50|Demonstração/);
 });
