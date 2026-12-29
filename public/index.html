@@ -8,20 +8,28 @@
   <meta name="description" content="Rayssa MD — acesso à plataforma.">
   <title>Rayssa MD — Acesso</title>
   <link rel="stylesheet" href="/styles.css?v=7.5.0">
-  <link rel="stylesheet" href="/auth.css">
+  <link rel="stylesheet" href="/auth.css?v=10.0.0">
+  <link rel="stylesheet" href="/studio.css?v=10.0.0">
   <link rel="icon" type="image/png" href="/assets/rayssa-app-192.png">
   <link rel="apple-touch-icon" href="/assets/rayssa-app-192.png">
   <link rel="manifest" href="/manifest.webmanifest?v=7.5.0">
 </head>
-<body class="authPage">
+<body class="authPage studioTheme">
   <div class="authGrid" aria-hidden="true"></div><div class="authGlow" aria-hidden="true"></div>
   <main class="authShell">
+    <aside class="authWelcome" aria-label="Rayssa MD">
+      <a class="authWelcomeBrand" href="/inicio.html"><span class="authWelcomeMark">R</span><span>Rayssa <b>MD</b></span></a>
+      <div class="authWelcomeContent"><span class="authPlatform">AUTOMAÇÃO PARA WHATSAPP</span><h1>Seu grupo.<br>Seu controle.</h1><p>Gerencie suas assinaturas, acompanhe a carteira e conecte sua operação com a Rayssa.</p>
+      <div class="authWelcomeLinks"><a href="/inicio.html"><span>Conheça a plataforma</span><span aria-hidden="true">↗</span></a><a href="/suporte.html"><span>Precisa de ajuda?</span><span aria-hidden="true">↗</span></a></div></div>
+      <small>Rayssa MD · Muylouco Labs</small>
+    </aside>
     <section class="authCard" aria-live="polite">
       <div class="authTop">
         <div class="authLogo"><span>R</span></div>
-        <div class="authIdentity"><small>RAYSSA MD</small><b>Acesse sua conta</b></div>
+        <div class="authIdentity"><small>RAYSSA MD</small><b id="authHeading">Acesse sua conta</b></div>
       </div>
 
+      <p class="authIntro" id="authIntro">Bem-vindo à sua área pessoal.</p>
       <div class="authMode" role="tablist">
         <button class="active" id="showLogin" type="button">Entrar</button>
         <button id="showRegister" type="button">Criar conta</button>
@@ -36,17 +44,19 @@
       <form id="authForm" novalidate>
         <label id="nameField" hidden><span>Nome</span><input id="authName" autocomplete="name" maxlength="60" placeholder="Seu nome"></label>
         <label><span>E-mail</span><input id="authEmail" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
-        <label><span>Senha</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Sua senha"></label>
+        <label><span>Senha</span><div class="studioPasswordInput"><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Sua senha"><button type="button" id="authPasswordToggle" aria-label="Mostrar senha">Mostrar</button></div></label>
         <button class="authPrimary" id="authSubmit" type="submit">Entrar</button>
         <p class="authStatus" id="authStatus"></p>
       </form>
 
+      <a class="authReauthBack" id="reauthBack" href="/membro.html#conta" hidden>Voltar às configurações</a>
+      <p id="reauthStatus" class="authStatus" role="status" hidden></p>
       <button class="authGuestButton" id="guestAccess" type="button"><span>Entrar sem login</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M14 7l5 5-5 5"/></svg></button>
       <p class="authGuestNote">Só quer conhecer o site? Entre como visitante.</p>
       <footer><span>rayssamd.shop</span><i></i><span>RAYSSA MD</span></footer>
     </section>
   </main>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="/auth.js" defer></script>
+  <script src="/auth.js?v=10.0.0" defer></script>
 </body>
 </html>

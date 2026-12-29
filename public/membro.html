@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#07080c">
   <title>Área do membro · Rayssa MD</title>
   <link rel="stylesheet" href="/styles.css?v=9.0.0">
+  <link rel="stylesheet" href="/studio.css?v=10.0.0">
   <link rel="icon" type="image/png" href="/assets/rayssa-app-192.png">
   <link rel="apple-touch-icon" href="/assets/rayssa-app-192.png">
   <link rel="manifest" href="/manifest.webmanifest?v=7.8.0">
 </head>
-<body class="memberV3 memberV52">
+<body class="memberV3 memberV52 studioTheme">
 <header class="memberTop">
   <div class="memberTopInner">
     <button class="rsBackButton" id="memberBack" data-back-target="/inicio.html" type="button" aria-label="Voltar"><i></i></button>
@@ -86,6 +87,17 @@
     <section class="memberSection memberRoutePage" data-member-page="conta">
       <div class="memberSectionHead"><span>07 / CONTA</span><h2>Configurações</h2><p>Acesso, vínculo da conta e preferências.</p></div>
       <div class="accountRows accountSummary"><div><span>Login</span><b id="accountLoginMethod">Conta Rayssa</b></div><div><span>E-mail</span><b id="accountEmail">—</b></div><div><span>Sessão</span><b>Ativa neste dispositivo</b></div></div>
+      <section class="studioSecurity" id="passwordSecurityCard" aria-labelledby="passwordTitle" hidden>
+        <div class="studioSecurityHead"><div><h3 id="passwordTitle">Senha da conta</h3><p id="passwordDescription">Gerencie seu método de acesso.</p></div><span id="passwordState" class="studioMethodBadge"></span></div>
+        <div id="passwordReauth" hidden><p>Confirme seu Google para liberar a criação de senha.</p><a class="studioSecondary" href="/?reauth=google">Confirmar com Google</a></div>
+        <form id="passwordForm" class="studioPasswordForm" hidden>
+          <label id="currentPasswordRow" hidden><span>Senha atual</span><input type="password" id="currentPassword" autocomplete="current-password" maxlength="1024"></label>
+          <label><span>Nova senha</span><div class="studioPasswordInput"><input type="password" id="newPassword" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Pelo menos 12 caracteres"><button type="button" id="memberPasswordToggle" aria-label="Mostrar senha">Mostrar</button></div></label>
+          <label><span>Confirme a nova senha</span><input type="password" id="confirmPassword" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Repita a senha"></label>
+          <button class="studioPrimary" id="savePassword" type="submit">Salvar senha</button>
+        </form>
+        <p id="passwordStatus" class="studioSecurityStatus" role="status" aria-live="polite"></p>
+      </section>
       <div class="memberSettingsBlock"><div class="memberSettingsHead"><small>PREFERÊNCIAS</small><b>Escolha como a Rayssa fala com você</b></div><label class="settingToggle"><div><b>Notificações no celular</b><small>Permite avisos push neste dispositivo.</small></div><input type="checkbox" id="settingPush"><i></i></label><label class="settingToggle"><div><b>Aluguel e vencimento</b><small>Avisos de renovação e prazo do seu grupo.</small></div><input type="checkbox" id="settingRent"><i></i></label><label class="settingToggle"><div><b>Pagamentos</b><small>Confirmações e atualizações financeiras.</small></div><input type="checkbox" id="settingPayments"><i></i></label><label class="settingToggle"><div><b>Novidades da Rayssa</b><small>Avisos gerais enviados pela equipe.</small></div><input type="checkbox" id="settingGeneral"><i></i></label><label class="settingToggle"><div><b>Reduzir animações</b><small>Deixa a interface mais discreta neste acesso.</small></div><input type="checkbox" id="settingMotion"><i></i></label><small class="memberSettingsStatus" id="memberSettingsStatus"></small></div>
       <a class="memberSupportShortcut" href="/suporte.html"><span>SUPORTE</span><div><b>Precisa de ajuda?</b><small>Fale direto com o atendimento da Rayssa.</small></div><i></i></a><div class="memberSettingsBlock" id="waVerifyCard">
         <div class="memberSettingsHead"><small>VERIFICAÇÃO DO WHATSAPP</small><b id="waVerifyTitle">Verificação rápida</b><p id="waVerifyText">Confirme seu número enviando uma única mensagem para a Rayssa.</p></div>
@@ -97,7 +109,7 @@
   </div>
 </main>
 <div class="pushPrompt" id="pushPrompt"><button id="closePushPrompt" type="button" aria-label="Fechar">×</button><small>NOTIFICAÇÕES</small><b>Receba avisos da Rayssa.</b><p>Pagamento aprovado, ativação, renovação e vencimento direto no celular.</p><button id="enablePush" type="button">Permitir notificações</button></div>
-<script src="/membro.js?v=9.0.1" defer></script><script src="/member-verify.js?v=1.0.1" defer></script><script src="/notifications.js?v=7.8.0" defer></script>
+<script src="/membro.js?v=10.0.0" defer></script><script src="/member-verify.js?v=1.0.1" defer></script><script src="/notifications.js?v=7.8.0" defer></script>
 
 <dialog class="checkoutDialog walletDialog" id="walletTopupDialog">
   <form method="dialog" class="checkoutCard">

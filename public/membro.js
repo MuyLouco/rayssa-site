@@ -11,6 +11,7 @@
   }
 
   let memberUser=null;
+  let passwordSetupReady=false;
   let memberProfileCache=null;
   async function getMemberProfile(force=false){
     if(memberProfileCache&&!force)return memberProfileCache;
@@ -35,13 +36,50 @@
     const authData=await authRes.json().catch(()=>({}));
     if(!authRes.ok||!authData.ok||!authData.user){location.replace('/?next='+encodeURIComponent(location.pathname+location.hash));return}
     memberUser=authData.user;
+    passwordSetupReady=authData.passwordSetupReady===true;
     const display=memberUser.name||memberUser.email.split('@')[0]||'Membro';
     applyAvatar('',display);
     const ident=document.querySelector('#memberIdentity'); if(ident)ident.textContent=display;
     const mail=document.querySelector('#memberEmail'); if(mail)mail.textContent=memberUser.email;
     const accMail=document.querySelector('#accountEmail'); if(accMail)accMail.textContent=memberUser.email;
-    const method=document.querySelector('#accountLoginMethod'); if(method)method.textContent=memberUser.provider==='google'?'Google':'E-mail e senha';
+    renderPasswordSettings();
   } catch { location.replace('/?next='+encodeURIComponent(location.pathname+location.hash)); return }
+  function renderPasswordSettings(){
+    if(!memberUser)return;
+    const card=document.querySelector('#passwordSecurityCard'),form=document.querySelector('#passwordForm'),reauth=document.querySelector('#passwordReauth'),currentRow=document.querySelector('#currentPasswordRow'),current=document.querySelector('#currentPassword'),method=document.querySelector('#accountLoginMethod');
+    const hasPassword=memberUser.hasPassword===true,google=memberUser.googleLinked===true;
+    if(method)method.textContent=google&&hasPassword?'Google + e-mail e senha':google?'Google':hasPassword?'E-mail e senha':memberUser.provider==='google'?'Google':'E-mail e senha';
+    if(!card||!form||!reauth||!currentRow||!current)return;
+    card.hidden=!hasPassword&&!google;
+    document.querySelector('#passwordTitle').textContent=hasPassword?'Alterar senha':'Criar uma senha';
+    document.querySelector('#passwordDescription').textContent=google?'Continue usando o Google ou entre com e-mail e senha na mesma conta.':'Atualize a senha de acesso à sua conta.';
+    document.querySelector('#passwordState').textContent=hasPassword?'Senha ativa':'Sem senha';
+    document.querySelector('#savePassword').textContent=hasPassword?'Alterar senha':'Criar senha';
+    currentRow.hidden=!hasPassword;current.required=hasPassword;
+    form.hidden=!hasPassword&&!passwordSetupReady;
+    reauth.hidden=hasPassword||passwordSetupReady;
+  }
+  const passwordForm=document.querySelector('#passwordForm');
+  const passwordStatus=document.querySelector('#passwordStatus');
+  const newPassword=document.querySelector('#newPassword'),confirmPassword=document.querySelector('#confirmPassword');
+  document.querySelector('#memberPasswordToggle')?.addEventListener('click',()=>{
+    const visible=newPassword.type==='password';newPassword.type=visible?'text':'password';confirmPassword.type=visible?'text':'password';
+    const btn=document.querySelector('#memberPasswordToggle');btn.textContent=visible?'Ocultar':'Mostrar';btn.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');
+  });
+  passwordForm?.addEventListener('submit',async e=>{
+    e.preventDefault();passwordStatus.textContent='';passwordStatus.classList.remove('success');
+    if(newPassword.value!==confirmPassword.value){passwordStatus.textContent='As senhas não conferem.';return;}
+    const btn=document.querySelector('#savePassword');btn.disabled=true;
+    try{
+      const response=await apiFetch('/api/auth/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:newPassword.value,currentPassword:document.querySelector('#currentPassword').value})});
+      const d=await readApiJson(response,'Não foi possível salvar a senha.');
+      if(!response.ok||!d.ok){
+        if(d.error==='google_reauth_required'){passwordSetupReady=false;passwordForm.reset();renderPasswordSettings();}
+        throw new Error(({weak_password:'Use entre 12 e 128 caracteres.',invalid_current_password:'A senha atual está incorreta.',google_reauth_required:'Confirme novamente sua conta Google.',unauthorized:'Sua sessão expirou. Entre novamente.'})[d.error]||'Não foi possível salvar a senha. Tente novamente.');
+      }
+      memberUser=d.user;passwordSetupReady=false;passwordForm.reset();newPassword.type='password';confirmPassword.type='password';const toggle=document.querySelector('#memberPasswordToggle');toggle.textContent='Mostrar';toggle.setAttribute('aria-label','Mostrar senha');renderPasswordSettings();passwordStatus.classList.add('success');passwordStatus.textContent='Senha salva! Agora você pode entrar com seu e-mail e senha.';
+    }catch(e){passwordStatus.textContent=e.message;}finally{btn.disabled=false;}
+  });
   document.querySelector('#memberLogout')?.addEventListener('click',async()=>{try{await apiFetch('/api/auth/logout',{method:'POST'})}catch{} location.replace('/')});
 
   const routes = {
