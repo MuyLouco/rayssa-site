@@ -13,7 +13,9 @@ let groups = []
 let rents = []
 let selectedRent = null
 let rentFilter = 'all'
-let currentTab = 'overview'
+const allowedTabs = new Set(['overview','groups','rent','customers','notifications','logs','settings','diagnostics'])
+const requestedTab = location.hash.slice(1)
+let currentTab = allowedTabs.has(requestedTab) ? requestedTab : 'overview'
 let statusLoading=false, dashboardLoading=false, ownerAuthenticated=false
 let reconnectTimer = null
 let feedbackTimer = null
@@ -37,9 +39,10 @@ function setTab(name) {
   const view = document.querySelector(`[data-view="${CSS.escape(name)}"]`)
   if (!view) return
   currentTab = name
+  if (location.hash !== '#' + name) history.replaceState(null, '', location.pathname + location.search + '#' + name)
   $$('.panelSection').forEach(el => el.classList.toggle('active', el.dataset.view === name))
   $$('[data-tab]').forEach(el => { const active=el.dataset.tab===name;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current') })
-  $('#adminMoreTrigger')?.classList.toggle('active', ['notifications','logs','settings'].includes(name))
+  $('#adminMoreTrigger')?.classList.toggle('active', ['customers','notifications','logs','settings'].includes(name))
   window.scrollTo({ top: 0, behavior: 'smooth' })
   if (name === 'groups' && groups.length === 0) log('Aba de grupos aberta.')
   if (name === 'rent' && rents.length === 0) loadRentDashboard()
@@ -50,7 +53,8 @@ function setTab(name) {
 
 function bindNavigation() {
   $$('[data-tab]').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)))
-  $$('[data-go]').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.go)))
+  $('[data-go]').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.go)))
+  window.addEventListener('hashchange', () => { const next = location.hash.slice(1); if(ownerAuthenticated && allowedTabs.has(next)) setTab(next) })
 }
 
 async function session() {

@@ -9,3 +9,66 @@
 .ownerAlertItem{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:start;gap:10px}.ownerAlertItem time{min-width:0;max-width:100%;overflow-wrap:anywhere}.ownerAlertItem>span{margin-top:5px}@media(max-width:700px){.ownerAlertItem{grid-template-columns:8px minmax(0,1fr);gap:6px 10px}.ownerAlertItem time{grid-column:2;margin-left:0}}
 @media(max-width:700px){.ownerAlertItem{display:block;position:relative;min-width:0;width:100%;padding-left:18px}.ownerAlertItem>span{position:absolute;left:0;top:16px}.ownerAlertItem>div{display:block;min-width:0;width:100%}.ownerAlertItem time{display:block;margin:6px 0 0;max-width:100%}}
 .ownerAlertItem{display:block;position:relative;min-width:0;width:100%;padding-left:18px}.ownerAlertItem>span{position:absolute;left:0;top:16px}.ownerAlertItem>div{display:block;min-width:0;width:100%}.ownerAlertItem time{display:block;margin:6px 0 0;max-width:100%}
+
+/* Central de qualidade: estados separados, navegação e leitura móvel. */
+.ownerApp .diagSource{display:flex;gap:9px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.ownerApp .diagBadge{display:inline-flex;border:1px solid var(--line);background:var(--soft);padding:4px 7px;line-height:1.2;border-radius:6px;font-size:11px;font-weight:650;color:var(--muted);white-space:normal;flex:none;max-width:145px;text-align:center;overflow-wrap:anywhere}
+.ownerApp .diagBadge.ok{color:#20794f;background:#e2f4e9;border-color:#cee8da}.ownerApp.dark .diagBadge.ok{color:#94dfb8;background:#1c352a;border-color:#315741}
+.ownerApp .diagBadge.bad{color:#a02c45;background:#fdebf0;border-color:#f1c9d5}.ownerApp.dark .diagBadge.bad{color:#ff9cb1;background:#42232b;border-color:#713748}
+.ownerApp .diagBadge.pending{color:#8d5917;background:#fff1d8;border-color:#efdab6}.ownerApp.dark .diagBadge.pending{color:#f4c382;background:#382b1f;border-color:#58442d}
+.ownerApp .diagLinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.ownerApp .diagLinks a,.ownerApp .diagHistory a{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.ownerApp .diagAdvanced{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}
+.ownerApp .diagAdvanced summary{cursor:pointer;color:var(--ink)}
+.ownerApp .diagAdvanced .ownerField,.ownerApp .diagAdvanced .btn{margin-top:12px}
+.ownerApp .diagAdvanced p{overflow-wrap:anywhere;margin-top:8px}
+.ownerApp .diagWarning{background:var(--soft);border:1px solid var(--line);border-left:3px solid #c18a36;padding:12px;border-radius:8px;margin-top:12px;font-size:13px;color:var(--ink)}
+.ownerApp .diagStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ownerApp .diagStat{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:9px;text-align:left;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px}
+.ownerApp .diagStat:hover,.ownerApp .diagCategories button:hover,.ownerApp .diagTriage button:hover{background:var(--soft)}
+.ownerApp .diagStat small{font-size:12px;color:var(--muted)}
+.ownerApp .diagStat strong{font-size:30px;font-weight:720;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.ownerApp .diagStat.problem strong{color:var(--accent)}
+.ownerApp .diagStat span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.ownerApp .diagCoverage{display:grid;gap:14px}
+.ownerApp .diagCoverage>div{display:grid;gap:6px}
+.ownerApp .diagCoverage>div>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.ownerApp .diagCoverage strong{color:var(--accent);font-variant-numeric:tabular-nums}
+.ownerApp .diagCoverage small,.ownerApp .diagCategories small{font-size:12px;color:var(--muted);line-height:1.4}
+.ownerApp .diagCoverage progress,.ownerApp .diagCategories progress{width:100%;height:9px;accent-color:var(--accent);border-radius:10px;overflow:hidden}
+.ownerApp .diagMiniTotals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.ownerApp .diagMiniTotals>div{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+.ownerApp .diagMiniTotals span,.ownerApp .diagMiniTotals b{display:block}
+.ownerApp .diagMiniTotals span{font-size:11px;color:var(--muted)}.ownerApp .diagMiniTotals b{font-size:20px;margin-top:4px}
+.ownerApp .diagHint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+.ownerApp .diagTriage,.ownerApp .diagCategories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ownerApp .diagTriage button{display:flex;align-items:center;gap:9px;justify-content:space-between;text-align:left;border:1px solid var(--line);border-radius:9px;padding:12px;min-width:0;min-height:54px}
+.ownerApp .diagTriage button span{flex:1;font-size:13px}
+.ownerApp .diagTriage button strong{font-size:19px;font-variant-numeric:tabular-nums}
+.ownerApp .diagTriage button svg,.ownerApp .diagCategories svg{color:var(--accent);flex:none}
+.ownerApp .diagCategories button{display:grid;gap:7px;text-align:left;padding:13px;border:1px solid var(--line);border-radius:9px;min-width:0}
+.ownerApp .diagCategories button>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ownerApp .diagList{display:grid;gap:8px;min-width:0}
+.ownerApp .diagSuite,.ownerApp .diagHistory{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.ownerApp .diagSuite>div,.ownerApp .diagHistory>div,.ownerApp .diagCommand summary>div{flex:1;min-width:0}
+.ownerApp .diagSuite b,.ownerApp .diagHistory b,.ownerApp .diagCommand b{font-size:13px;font-weight:660;overflow-wrap:anywhere}
+.ownerApp .diagSuite small,.ownerApp .diagCommand small,.ownerApp .diagHistory small{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
+.ownerApp .diagHistory a{flex:none}
+.ownerApp .diagResultBar{display:flex;align-items:center;justify-content:space-between;gap:9px;color:var(--muted);font-size:12px;margin:15px 0 10px}
+.ownerApp .diagCommand{border:1px solid var(--line);border-radius:9px;min-width:0;background:var(--bg)}
+.ownerApp .diagCommand summary{display:flex;align-items:center;gap:8px;list-style:none;padding:12px;cursor:pointer;min-width:0}
+.ownerApp .diagCommand summary::-webkit-details-marker{display:none}
+.ownerApp .diagCommand summary>svg{color:var(--muted);flex:none;transition:transform .15s}
+.ownerApp .diagCommand[open] summary>svg{transform:rotate(90deg)}
+.ownerApp .diagCommandDetail{padding:12px;border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.ownerApp .diagCommandDetail dl{margin:0 0 12px}
+.ownerApp .diagCommandDetail dl>div{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,2fr);gap:8px;padding:6px 0;font-size:12px;align-items:start}
+.ownerApp .diagCommandDetail dt{color:var(--muted)}.ownerApp .diagCommandDetail dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.ownerApp .diagCommandDetail h3{font-size:13px;margin-bottom:9px}
+.ownerApp .diagCommandDetail .diagSuite+.diagSuite{margin-top:6px}
+.ownerApp .diagCommandDetail p{margin:4px 0;font-size:12px}
+.ownerApp .diagMore{margin-top:12px;width:100%}
+.ownerApp #diag-command-list,.ownerApp #diag-load,.ownerApp #diag-collisions{scroll-margin-top:84px}
+@media(max-width:900px){.ownerApp .diagStats,.ownerApp .diagMiniTotals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ownerApp .diagStats{gap:8px}.ownerApp .diagStat{padding:12px;gap:7px}.ownerApp .diagStat strong{font-size:27px}.ownerApp .diagStat small{font-size:11px}.ownerApp .diagTriage{grid-template-columns:minmax(0,1fr)}.ownerApp .diagBadge{font-size:10px;max-width:100px}.ownerApp .diagHistory{align-items:flex-start;flex-wrap:wrap}.ownerApp .diagCommand summary{padding:10px}.ownerApp .diagCategories button{padding:10px}.ownerApp .adminMoreSheet.open{max-height:calc(100dvh - 35px);overflow:auto;overscroll-behavior:contain}.ownerApp .ownerDockItem span{font-size:9.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){.ownerApp .diagCommand summary>svg{transition:none}}

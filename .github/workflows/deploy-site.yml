@@ -33,6 +33,7 @@ jobs:
           npm ci
           node scripts/build-production.mjs
           npm test
+          node scripts/test-owner.mjs
           cp -R publish/. ../public/
       - name: Publicar arquivos do site
         env:
