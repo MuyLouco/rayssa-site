@@ -108,5 +108,8 @@ test('independent frontend keeps old route aliases, real endpoints and reference
  for(const section of ['overviewIntro','referenceMetrics','referenceConnection','mobileDock'])assert.ok(app.includes(section),section);
  assert.match(api,/https:\/\/api\.rayssamd\.shop/);
  assert.match(api,/credentials:/);
- assert.doesNotMatch(app,/Comunidade Ray|Equipe Next|48,50|Demonstração/);
+ // The visitor demo is intentionally isolated from real signed-in account data.
+ assert.match(app,/!user&&page==="groups"[\s\S]*?demoGroups[\s\S]*?onSelect=\{access\}/);
+ assert.match(app,/page==="groups"&&user&&[\s\S]*?<RentCards groups=\{groups\}/);
+ assert.doesNotMatch(app,/Equipe Next|48,50/);
 });

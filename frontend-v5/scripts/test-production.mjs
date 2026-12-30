@@ -8,7 +8,7 @@ const browser=await chromium.launch({executablePath:await serverChromium.executa
 let all=[];
 try{
 for(const width of [390,1440,320]){
- const page=await browser.newPage({viewport:{width,height:900}});let signed=false;let rows=[{token:"test-token",groupName:"Comunidade Ray",memberCount:128,remaining:"18 dias",expiresAt:"2030-01-01"},{token:"test-token2",groupName:"Equipe Next",memberCount:42,remaining:"27 dias",expiresAt:"2030-02-01"}];const posts=[];
+ const page=await browser.newPage({viewport:{width,height:900}});let signed=false;let balance=48.5;let rows=[{token:"test-token",groupName:"Comunidade Ray",memberCount:128,remaining:"7d",expiresAt:"2030-01-01",groupVip:{active:false}},{token:"test-token2",groupName:"Equipe Next",memberCount:42,remaining:"27 dias",expiresAt:"2030-02-01",groupVip:{active:true,label:"VIP 30 dias"}}];const posts=[];
  page.on("pageerror",e=>all.push(e.message));
  await page.route("**/*",async r=>{const u=new URL(r.request().url());if(u.origin===origin)return r.continue();if(u.hostname!=="api.rayssamd.shop")return r.abort();const method=r.request().method();const headers={"access-control-allow-origin":origin,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type"};if(method==="OPTIONS")return r.fulfill({status:204,headers});let d={ok:true};let status=200;const path=u.pathname;
  if(method==="POST")posts.push({path,body:r.request().postDataJSON()});
@@ -17,11 +17,14 @@ for(const width of [390,1440,320]){
  else if(path==="/api/auth/google/status"){d={ok:true}}
  else if(path==="/api/status")d.botConnected=true;
  else if(path==="/api/member/subscriptions")d.rents=rows;
- else if(path==="/api/member/wallet")d.wallet={balance:48.5,ledger:[{id:1,type:"credito",amount:50,reason:"Recarga teste",createdAt:"2026-12-28"}]};
- else if(path==="/api/store/plans")d.plans=[{id:3,label:"30 dias",days:30,price:29.90}];
- else if(path==="/api/store/vip-plans"){d.userPlans=[];d.groupPlans=[]}
+ else if(path==="/api/member/wallet")d.wallet={balance,ledger:[{id:1,type:"credito",amount:50,reason:"Recarga teste",createdAt:"2026-12-28"}]};
+ else if(path==="/api/store/plans")d.plans=[{id:3,label:"30 dias",days:30,price:29.90},{id:4,label:"90 dias",days:90,price:99.90}];
+ else if(path==="/api/store/vip-plans"){d.userPlans=[];d.groupPlans=[{id:5,label:"VIP 7 dias",days:7,price:5}]}
  else if(path==="/api/member/profile")d.profile={displayName:"Luis Teste",whatsappVerified:true,whatsapp:"5511999999999"};
- else if(path==="/api/member/rent/renew"){rows=[{...rows[0],remaining:"48 dias"},rows[1]]}
+ else if(path==="/api/member/rent/renew"){rows=[{...rows[0],remaining:"48 dias"},rows[1]];balance=18.6}
+ else if(path==="/api/store/vip/buy"){balance=13.6;rows=rows.map(g=>g.token===r.request().postDataJSON().rentToken?{...g,groupVip:{active:true,label:"VIP 7 dias"}}:g)}
+ else if(path==="/api/member/rent/change-group"){rows=rows.map(g=>g.token===r.request().postDataJSON().rentToken?{...g,groupName:"Grupo transferido"}:g)}
+ else if(path==="/api/member/rent/cancel"){rows=rows.filter(g=>g.token!==r.request().postDataJSON().rentToken)}
  else if(path==="/api/member/wallet/topup")d={ok:true,paymentId:"test-pix",copiaECola:"TESTE"};
  else if(path==="/api/member/wallet/topup/test-pix")d={ok:true,credited:true};
  else if(path==="/api/notifications")d.items=[{id:1,title:"Aviso",body:"Mensagem de teste",read:false}];
@@ -39,13 +42,30 @@ for(const width of [390,1440,320]){
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
  if(width!==320)await page.screenshot({path:"/tmp/nova-"+width+"-overview.png",fullPage:true});
  await page.getByText("Comunidade Ray",{exact:true}).click();await page.getByRole("dialog").waitFor();
- await page.getByRole("button",{name:"Renovar assinatura"}).click();await page.getByRole("button",{name:"Confirmar renovação"}).click();await page.getByText("Assinatura renovada.").waitFor();await page.getByRole("button",{name:"Concluir"}).click();
+ await page.getByRole("button",{name:/Renovar assinatura/}).click();
+ const confirmRenew=page.getByRole("button",{name:"Confirmar renovação"});assert(await confirmRenew.isDisabled());await page.getByRole("radio",{name:/90 dias/}).check();assert(await confirmRenew.isDisabled());await page.getByText("Saldo insuficiente para este plano.").waitFor();await page.getByRole("radio",{name:/30 dias/}).check();await page.getByText("Saldo após pagamento").waitFor();await confirmRenew.click();await page.getByText("Assinatura renovada.").waitFor();await page.getByRole("button",{name:"Concluir"}).click();
  await page.getByText("48 dias",{exact:true}).waitFor();assert(posts.some(p=>p.path==="/api/member/rent/renew"));
- await page.getByRole("button",{name:"Abrir carteira"}).click();await page.getByRole("heading",{name:"Carteira"}).waitFor();
+ await page.getByRole("button",{name:"Gerenciar grupos"}).click();await page.getByRole("heading",{name:"Meus aluguéis"}).waitFor();
+ const cards=page.locator(".rentCard");await page.waitForFunction(()=>document.querySelectorAll(".rentCard").length===2);
+ await page.getByRole("button",{name:/VIP confirmado/}).click();assert.equal(await cards.count(),1);await cards.getByText("Equipe Next").waitFor();
+ await page.getByRole("button",{name:/Aluguéis ativos/}).click();await page.getByRole("button",{name:/Vencem em até 7 dias/}).click();await page.getByText("Nenhum grupo encontrado").waitFor();
+ await page.getByRole("button",{name:"Limpar filtros"}).click();await page.getByRole("textbox",{name:"Buscar grupo"}).fill("equipe");assert.equal(await cards.count(),1);
+ await cards.getByRole("button",{name:"Gerenciar grupo"}).click();const dialog=page.getByRole("dialog");await dialog.getByText("VIP 30 dias").waitFor();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+ await dialog.getByRole("button",{name:/Gerenciar VIP/}).click();await dialog.getByRole("radio",{name:/VIP 7 dias/}).check();await dialog.getByRole("button",{name:"Confirmar VIP"}).click();await dialog.getByText("VIP ativado.").waitFor();await dialog.getByRole("button",{name:"Concluir"}).click();
+ assert(posts.some(p=>p.path==="/api/store/vip/buy"&&p.body.rentToken==="test-token2"&&p.body.kind==="group"&&p.body.planId===5));
+ await cards.getByText("VIP 7 dias").waitFor();await cards.getByRole("button",{name:"Gerenciar grupo"}).click();await dialog.getByRole("button",{name:/Trocar grupo/}).click();
+ const confirmMove=dialog.getByRole("button",{name:"Confirmar troca"});assert(await confirmMove.isDisabled());await dialog.getByLabel("Convite do novo grupo").fill("https://example.com/nao");assert(await confirmMove.isDisabled());await dialog.getByLabel("Convite do novo grupo").fill("https://chat.whatsapp.com/testeConvite123");await confirmMove.click();await dialog.getByText("Grupo alterado.").waitFor();await dialog.getByRole("button",{name:"Concluir"}).click();
+ assert(posts.some(p=>p.path==="/api/member/rent/change-group"&&p.body.rentToken==="test-token2"));
+ await page.getByRole("textbox",{name:"Buscar grupo"}).fill("transferido");await cards.getByText("Grupo transferido").waitFor();await cards.getByRole("button",{name:"Gerenciar grupo"}).click();await dialog.getByRole("button",{name:/Cancelar assinatura/}).click();const confirmCancel=dialog.getByRole("button",{name:"Confirmar cancelamento"});assert(await confirmCancel.isDisabled());await dialog.getByRole("button",{name:"Voltar aos detalhes"}).click();await dialog.getByRole("button",{name:/Cancelar assinatura/}).click();assert(await confirmCancel.isDisabled());await dialog.getByRole("checkbox").check();await confirmCancel.click();await dialog.getByText("Assinatura cancelada.").waitFor();await dialog.getByRole("button",{name:"Concluir"}).click();assert(posts.some(p=>p.path==="/api/member/rent/cancel"&&p.body.rentToken==="test-token2"));
+ await page.getByText("Nenhum grupo encontrado").waitFor();
+ await page.getByRole("button",{name:"Limpar filtros"}).click();await cards.getByText("Comunidade Ray").waitFor();
+ await page.getByRole("button",{name:"Alternar tema"}).click();assert.equal(await page.locator("main").getAttribute("data-theme"),"light");await cards.getByRole("button",{name:"Gerenciar grupo"}).click();await dialog.getByText("Tempo restante").waitFor();await dialog.getByRole("button",{name:"Fechar"}).click();await page.getByRole("button",{name:"Alternar tema"}).click();
+ await page.getByRole("button",{name:"Carteira",exact:true}).first().click();await page.getByRole("heading",{name:"Carteira"}).waitFor();
  await page.getByRole("button",{name:"Adicionar saldo"}).click();await page.getByRole("button",{name:"Gerar Pix"}).click();await page.getByText("Recarga confirmada.").waitFor();await page.getByRole("button",{name:"Concluir"}).click();
  await page.getByRole("button",{name:"Alternar tema"}).click();assert.equal(await page.locator("main").getAttribute("data-theme"),"light");
  await page.goto(origin+"/membro.html#assinaturas");await page.getByRole("heading",{name:"Meus grupos",exact:true}).waitFor();await page.goto(origin+"/membro.html");await page.getByRole("heading",{name:"Olá, Luis."}).waitFor();assert.equal(await page.locator(".referenceMetric").count(),3);await page.goto(origin+"/index.html");await page.getByRole("heading",{name:"Olá, Luis."}).waitFor();
- console.log("OK",width,"landing, login, painel, renovação, recarga, tema (API simulada)");await page.close();
+ console.log("OK",width,"login, grupos, filtros, renovação, saldo insuficiente, VIP, troca, cancelamento, recarga e temas (API simulada)");await page.close();
 }
 assert.deepEqual(all,[]);
 }finally{await browser.close();server.kill()}

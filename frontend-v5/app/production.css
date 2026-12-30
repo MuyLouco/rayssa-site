@@ -260,3 +260,88 @@ html.reduceMotion *,html.reduceMotion *::before,html.reduceMotion *::after{anima
 @media(max-width:340px){.app .referenceMetric{padding:10px}.app .referenceMetric .metricLabel{font-size:10px;gap:5px}.app .referenceMetric strong{font-size:21px}}
 @media(max-width:760px){.app .overviewIntro{margin-bottom:17px}.app .overviewIntro .button{min-width:126px;padding-inline:16px;gap:8px}.app .overviewIntro p{margin-bottom:12px}.app .referenceMetrics{margin-bottom:15px}.app .overviewReference .surfaceHead{min-height:73px}}
 .app .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+/* Member rentals: data-first cards and management actions. */
+.app .rentWorkspace{display:grid;gap:18px;min-width:0}
+.app .rentSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.app .rentSummaryItem{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:15px;min-width:0}
+.app .rentSummaryItem svg{grid-column:2;grid-row:1;color:var(--muted)}
+.app .rentSummaryItem strong{grid-column:1;grid-row:1;font:750 28px/1.1 var(--display-font);font-variant-numeric:tabular-nums}
+.app .rentSummaryItem span{grid-column:1/-1;color:var(--muted);font-weight:550;font-size:12px;line-height:1.3}
+.app .rentSummaryItem.selected{border-color:var(--accent);background:var(--accent-soft)}
+.app .rentSummaryItem.selected svg,.app .rentSummaryItem.selected span{color:var(--accent)}
+.app .rentToolbar{display:flex;align-items:center;gap:10px;min-width:0}
+.app .rentToolbar .searchField{flex:1;margin:0;min-width:0;background:var(--panel)}
+.app .rentToolbar .iconButton{flex:none;min-height:44px;width:44px}
+.app .rentListLabel{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app .rentListLabel h2{font-size:17px;font-weight:740;letter-spacing:-.025em}
+.app .rentListLabel>span{color:var(--muted);font-size:12px;white-space:nowrap}
+.app .rentCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.app .rentCard{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+.app .rentCardHeader{display:flex;gap:10px;align-items:center;padding:15px;min-width:0}
+.app .rentCardHeader>div{flex:1;min-width:0}
+.app .rentCardHeader h3{font-size:16px;line-height:1.3;font-weight:720;overflow-wrap:anywhere}
+.app .rentCardHeader>div>span{font-size:11px;color:var(--muted)}
+.app .rentBadge{display:inline-flex;gap:5px;align-items:center;flex:none;font-weight:630;font-size:11px;color:var(--green);background:var(--soft);padding:5px 8px;border-radius:20px;line-height:1.2}
+.app .rentBadge i{width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.app .rentBadge.soon{background:#fff1d8;color:#875314}
+.app.dark .rentBadge.soon{background:#402f20;color:#f5c27d}
+.app .rentCardDetails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:14px 15px;border-top:1px solid var(--line)}
+.app .rentCardDetails>div{min-width:0;display:grid;grid-template-columns:16px 1fr;column-gap:6px;row-gap:4px;align-items:start}
+.app .rentCardDetails svg{color:var(--muted)}
+.app .rentCardDetails span{color:var(--muted);font-size:11px;line-height:1.4}
+.app .rentCardDetails strong{grid-column:2;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.app .rentManageButton{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;padding:13px 15px;border-top:1px solid var(--line);color:var(--accent);font-size:13px;font-weight:690;min-height:48px}
+.app .rentManageButton:hover{background:var(--accent-soft)}
+.app .rentEmpty{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:30px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px}
+.app .rentEmpty>svg{color:var(--accent)}.app .rentEmpty p{color:var(--muted);font-size:13px}
+.app dialog.rentDialog{max-width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:22px;overscroll-behavior:contain}
+.app .rentDialog h2{line-height:1.2;overflow-wrap:anywhere}
+.app .rentDialogMeta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0 16px;color:var(--muted);font-size:12px}
+.app .rentDetailHero{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 14px;background:var(--accent-soft);border-radius:12px}
+.app .rentDetailHero>div{min-width:0}
+.app .rentDetailHero span{display:block;font-size:12px;color:var(--muted)}
+.app .rentDetailHero strong{display:block;margin-top:5px;font-size:clamp(17px,4vw,25px);font-weight:730;letter-spacing:-.035em;color:var(--accent);overflow-wrap:anywhere}
+.app .rentData{margin:13px 0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.app .rentData>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;font-size:13px}
+.app .rentData>div+div{border-top:1px solid var(--line)}
+.app .rentData dt{color:var(--muted);min-width:0}
+.app .rentData dd{margin:0;min-width:0;text-align:right;font-weight:650;overflow-wrap:anywhere}
+.app .rentActionHeading{font-size:15px;font-weight:720;margin:18px 0 9px}
+.app .rentActions{display:grid;gap:7px}
+.app .rentAction{display:flex;align-items:center;text-align:left;gap:11px;padding:10px 12px;width:100%;min-height:60px;background:var(--panel);border:1px solid var(--line);border-radius:9px;text-decoration:none}
+.app .rentAction>svg:first-child{color:var(--accent);flex:none}
+.app .rentAction>span{flex:1;min-width:0}
+.app .rentAction b,.app .rentAction small{display:block;line-height:1.35}
+.app .rentAction b{font-size:14px}.app .rentAction small{color:var(--muted);font-size:11px;margin-top:3px}
+.app .rentAction>svg:last-child{flex:none;color:var(--muted)}
+.app .rentAction:hover,.app .rentAction:focus-visible{background:var(--soft)}
+.app .rentAction.primaryAction{background:var(--accent-soft);border-color:var(--accent)}
+.app .rentAction.primaryAction b{color:var(--accent)}
+.app .rentAction.dangerAction b,.app .rentAction.dangerAction>svg:first-child{color:#b82d54}
+.app.dark .rentAction.dangerAction b,.app.dark .rentAction.dangerAction>svg:first-child{color:#ff9eb9}
+.app .rentBack{display:inline-flex;align-items:center;gap:7px;padding:10px 0;margin-top:5px;font-size:13px;color:var(--accent);font-weight:600}
+.app .rentDialog .rentHint{font-size:13px;line-height:1.5;margin:8px 0 16px}
+.app .rentPlanOptions{margin:0;padding:0;border:0;min-width:0;display:grid;gap:8px}
+.app .rentPlanOptions legend{color:var(--muted);font-size:12px;margin-bottom:8px}
+.app .rentDialog label.rentPlan{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:11px;cursor:pointer}
+.app .rentPlan.chosen{border-color:var(--accent);background:var(--accent-soft)}
+.app .rentPlan>input,.app .rentConfirm>input{width:17px;height:17px;min-height:0;accent-color:var(--accent);flex:none;margin:0}
+.app .rentPlan>span{flex:1;min-width:0}
+.app .rentPlan b,.app .rentPlan small{display:block}
+.app .rentPlan b,.app .rentPlan strong{color:var(--ink);font-size:13px}
+.app .rentPlan strong{white-space:nowrap}
+.app .rentPlan small{font-size:11px;margin-top:2px}
+.app .rentNotice{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--soft);font-size:13px}
+.app .rentNotice.danger{flex-direction:row;color:#b82d54}
+.app.dark .rentNotice.danger{color:#ff9eb9}
+.app .rentNotice.danger p{font-size:13px;margin:5px 0 0}
+.app .rentNotice>svg{flex:none}
+.app .rentNotice .textButton{color:var(--accent)}
+.app .rentDialog label.rentConfirm{display:flex;gap:10px;align-items:center;margin:14px 0;font-size:13px;color:var(--ink)}
+.app .rentDangerButton{background:#b82d54;color:white;border:1px solid #b82d54}
+.app .rentSuccess{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:18px;text-align:center}
+.app .rentSuccess svg{color:var(--green)}
+.app .rentSummaryItem:focus-visible,.app .rentManageButton:focus-visible,.app .rentAction:focus-visible,.app .rentPlan:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+@media(max-width:760px){.app .rentWorkspace{gap:14px}.app .rentCards{grid-template-columns:minmax(0,1fr)}.app .rentSummary{gap:6px}.app .rentSummaryItem{padding:10px;gap:7px}.app .rentSummaryItem strong{font-size:23px}.app .rentSummaryItem span{font-size:10px}.app .rentSummaryItem svg{width:15px;height:15px}.app dialog.rentDialog{padding:18px;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom,0px))}.app .rentCardHeader{padding:13px;gap:9px}.app .rentCardHeader h3{font-size:14px}}
+@media(max-width:360px){.app .rentSummaryItem{padding:8px}.app .rentCardHeader{flex-wrap:wrap}.app .rentCardHeader .rentBadge{margin-left:49px}.app .rentDetailHero{padding:12px;gap:8px}.app .rentCardDetails{padding:12px;gap:9px}}
