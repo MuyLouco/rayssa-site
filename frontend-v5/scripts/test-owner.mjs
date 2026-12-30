@@ -17,7 +17,7 @@ const diagReport={schemaVersion:1,diagnosticsVersion:2,generatedAt:new Date().to
  ],failures:[{file:"src/comandos/vip/pendente.js",status:"invalid_command"}],collisions:[{name:"tt",previous:"src/comandos/geral/midia/tiktok.js",current:"src/comandos/vip/pendente.js"}],collisionGroups:[{name:"tt",candidates:[{name:"tiktok",file:"src/comandos/geral/midia/tiktok.js"},{name:"pendente",file:"src/comandos/vip/pendente.js"}]}],suites:[{id:"zone-media",label:"Contrato de mídia Zone",status:"passed",tests:6,passed:6}],notRun:[{name:"pendente",scenario:"sem_argumento",error:"IMPORT_NOT_AVAILABLE"}]};
 async function setup(width,role="owner"){
  const page=await browser.newPage({viewport:{width,height:900}}),posts=[],requests=[];
- page.on("pageerror",e=>errors.push(e.message));
+ page.on("pageerror",e=>{errors.push(e.message);console.error("PAGE ERROR",e.stack)});
  await page.addInitScript(()=>{window.WebSocket=class {static OPEN=1;static CONNECTING=0;readyState=1;constructor(){setTimeout(()=>this.onopen?.(),0)}close(){this.readyState=3;this.onclose?.()}}});
  await page.route("**/*",async r=>{const u=new URL(r.request().url());if(u.origin===origin)return r.continue();if(u.hostname!=="api.rayssamd.shop")return r.abort();const method=r.request().method(),path=u.pathname,headers={"access-control-allow-origin":origin,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type"};if(method==="OPTIONS")return r.fulfill({status:204,headers});requests.push(path);let d={ok:true},body;if(method==="POST"){body=r.request().postDataJSON();posts.push({path,body})}
  if(path==="/api/auth/session")d={authenticated:role!=="guest",user:{role,name:"Luis Teste",email:"owner@example.test"}};
@@ -39,7 +39,7 @@ async function setup(width,role="owner"){
 try {
 for(const width of [320,390,1440]){
  const {page,posts,requests}=await setup(width);page.on("dialog",d=>d.accept());
- await page.goto(origin+"/painel.html");await page.locator("#panelView").waitFor({state:"visible"});await page.waitForFunction(()=>document.getElementById("dashAccounts").textContent==="14");
+ await page.goto(origin+"/painel.html");try{await page.locator("#panelView").waitFor({state:"visible",timeout:10000})}catch(e){console.error("Panel startup",page.url(),await page.locator("#accessGuard").innerText().catch(()=>"no gate"),requests,errors);throw e}await page.waitForFunction(()=>document.getElementById("dashAccounts").textContent==="14");
  const check=async()=>{const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth-innerWidth,off:[...document.querySelectorAll("body *")].map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right,left:e.getBoundingClientRect().left})).filter(e=>e.right>innerWidth+1||e.left< -1).slice(0,15)}));if(overflow.width)console.log(overflow);assert.equal(overflow.width,0,"horizontal overflow")};
  const tab=async name=>{const direct=page.locator(`[data-tab="${name}"]:visible`);if(!await direct.count())await page.locator("#adminMoreTrigger").click();await page.locator(`[data-tab="${name}"]:visible`).first().click();await page.locator(`[data-view="${name}"]`).waitFor({state:"visible"});await check()};
  assert(!requests.includes("/api/owner/diagnostics"),"diagnostics should load only when opened");
