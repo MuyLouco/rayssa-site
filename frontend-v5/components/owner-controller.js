@@ -53,7 +53,7 @@ function setTab(name) {
 
 function bindNavigation() {
   $$('[data-tab]').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)))
-  $('[data-go]').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.go)))
+  $$('[data-go]').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.go)))
   window.addEventListener('hashchange', () => { const next = location.hash.slice(1); if(ownerAuthenticated && allowedTabs.has(next)) setTab(next) })
 }
 
