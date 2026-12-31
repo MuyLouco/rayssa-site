@@ -414,9 +414,9 @@ function requireOwner(req, res, next) {
 }
 
 
-function invokePublicControl(action, args = {}, timeoutMs = 10000) {
+function invokePublicControl(action, args = {}, timeoutMs = 10000, source = 'public-site') {
   return new Promise((resolve, reject) => {
-    const evt = bridge.event('control.invoke', { action, args }, 'public-site')
+    const evt = bridge.event('control.invoke', { action, args }, source)
     const delivered = bridge.toBots(evt)
     if (!delivered) return reject(new Error('Rayssa está offline.'))
     const timer = setTimeout(() => { pendingPublic.delete(evt.id); reject(new Error('Tempo de resposta esgotado.')) }, timeoutMs)
@@ -987,8 +987,8 @@ app.post('/api/owner/control', sameOrigin, requireOwner, siteLimiter, async (req
   if (encoded.length > 16_000) return res.status(413).json({ ok: false, error: 'args_too_large' })
 
   try {
-    const data = await invokePublicControl(action, args, 15000)
-    console.log(`[OWNER→BOT] control.invoke:${action} | result=ok`)
+    const data = await invokePublicControl(action, args, 15000, 'owner-panel')
+    if (action !== "call.player.list") console.log(`[OWNER→BOT] control.invoke:${action} | result=ok`)
     return res.json({ ok: true, action, data })
   } catch (err) {
     const detail = String(err?.message || err).slice(0, 300)

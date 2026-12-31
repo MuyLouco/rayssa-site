@@ -17,6 +17,7 @@ const diagReport={schemaVersion:1,diagnosticsVersion:2,generatedAt:new Date().to
  ],failures:[{file:"src/comandos/vip/pendente.js",status:"invalid_command"}],collisions:[{name:"tt",previous:"src/comandos/geral/midia/tiktok.js",current:"src/comandos/vip/pendente.js"}],collisionGroups:[{name:"tt",candidates:[{name:"tiktok",file:"src/comandos/geral/midia/tiktok.js"},{name:"pendente",file:"src/comandos/vip/pendente.js"}]}],suites:[{id:"zone-media",label:"Contrato de mídia Zone",status:"passed",tests:6,passed:6}],notRun:[{name:"pendente",scenario:"sem_argumento",error:"IMPORT_NOT_AVAILABLE"}]};
 async function setup(width,role="owner"){
  const page=await browser.newPage({viewport:{width,height:900}}),posts=[],requests=[];
+ let calls=[{token:"a".repeat(32),title:"Áudio de teste",groupName:"Grupo de teste",status:"playing",durationMs:60000,positionMs:12000,canPause:true,canResume:false,canSeek:true,canStop:true,updatedAt:Date.now()}];
  page.on("pageerror",e=>{errors.push(e.message);console.error("PAGE ERROR",e.stack)});
  await page.addInitScript(()=>{window.WebSocket=class {static OPEN=1;static CONNECTING=0;readyState=1;constructor(){setTimeout(()=>this.onopen?.(),0)}close(){this.readyState=3;this.onclose?.()}}});
  await page.route("**/*",async r=>{const u=new URL(r.request().url());if(u.origin===origin)return r.continue();if(u.hostname!=="api.rayssamd.shop")return r.abort();const method=r.request().method(),path=u.pathname,headers={"access-control-allow-origin":origin,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type"};if(method==="OPTIONS")return r.fulfill({status:204,headers});requests.push(path);let d={ok:true},body;if(method==="POST"){body=r.request().postDataJSON();posts.push({path,body})}
@@ -25,7 +26,7 @@ async function setup(width,role="owner"){
  else if(path==="/api/owner/dashboard")d=dashboard;
  else if(path==="/api/owner/diagnostics")d.report=diagReport;
  else if(path==="/api/owner/diagnostics/history")d.items=[{runId:"123",generatedAt:diagReport.generatedAt,commit:"fixture-commit",totals:diagReport.totals}];
- else if(path==="/api/owner/control"){let data={};if(body.action==="whatsapp.groups.list")data.groups=groups;else if(body.action==="rent.list")data.rents=[rent];else if(body.action==="rent.plans.list")data.plans=[{id:1,label:"30 dias",days:30,hours:720,price:25}];else if(body.action==="rent.history")data.history=[];d.data=data}
+ else if(path==="/api/owner/control"){let data={};if(body.action==="whatsapp.groups.list")data.groups=groups;else if(body.action==="rent.list")data.rents=[rent];else if(body.action==="rent.plans.list")data.plans=[{id:1,label:"30 dias",days:30,hours:720,price:25}];else if(body.action==="rent.history")data.history=[];else if(body.action==="call.player.list")data.calls=calls;else if(body.action==="call.player.control"){const {token,action,seconds}=body.args;assert.equal(token,"a".repeat(32));const cur=calls[0];if(action==="stop"){calls=[];data={stopped:true,token}}else{if(action==="pause")calls=[{...cur,status:"paused",canPause:false,canResume:true}];if(action==="resume")calls=[{...cur,status:"playing",canPause:true,canResume:false}];if(action==="skip")calls=[{...cur,positionMs:cur.positionMs+seconds*1000}];data.call=calls[0]}}d.data=data}
  else if(path==="/api/owner/wallets")d.accounts=[{email:"cliente@example.test",name:"Cliente Teste",balance:48.5}];
  else if(path==="/api/owner/wallets/cliente%40example.test"||path==="/api/owner/wallets/cliente@example.test")d={ok:true,profile:{displayName:"Cliente Teste"},wallet:{balance:48.5,ledger:[]}};
  else if(path==="/api/owner/wallets/adjust")d.wallet={balance:53.5,ledger:[]};
@@ -48,6 +49,13 @@ for(const width of [320,390,1440]){
  await page.getByRole("button",{name:"Limpar filtros"}).click();await page.getByLabel("Resultado",{exact:true}).selectOption("failed");await page.locator("#diag-command-list .diagCommand").filter({hasText:"ppp"}).locator("summary").click();await page.getByText("UNEXPECTED_RESPONSE",{exact:false}).first().waitFor();
  await page.getByLabel("Resultado",{exact:true}).selectOption("behavior_pending");await page.getByText("2 de 4 comandos").waitFor();await check();
  await page.reload();await page.getByRole("heading",{name:"Central de qualidade"}).waitFor();await page.getByText("Cenários planejados",{exact:true}).waitFor();assert(page.url().endsWith("#diagnostics"));await check();
+ assert(!posts.some(p=>p.body?.action==="call.player.list"),"player must stay idle while hidden");
+ await tab("call-player");const player=page.locator(".callPlayerSurface");await player.getByText("Áudio de teste",{exact:true}).waitFor();await player.getByText("0:12",{exact:true}).waitFor();await check();
+ await player.getByRole("button",{name:"Pausar áudio"}).click();await player.getByText("Pausada",{exact:true}).waitFor();await player.getByRole("button",{name:"Avançar 10 segundos"}).click();await player.getByText("0:22",{exact:true}).waitFor();await player.getByRole("button",{name:"Voltar 10 segundos"}).click();await player.getByText("0:12",{exact:true}).waitFor();
+ await player.getByRole("button",{name:"Retomar áudio"}).click();await player.getByText("Tocando",{exact:true}).waitFor();
+ await page.reload();await player.getByText("Áudio de teste",{exact:true}).waitFor();assert(page.url().endsWith("#call-player"));await check();
+ await player.getByRole("button",{name:"Encerrar call"}).click();await player.getByText("Nenhuma call de áudio ativa",{exact:true}).waitFor();
+ for(const action of ["pause","skip","resume","stop"])assert(posts.some(p=>p.body?.action==="call.player.control"&&p.body?.args?.action===action),action);
  await tab("overview");await check();await page.screenshot({path:"/tmp/rayssa-owner-"+width+".png",fullPage:true});
  await tab("groups");await page.locator("#refreshGroups").click();await page.locator("#groups button").first().click();await page.locator("#message").fill("Teste simulado");await page.locator("#send").click();await page.waitForFunction(()=>document.getElementById("message").value==="");
  await tab("rent");await page.locator("#rents button").first().click();await page.locator("#rentDialog").waitFor({state:"visible"});await page.locator('[data-days="15"]').click();await page.locator("#renewRent").click();await page.waitForFunction(()=>!document.getElementById("renewRent").disabled);
@@ -63,8 +71,8 @@ for(const width of [320,390,1440]){
  await page.locator("#ownerTheme").click();assert.equal(await page.locator(".ownerApp").evaluate(el=>el.classList.contains("dark")),false);await check();
  for(const action of ["whatsapp.groups.list","rent.list","rent.renew","rent.client.set","rent.owner.set","rent.move_group","rent.cancel","rent.plan.price_set"])assert(posts.some(p=>p.body?.action===action),action);
  for(const path of ["/api/owner/event","/api/owner/wallets/adjust","/api/owner/notifications/send","/api/owner/alerts/read","/api/owner/maintenance"])assert(posts.some(p=>p.path===path),path);
- console.log("OK",width,"8 módulos, diagnósticos, filtros, detalhes, hash e responsividade");await page.close();
+ console.log("OK",width,"9 módulos, diagnósticos, player call, controles, hash e responsividade");await page.close();
 }
-for(const role of ["guest","member"]){const {page,requests}=await setup(390,role);await page.goto(origin+"/painel.html#diagnostics");await page.waitForURL("**/inicio.html");assert(!requests.some(p=>p.startsWith("/api/owner/")));console.log("OK acesso negado:",role);await page.close()}
+for(const role of ["guest","member"]){const {page,requests}=await setup(390,role);await page.goto(origin+"/painel.html#call-player");await page.waitForURL("**/inicio.html");assert(!requests.some(p=>p.startsWith("/api/owner/")));console.log("OK acesso negado:",role);await page.close()}
 assert.deepEqual(errors,[]);
 }finally{await browser.close();server.kill()}

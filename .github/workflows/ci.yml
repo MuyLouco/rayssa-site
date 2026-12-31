@@ -43,3 +43,4 @@ jobs:
       - run: node --experimental-strip-types scripts/test-rent-expiry.mjs
       - run: npm test
       - run: node scripts/test-mobile-overview.mjs
+      - run: node scripts/test-owner.mjs

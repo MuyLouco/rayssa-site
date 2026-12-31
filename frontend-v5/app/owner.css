@@ -72,3 +72,35 @@
 @media(max-width:900px){.ownerApp .diagStats,.ownerApp .diagMiniTotals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.ownerApp .diagStats{gap:8px}.ownerApp .diagStat{padding:12px;gap:7px}.ownerApp .diagStat strong{font-size:27px}.ownerApp .diagStat small{font-size:11px}.ownerApp .diagTriage{grid-template-columns:minmax(0,1fr)}.ownerApp .diagBadge{font-size:10px;max-width:100px}.ownerApp .diagHistory{align-items:flex-start;flex-wrap:wrap}.ownerApp .diagCommand summary{padding:10px}.ownerApp .diagCategories button{padding:10px}.ownerApp .adminMoreSheet.open{max-height:calc(100dvh - 35px);overflow:auto;overscroll-behavior:contain}.ownerApp .ownerDockItem span{font-size:9.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}}
 @media(prefers-reduced-motion:reduce){.ownerApp .diagCommand summary>svg{transition:none}}
+
+/* Call player: measured transport state, no local audio or mock progress. */
+.ownerApp .callPlayerSurface{display:grid;gap:14px}
+.ownerApp .callPlayerCard{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px;display:grid;gap:18px;min-width:0}
+.ownerApp .callPlayerTop{display:flex;gap:13px;align-items:center;min-width:0}
+.ownerApp .callPlayerTop>div{flex:1;min-width:0}
+.ownerApp .callPlayerArtwork{display:grid;place-items:center;flex:none;width:66px;height:66px;color:var(--accent);background:var(--accent-soft);border-radius:11px;border:1px solid var(--line)}
+.ownerApp .callPlayerTop small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.ownerApp .callPlayerTop h3{font-size:18px;line-height:1.2;margin:4px 0 6px;overflow-wrap:anywhere}
+.ownerApp .callPlayerStatus{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:650;color:var(--muted)}
+.ownerApp .callPlayerStatus i{width:7px;height:7px;background:currentColor;border-radius:50%}
+.ownerApp .callPlayerStatus.playing{color:var(--green)}
+.ownerApp .callPlayerStatus.paused,.ownerApp .callPlayerStatus.waiting_peer{color:#9a631c}
+.ownerApp.dark .callPlayerStatus.paused,.ownerApp.dark .callPlayerStatus.waiting_peer{color:#edbc7c}
+.ownerApp .callPlayerStatus.error{color:#b13552}
+.ownerApp.dark .callPlayerStatus.error{color:#ef98ad}
+.ownerApp .callPlayerTimeline progress{width:100%;height:7px;accent-color:var(--accent);border-radius:7px;overflow:hidden;display:block}
+.ownerApp .callPlayerTimeline>div{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.ownerApp .callPlayerControls{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap}
+.ownerApp .callPlayerControl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:44px;min-height:48px;color:var(--ink);border-radius:7px;padding:3px 5px}
+.ownerApp .callPlayerControl:hover{background:var(--soft)}
+.ownerApp .callPlayerControl small{font-size:10px;color:var(--muted)}
+.ownerApp .callPlayerMain{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--bg)}
+.ownerApp .callPlayerStop{color:#b13552}.ownerApp.dark .callPlayerStop{color:#ef98ad}
+.ownerApp .callPlayerControls button:disabled{opacity:.35;cursor:not-allowed}
+.ownerApp .callPlayerEmpty{display:grid;justify-items:center;text-align:center;gap:9px;padding:23px 12px;color:var(--muted)}
+.ownerApp .callPlayerEmpty svg{color:var(--accent)}
+.ownerApp .callPlayerEmpty h3{font-size:16px;color:var(--ink)}
+.ownerApp .callPlayerEmpty p,.ownerApp .callPlayerNote{font-size:12px;color:var(--muted);line-height:1.5}
+.ownerApp .callPlayerEmpty code,.ownerApp .callPlayerNote code{color:var(--ink);font-weight:600}
+.ownerApp .callPlayerWarning{font-size:13px;line-height:1.4;padding:12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:360px){.ownerApp .callPlayerCard{padding:12px}.ownerApp .callPlayerArtwork{width:52px;height:52px}.ownerApp .callPlayerControls{gap:9px}}
