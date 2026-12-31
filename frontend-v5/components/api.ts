@@ -10,5 +10,5 @@ export async function api(path:string,body?:Data,signal?:AbortSignal):Promise<Da
 }
 export function deviceId(){try{let v=localStorage.getItem("rayssa_device_id");if(!v){v=crypto.randomUUID().replace(/-/g,"");localStorage.setItem("rayssa_device_id",v)}return v}catch{return ""}}
 export const money=(v:unknown)=>typeof v==="number"&&Number.isFinite(v)?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"—";
-export const date=(v:unknown)=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split("-").reverse().join("/"):v&&Number.isFinite(new Date(v as string).getTime())?new Date(v as string).toLocaleDateString("pt-BR"):"—";
+export {date} from "./date-format.mjs";
 export function invite(value:string){try{const url=new URL(value.trim().startsWith("http")?value.trim():"https://"+value.trim());if(url.protocol!=="https:"||url.hostname!=="chat.whatsapp.com"||!/^\/[A-Za-z0-9_-]{10,}$/.test(url.pathname))return "";return "https://chat.whatsapp.com"+url.pathname}catch{return ""}}

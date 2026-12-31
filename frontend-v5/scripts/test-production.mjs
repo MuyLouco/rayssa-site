@@ -18,7 +18,7 @@ for(const width of [390,1440,320]){
  else if(path==="/api/auth/google/status"){d={ok:true}}
  else if(path==="/api/status"){d.api="online";d.botConnected=true;}
  else if(path==="/api/member/subscriptions")d.rents=rows;
- else if(path==="/api/member/wallet")d.wallet={balance,ledger:[{id:1,type:"credito",amount:50,reason:"Recarga teste",createdAt:"2026-12-28"}]};
+ else if(path==="/api/member/wallet")d.wallet={balance,ledger:[{id:1,type:"credito",amount:50,reason:"Recarga teste",createdAt:Date.UTC(2026,11,28,15)/1000}]};
  else if(path==="/api/store/plans")d.plans=[{id:3,label:"30 dias",days:30,price:29.90},{id:4,label:"90 dias",days:90,price:99.90}];
  else if(path==="/api/store/vip-plans"){d.userPlans=[];d.groupPlans=[{id:5,label:"VIP 7 dias",days:7,price:5}]}
  else if(path==="/api/member/profile")d.profile={displayName:"Luis Teste",whatsappVerified:true,whatsapp:"5511999999999"};
@@ -39,7 +39,7 @@ for(const width of [390,1440,320]){
  await page.getByRole("heading",{name:"Acesse a Rayssa"}).waitFor();
  await page.getByLabel("E-mail",{exact:true}).fill("teste@example.test");await page.getByLabel("Senha",{exact:true}).fill("Teste123456789");
  await page.getByRole("button",{name:"Entrar",exact:true}).last().click();await page.getByRole("heading",{name:"Olá, Luis."}).waitFor();
- await page.getByText("Comunidade Ray",{exact:true}).waitFor();await page.getByText("R$ 48,50",{exact:true}).waitFor();
+ await page.getByText("Comunidade Ray",{exact:true}).waitFor();await page.getByText("R$ 48,50",{exact:true}).waitFor();await page.getByText("28/12/2026",{exact:true}).waitFor();assert.equal(await page.locator(".transaction").getByText("21/01/1970",{exact:true}).count(),0);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
  if(width!==320)await page.screenshot({path:"/tmp/nova-"+width+"-overview.png",fullPage:true});
  await page.getByText("Comunidade Ray",{exact:true}).click();await page.getByRole("dialog").waitFor();

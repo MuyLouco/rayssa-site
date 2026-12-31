@@ -39,6 +39,8 @@ jobs:
           cache-dependency-path: frontend-v5/package-lock.json
       - run: npm ci
       - run: npm run build
+      - run: node scripts/test-date-format.mjs
       - run: node --experimental-strip-types scripts/test-rent-expiry.mjs
       - run: npm test
       - run: node scripts/test-mobile-overview.mjs
+      - run: node scripts/test-owner.mjs
