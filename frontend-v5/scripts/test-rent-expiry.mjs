@@ -21,6 +21,8 @@ const cases=[
  [{expiresAt:"2030-01-10"},"Vence hoje","soon",0],
  [{expiresAt:"2030-01-09"},"Vencido","expired",-1],
  [{expiresAt:String(date(6))},"Faltam 6 dias","soon",6],
+ [{expiresAt:date(6)/1000},"Faltam 6 dias","soon",6],
+ [{expiresAt:String(date(-1)/1000)},"Vencido","expired",-1],
  [{infinite:true,expiresAt:date(-1)},"Sem vencimento","normal",null],
  [{expiresAt:"2030-02-31",remaining:"2 dias"},"Faltam 2 dias","soon",2],
  [{expiresAt:"inválido"},"Prazo não informado","unknown",null],

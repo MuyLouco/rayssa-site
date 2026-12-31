@@ -1,4 +1,5 @@
 import type {Data} from "./api";
+import {normalizeTimestamp} from "./date-format.mjs";
 
 type Tone="normal"|"soon"|"expired"|"unknown";
 export type RentExpiry={label:string;days:number|null;tone:Tone};
@@ -20,10 +21,9 @@ export function rentExpiry(g:Data,now=Date.now()):RentExpiry{
  if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)){
   const [y,m,d]=value.split("-").map(Number),date=new Date(Date.UTC(y,m-1,d));
   if(date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d)return fromDays(date.getTime()/DAY-today);
- }else if(typeof value==="number"&&value>0||typeof value==="string"&&value.trim()&&value!=="0"){
-  const stamp=typeof value==="string"&&/^\d+$/.test(value)?Number(value):value;
-  const end=new Date(stamp),ms=end.getTime();
-  if(Number.isFinite(ms)&&ms>0)return ms<=now?expired:fromDays(dayIndex(end)-today);
+ }else{
+  const ms=normalizeTimestamp(value);
+  if(ms!==null)return ms<=now?expired:fromDays(dayIndex(new Date(ms))-today);
  }
  const short=raw.replace(/^faltam?\s+/,"");
  if(short==="vence hoje")return fromDays(0);
