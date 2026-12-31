@@ -22,7 +22,7 @@
 @media(max-width:900px){.overviewLower{grid-template-columns:1fr}.overviewLower .bottomCards{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
 .workspaceContent{padding:23px 16px calc(88px + env(safe-area-inset-bottom,0px))}.workspaceHeader{height:61px}.eyebrow{font-size:9px;margin-bottom:5px}.sectionTitle{gap:14px}.sectionTitle .button{min-height:44px}.sectionTitle h1{font-size:32px}.metric{border-radius:10px}.metrics{gap:10px}.serviceMetric{min-height:90px}.workspaceFooter{margin-bottom:0}
-.mobileDock{position:fixed;z-index:18;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding:6px 5px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 20px #00000008}.mobileDock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;color:var(--muted);font-size:10px;padding:5px 2px;letter-spacing:0}.mobileDock button.active{color:var(--accent);font-weight:650}.mobileDock button.active:before{content:"";height:3px;width:21px;position:absolute;top:-6px;background:var(--accent);border-radius:0 0 3px 3px}
+.mobileDock{position:fixed;z-index:18;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding:6px 5px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 20px #00000008}.mobileDock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;color:var(--muted);font-size:10px;padding:5px 2px;letter-spacing:0}.mobileDock button.active{color:var(--accent);font-weight:650}.mobileDock button.active:before{content:"";height:3px;width:21px;position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--accent);border-radius:3px;pointer-events:none}
 .overviewLower .bottomCards{grid-template-columns:1fr;gap:10px}.filterBar{padding:12px;gap:7px}.sortField{padding:0 7px}.sortField svg{display:none}.filterTabs{padding-inline:12px}.authMethod{padding:13px}.resetSurface{align-items:flex-start;flex-direction:column;padding:16px}.toast{bottom:calc(79px + env(safe-area-inset-bottom,0px));}.modalShade{place-items:end center;padding:12px}.modal{width:100%;max-width:450px;border-radius:15px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));max-height:85dvh;overflow:auto}
 }
 .modalInput{display:block;width:100%;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);padding:11px;margin-top:6px;outline:none}.modalInput:focus{border-color:var(--accent)}.modalField{margin-top:13px}.modalBalance{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:7px;padding:11px;margin-top:15px;font-size:12px}.modalBalance span{color:var(--muted)}.modal .formError{color:#c14364;margin:9px 0 0;font-size:12px}.dark .modal .formError{color:#f2a0b8}.groupAvatar:not(.tone0):not(.tone1){background:var(--soft);color:var(--accent)}
@@ -255,7 +255,7 @@ html.reduceMotion *,html.reduceMotion *::before,html.reduceMotion *::after{anima
 .app .overviewReference .groupDays{font-size:12px;color:var(--ink)}
 .app .mobileDock{background:var(--panel);border-color:var(--line)}
 .app .mobileDock button.active{color:var(--accent)}
-@media(min-width:761px){.app .referenceMetrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.app .referenceConnection{grid-column:auto}.app .referenceMetric{min-height:132px;padding:19px}.app .overviewIntro{margin-bottom:26px}.app .overviewReference .surfaceHead{min-height:72px}.app .overviewReference{padding-top:38px}.app .referenceMetric .metricLabel{font-size:13px}.app .referenceMetric .metricLink{font-size:13px}}
+@media(min-width:761px){.app .referenceMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.app .referenceMetrics.hasConnectionIssue{grid-template-columns:repeat(3,minmax(0,1fr))}.app .referenceConnection{grid-column:auto}.app .referenceMetric{min-height:132px;padding:19px}.app .overviewIntro{margin-bottom:26px}.app .overviewReference .surfaceHead{min-height:72px}.app .overviewReference{padding-top:38px}.app .referenceMetric .metricLabel{font-size:13px}.app .referenceMetric .metricLink{font-size:13px}}
 @media(max-width:760px){.app .workspaceHeader{height:57px;padding:0 14px}.app .workspaceHeader .crumb{gap:6px;font-size:12px}.app .workspaceHeader .headerRight{gap:6px}.app .overviewReference{padding:23px 15px calc(86px + env(safe-area-inset-bottom,0px))}.app .overviewIntro h1{font-size:32px}.app .overviewIntro p{font-size:12px}.app .overviewIntro .button{height:42px}.app .referenceMetric strong{font-size:24px}.app .referenceConnection strong{font-size:22px}.app .mobileDock{padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px))}.app .mobileDock button{min-height:46px;font-size:10px;gap:4px}.app .mobileDock button svg{width:21px;height:21px}}
 @media(max-width:340px){.app .referenceMetric{padding:10px}.app .referenceMetric .metricLabel{font-size:10px;gap:5px}.app .referenceMetric strong{font-size:21px}}
 @media(max-width:760px){.app .overviewIntro{margin-bottom:17px}.app .overviewIntro .button{min-width:126px;padding-inline:16px;gap:8px}.app .overviewIntro p{margin-bottom:12px}.app .referenceMetrics{margin-bottom:15px}.app .overviewReference .surfaceHead{min-height:73px}}
@@ -345,3 +345,41 @@ html.reduceMotion *,html.reduceMotion *::before,html.reduceMotion *::after{anima
 .app .rentSummaryItem:focus-visible,.app .rentManageButton:focus-visible,.app .rentAction:focus-visible,.app .rentPlan:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
 @media(max-width:760px){.app .rentWorkspace{gap:14px}.app .rentCards{grid-template-columns:minmax(0,1fr)}.app .rentSummary{gap:6px}.app .rentSummaryItem{padding:10px;gap:7px}.app .rentSummaryItem strong{font-size:23px}.app .rentSummaryItem span{font-size:10px}.app .rentSummaryItem svg{width:15px;height:15px}.app dialog.rentDialog{padding:18px;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom,0px))}.app .rentCardHeader{padding:13px;gap:9px}.app .rentCardHeader h3{font-size:14px}}
 @media(max-width:360px){.app .rentSummaryItem{padding:8px}.app .rentCardHeader{flex-wrap:wrap}.app .rentCardHeader .rentBadge{margin-left:49px}.app .rentDetailHero{padding:12px;gap:8px}.app .rentCardDetails{padding:12px;gap:9px}}
+
+/* Mobile overview: readable expiration, compact health state and install offer. */
+.app{--expiry-warning:#80500e;--expiry-warning-bg:#fff1d8;--expiry-danger:#ad2447;--expiry-danger-bg:#fce8ee;--health-bg:#e5f5ed;--health-ink:#16633e}
+.app.dark{--expiry-warning:#f5c27d;--expiry-warning-bg:#402f20;--expiry-danger:#ff9eaf;--expiry-danger-bg:#482630;--health-bg:#1c3329;--health-ink:#a2e2bb}
+.app .overviewTopLine{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;width:100%;margin-bottom:7px}
+.app .overviewTopLine .eyebrow{margin:0}
+.app .connectionSeal{display:inline-flex;align-items:center;gap:5px;flex:none;border-radius:20px;padding:4px 8px;font-size:11px;line-height:1.25;font-weight:650;background:var(--health-bg);color:var(--health-ink)}
+.app .connectionSeal.checking{background:var(--soft);color:var(--muted)}
+.app .connectionSeal svg{flex:none}
+.app .overviewReference .groupDays{flex:0 1 auto;max-width:118px;min-width:0;text-align:right;white-space:normal;overflow-wrap:break-word;font-weight:630;line-height:1.3}
+.app .overviewReference .groupDays.soon,.app .groupDays.soon,.app .rentBadge.soon{color:var(--expiry-warning);background:var(--expiry-warning-bg)}
+.app .overviewReference .groupDays.expired,.app .groupDays.expired,.app .rentBadge.expired{color:var(--expiry-danger);background:var(--expiry-danger-bg)}
+.app .groupDays.soon,.app .groupDays.expired{border-radius:6px;padding:5px 7px}
+.app .groupExpiry.unknown,.app .overviewReference .groupDays.unknown,.app .rentBadge.unknown{color:var(--muted)}
+.app .groupExpiry.soon,.app .rentCardDetails .groupExpiry.soon{color:var(--expiry-warning)}
+.app .groupExpiry.expired,.app .rentCardDetails .groupExpiry.expired{color:var(--expiry-danger)}
+.app .rentDetailHero strong .groupExpiry{display:inline;font-size:inherit;color:inherit}
+.app .rentDetailHero strong .groupExpiry.soon{color:var(--expiry-warning)}
+.app .rentDetailHero strong .groupExpiry.expired{color:var(--expiry-danger)}
+.app .rentDetailHero strong .groupExpiry.unknown{color:var(--muted)}
+.app .rentBadge{max-width:145px;white-space:normal}
+.app .groupEmpty{text-align:center}
+.app .groupEmpty p{font-size:13px;max-width:280px;line-height:1.5}
+.app .groupEmpty .button{margin-top:5px}
+.app .pwaOffer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:13px 15px;margin-bottom:16px}
+.app .pwaOfferTop{display:flex;align-items:center;gap:10px;min-width:0}
+.app .pwaOfferIcon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:8px;color:var(--accent);background:var(--accent-soft)}
+.app .pwaOfferCopy{flex:1;min-width:0}
+.app .pwaOfferCopy b{display:block;font-size:13px;line-height:1.35}
+.app .pwaOfferCopy p,.app .pwaHelp{font-size:12px;color:var(--muted);line-height:1.45;margin-top:3px}
+.app .pwaDismiss{flex:none;width:38px;height:38px;border-color:transparent;color:var(--muted)}
+.app .pwaHelp{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--line)}
+@media(max-width:760px){
+ .app .overviewTopLine{justify-content:space-between}
+ .app .groupRow .groupDays{max-width:103px}
+ .app .pwaOffer{grid-template-columns:minmax(0,1fr);padding:12px}
+ .app .pwaOffer>.button{width:100%;min-height:42px}
+}

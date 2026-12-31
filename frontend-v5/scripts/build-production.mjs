@@ -5,6 +5,8 @@ import {createHash} from "node:crypto";
 const version=(process.env.GITHUB_SHA||createHash("sha256").update(String(Date.now())).digest("hex")).slice(0,12);
 const root=resolve(import.meta.dirname,".."),out=resolve(root,"publish");
 await mkdir(resolve(out,"fonts"),{recursive:true});
+// Include the existing PWA assets in the local/CI production preview.
+for(const name of ["manifest.webmanifest","sw.js","rayssa-app-192.png","rayssa-app-512.png","rayssa-badge-96.png"])await copyFile(resolve(root,"../public",name),resolve(out,name));
 await copyFile(resolve(root,"node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2"),resolve(out,"fonts/geist.woff2"));
 await copyFile(resolve(root,"node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"),resolve(out,"fonts/manrope.woff2"));
 await build({stdin:{contents:'import React from "react";import {createRoot} from "react-dom/client";import Rayssa from "./components/Rayssa";createRoot(document.getElementById("root")).render(<Rayssa/>);',resolveDir:root,loader:"tsx"},bundle:true,minify:true,jsx:"automatic",platform:"browser",format:"iife",define:{"process.env.NODE_ENV":'"production"'},outfile:resolve(out,"rayssa-v5.js")});

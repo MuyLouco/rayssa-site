@@ -6,22 +6,23 @@ const server=spawn("python3",["-m","http.server","8772","--bind","127.0.0.1","--
 const origin="http://127.0.0.1:8772";
 const browser=await chromium.launch({executablePath:await serverChromium.executablePath(),args:serverChromium.args,headless:true});
 let all=[];
+const dayOffset=days=>{const d=new Date();d.setDate(d.getDate()+days);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 try{
 for(const width of [390,1440,320]){
- const page=await browser.newPage({viewport:{width,height:900}});let signed=false;let balance=48.5;let rows=[{token:"test-token",groupName:"Comunidade Ray",memberCount:128,remaining:"7d",expiresAt:"2030-01-01",groupVip:{active:false}},{token:"test-token2",groupName:"Equipe Next",memberCount:42,remaining:"27 dias",expiresAt:"2030-02-01",groupVip:{active:true,label:"VIP 30 dias"}}];const posts=[];
+ const page=await browser.newPage({viewport:{width,height:900}});let signed=false;let balance=48.5;let rows=[{token:"test-token",groupName:"Comunidade Ray",memberCount:128,remaining:"7d",expiresAt:dayOffset(7),groupVip:{active:false}},{token:"test-token2",groupName:"Equipe Next",memberCount:42,remaining:"27 dias",expiresAt:dayOffset(27),groupVip:{active:true,label:"VIP 30 dias"}}];const posts=[];
  page.on("pageerror",e=>all.push(e.message));
  await page.route("**/*",async r=>{const u=new URL(r.request().url());if(u.origin===origin)return r.continue();if(u.hostname!=="api.rayssamd.shop")return r.abort();const method=r.request().method();const headers={"access-control-allow-origin":origin,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type"};if(method==="OPTIONS")return r.fulfill({status:204,headers});let d={ok:true};let status=200;const path=u.pathname;
  if(method==="POST")posts.push({path,body:r.request().postDataJSON()});
  if(path==="/api/auth/me"){if(signed)d.user={id:1,name:"Luis Teste",email:"teste@example.test",hasPassword:true};else{status=401;d={ok:false}}}
  else if(path==="/api/auth/login"){signed=true}
  else if(path==="/api/auth/google/status"){d={ok:true}}
- else if(path==="/api/status")d.botConnected=true;
+ else if(path==="/api/status"){d.api="online";d.botConnected=true;}
  else if(path==="/api/member/subscriptions")d.rents=rows;
  else if(path==="/api/member/wallet")d.wallet={balance,ledger:[{id:1,type:"credito",amount:50,reason:"Recarga teste",createdAt:"2026-12-28"}]};
  else if(path==="/api/store/plans")d.plans=[{id:3,label:"30 dias",days:30,price:29.90},{id:4,label:"90 dias",days:90,price:99.90}];
  else if(path==="/api/store/vip-plans"){d.userPlans=[];d.groupPlans=[{id:5,label:"VIP 7 dias",days:7,price:5}]}
  else if(path==="/api/member/profile")d.profile={displayName:"Luis Teste",whatsappVerified:true,whatsapp:"5511999999999"};
- else if(path==="/api/member/rent/renew"){rows=[{...rows[0],remaining:"48 dias"},rows[1]];balance=18.6}
+ else if(path==="/api/member/rent/renew"){rows=[{...rows[0],remaining:"48 dias",expiresAt:dayOffset(48)},rows[1]];balance=18.6}
  else if(path==="/api/store/vip/buy"){balance=13.6;rows=rows.map(g=>g.token===r.request().postDataJSON().rentToken?{...g,groupVip:{active:true,label:"VIP 7 dias"}}:g)}
  else if(path==="/api/member/rent/change-group"){rows=rows.map(g=>g.token===r.request().postDataJSON().rentToken?{...g,groupName:"Grupo transferido"}:g)}
  else if(path==="/api/member/rent/cancel"){rows=rows.filter(g=>g.token!==r.request().postDataJSON().rentToken)}
@@ -44,7 +45,7 @@ for(const width of [390,1440,320]){
  await page.getByText("Comunidade Ray",{exact:true}).click();await page.getByRole("dialog").waitFor();
  await page.getByRole("button",{name:/Renovar assinatura/}).click();
  const confirmRenew=page.getByRole("button",{name:"Confirmar renovação"});assert(await confirmRenew.isDisabled());await page.getByRole("radio",{name:/90 dias/}).check();assert(await confirmRenew.isDisabled());await page.getByText("Saldo insuficiente para este plano.").waitFor();await page.getByRole("radio",{name:/30 dias/}).check();await page.getByText("Saldo após pagamento").waitFor();await confirmRenew.click();await page.getByText("Assinatura renovada.").waitFor();await page.getByRole("button",{name:"Concluir"}).click();
- await page.getByText("48 dias",{exact:true}).waitFor();assert(posts.some(p=>p.path==="/api/member/rent/renew"));
+ await page.getByText("Faltam 48 dias",{exact:true}).waitFor();assert(posts.some(p=>p.path==="/api/member/rent/renew"));
  await page.getByRole("button",{name:"Gerenciar grupos"}).click();await page.getByRole("heading",{name:"Meus aluguéis"}).waitFor();
  const cards=page.locator(".rentCard");await page.waitForFunction(()=>document.querySelectorAll(".rentCard").length===2);
  await page.getByRole("button",{name:/VIP confirmado/}).click();assert.equal(await cards.count(),1);await cards.getByText("Equipe Next").waitFor();
@@ -64,7 +65,7 @@ for(const width of [390,1440,320]){
  await page.getByRole("button",{name:"Carteira",exact:true}).first().click();await page.getByRole("heading",{name:"Carteira"}).waitFor();
  await page.getByRole("button",{name:"Adicionar saldo"}).click();await page.getByRole("button",{name:"Gerar Pix"}).click();await page.getByText("Recarga confirmada.").waitFor();await page.getByRole("button",{name:"Concluir"}).click();
  await page.getByRole("button",{name:"Alternar tema"}).click();assert.equal(await page.locator("main").getAttribute("data-theme"),"light");
- await page.goto(origin+"/membro.html#assinaturas");await page.getByRole("heading",{name:"Meus grupos",exact:true}).waitFor();await page.goto(origin+"/membro.html");await page.getByRole("heading",{name:"Olá, Luis."}).waitFor();assert.equal(await page.locator(".referenceMetric").count(),3);await page.goto(origin+"/index.html");await page.getByRole("heading",{name:"Olá, Luis."}).waitFor();
+ await page.goto(origin+"/membro.html#assinaturas");await page.getByRole("heading",{name:"Meus grupos",exact:true}).waitFor();await page.goto(origin+"/membro.html");await page.getByRole("heading",{name:"Olá, Luis."}).waitFor();await page.locator(".connectionSeal.operational").waitFor();assert.equal(await page.locator(".referenceMetric").count(),2);await page.goto(origin+"/index.html");await page.getByRole("heading",{name:"Olá, Luis."}).waitFor();
  console.log("OK",width,"login, grupos, filtros, renovação, saldo insuficiente, VIP, troca, cancelamento, recarga e temas (API simulada)");await page.close();
 }
 assert.deepEqual(all,[]);
