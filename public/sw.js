@@ -1,5 +1,12 @@
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+// Never cache pages or version metadata in the installed app.
+self.addEventListener('fetch',event=>{
+  const request=event.request,url=new URL(request.url);
+  if(request.method!=='GET'||url.origin!==self.location.origin)return;
+  const mutable=request.mode==='navigate'||url.pathname==='/rayssa-version.json'||url.pathname==='/rayssa-release-check.js'||/^\/(?:rayssa-v5\.(?:js|css)|rayssa-owner-v5\.(?:js|css)|painel(?:-[a-f0-9]+)?\.js|manifest\.webmanifest)$/.test(url.pathname);
+  if(mutable)event.respondWith(fetch(request,{cache:'no-store'}));
+});
 self.addEventListener('push',event=>{
   let d={};try{d=event.data?.json()||{}}catch{try{d={body:event.data?.text()||''}}catch{}}
   const title=d.title||'Rayssa MD';
