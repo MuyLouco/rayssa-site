@@ -34,7 +34,8 @@ jobs:
           node scripts/build-production.mjs
           npm test
           node scripts/test-owner.mjs
-          cp -R publish/. ../public/
+          node scripts/test-mobile-overview.mjs
+          node scripts/test-release.mjs
       - name: Publicar arquivos do site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -45,3 +46,6 @@ jobs:
             exit 1
           fi
           npx --yes wrangler@4 deploy --config site-deploy/wrangler.toml
+      - name: Confirmar release no domínio real
+        working-directory: frontend-v5
+        run: node scripts/check-live-release.mjs
