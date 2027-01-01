@@ -44,3 +44,4 @@ jobs:
       - run: npm test
       - run: node scripts/test-mobile-overview.mjs
       - run: node scripts/test-owner.mjs
+      - run: node scripts/test-release.mjs
