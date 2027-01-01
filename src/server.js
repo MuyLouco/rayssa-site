@@ -590,6 +590,12 @@ function memberPhoneForWallet(email){
   const st=readState(), p=memberProfile(st,email), phone=String(p?.whatsapp||'').replace(/\D/g,'').slice(0,15)
   return phone.length>=10 && Number(p?.whatsappVerifiedAt||0)>0 ? phone : ''
 }
+function ledgerTimestamp(value){
+  const n=Number(value);
+  if(!Number.isFinite(n)||n<=0)return null;
+  const ms=n<100_000_000_000?n*1000:n;
+  return ms>=Date.UTC(2000,0,1)&&Number.isFinite(new Date(ms).getTime())?ms:null;
+}
 function walletFromBot(data){
   const rows=Array.isArray(data?.transactions)?data.transactions:[]
   return {
@@ -597,7 +603,7 @@ function walletFromBot(data){
     ledger:rows.map(x=>{
       const amount=Number(x?.amount||0), raw=String(x?.type||'').toLowerCase()
       const debit=amount<0 || /deb|saida|saída|retirada|compra/.test(raw)
-      return {id:String(x?.id??''),type:debit?'debito':'credito',amount:Math.abs(amount),reason:String(x?.description||'Movimentação'),createdAt:Number(x?.createdAt||Date.now()),by:''}
+      return {id:String(x?.id??''),type:debit?'debito':'credito',amount:Math.abs(amount),reason:String(x?.description||'Movimentação'),createdAt:ledgerTimestamp(x?.createdAt),by:''}
     }).slice(0,120)
   }
 }
@@ -648,12 +654,20 @@ app.post('/api/store/wallet-purchase', sameOrigin, requireMember, checkoutLimite
   let plans=storePlansCache.plans
   if(!plans.length||Date.now()-storePlansCache.at>STORE_PLANS_CACHE_MS){try{const d=await invokePublicControl('rent.plans.list',{},10000);plans=Array.isArray(d?.plans)?d.plans.map(p=>({id:Number(p.id),days:Number(p.days),label:String(p.label||''),price:Number(p.price)})):[];storePlansCache={plans,at:Date.now()}}catch{}}
   const plan=plans.find(p=>p.id===planId); if(!plan)return res.status(404).json({ok:false,error:'plan_not_found'})
-  const orderId=`wallet_${crypto.randomUUID()}`
+  // Uma repetição da mesma solicitação não cria um novo débito.
+  const clientRequestId=String(req.body?.requestId||'').trim()
+  if(clientRequestId&&!/^[A-Za-z0-9_-]{16,80}$/.test(clientRequestId))return res.status(400).json({ok:false,error:'invalid_request_id'})
+  const orderId=clientRequestId?`wallet_${crypto.createHash('sha256').update(email+':'+clientRequestId).digest('hex')}`:`wallet_${crypto.randomUUID()}`
+  const previous=(readState().orders||[]).find(x=>x.paymentId===orderId&&normEmail(x.email)===email)
+  if(previous){
+    if(Number(previous.planId)!==planId)return res.status(409).json({ok:false,error:'purchase_already_processed',detail:'Esta solicitação já corresponde a outra compra. Abra uma nova solicitação.'})
+    return res.json({ok:true,orderId,groupName:previous.groupName||'',expiresAt:Number(previous.expiresAt||0),days:Number(previous.plan?.days||0),renewed:!!previous.renewed,alreadyActive:true})
+  }
   try{
     const data=await invokePublicControl('member.store.buy_balance',{planId,inviteLink:invite.url,phone,orderId},30000)
     mutateState(st=>{st.orders ||= [];st.orders.unshift({checkoutRef:orderId,paymentId:orderId,planId,email,deviceId,status:'ativo',createdAt:Date.now(),paidAt:Date.now(),activatedAt:Date.now(),paymentMethod:'saldo',phone,groupName:String(data?.groupName||''),expiresAt:Number(data?.expiresAt||0),renewed:!!data?.renewed,plan});st.orders=st.orders.slice(0,1000);return st})
-    if(deviceId) await createNotification({title:'Compra concluída',body:`${plan.label||plan.days+' dias'} ativado${data?.groupName?` em ${data.groupName}`:''}.`,deviceId,type:'pagamento',url:'/membro.html#pagamentos'})
-    createOwnerAlert({title:data?.renewed?'Aluguel renovado':'Novo aluguel',body:`${req.memberSession.user.name||email} ${data?.renewed?'renovou':'ativou'} ${plan.label}${data?.groupName?` em ${data.groupName}`:''} usando saldo.`,type:'aluguel',email})
+    if(deviceId) { try { await createNotification({title:'Compra concluída',body:`${plan.label||plan.days+' dias'} ativado${data?.groupName?` em ${data.groupName}`:''}.`,deviceId,type:'pagamento',url:'/membro.html#pagamentos'}) } catch(e) { console.warn('[WALLET PURCHASE] falha na notificação',e?.message||e) } }
+    try { createOwnerAlert({title:data?.renewed?'Aluguel renovado':'Novo aluguel',body:`${req.memberSession.user.name||email} ${data?.renewed?'renovou':'ativou'} ${plan.label}${data?.groupName?` em ${data.groupName}`:''} usando saldo.`,type:'aluguel',email}) } catch(e) { console.warn('[WALLET PURCHASE] falha no alerta',e?.message||e) }
     return res.json({ok:true,orderId,groupName:data?.groupName||'',expiresAt:Number(data?.expiresAt||0),days:Number(data?.plan?.days||plan.days||0),renewed:!!data?.renewed,wallet:{balance:Number(data?.balance||0),updatedAt:Date.now(),ledger:[]}})
   }catch(e){
     const msg=String(e.message||e), insufficient=/saldo\s+insuficiente|insufficient/i.test(msg)
