@@ -15,7 +15,9 @@ export function normalizeTimestamp(value) {
   } else {
     return null;
   }
-  return Number.isFinite(ms)&&ms>0&&Number.isFinite(new Date(ms).getTime())?ms:null;
+  // A Rayssa não possui movimentações anteriores ao ano 2000. Não inventar 1970
+  // (timestamp truncado, 0, formato incorreto) nem substituir por data de hoje.
+  return Number.isFinite(ms)&&ms>=Date.UTC(2000,0,1)&&Number.isFinite(new Date(ms).getTime())?ms:null;
 }
 
 /** @param {unknown} value */
@@ -23,7 +25,7 @@ export function date(value) {
   if (typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     const [year,month,day]=value.split("-").map(Number);
     const check=new Date(Date.UTC(year,month-1,day));
-    return check.getUTCFullYear()===year&&check.getUTCMonth()===month-1&&check.getUTCDate()===day?value.split("-").reverse().join("/"):"—";
+    return year>=2000&&check.getUTCFullYear()===year&&check.getUTCMonth()===month-1&&check.getUTCDate()===day?value.split("-").reverse().join("/"):"—";
   }
   const ms=normalizeTimestamp(value);
   return ms===null?"—":new Date(ms).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
