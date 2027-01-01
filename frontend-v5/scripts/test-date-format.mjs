@@ -5,7 +5,7 @@ for(const v of [noon,noon/1000,String(noon),String(noon/1000),new Date(noon).toI
  assert.equal(normalizeTimestamp(v),noon);
  assert.equal(date(v),"30/12/2026");
 }
-for(const v of [null,undefined,0,"0","",false,true,NaN,Infinity,-1,"invalid","2026-02-30","99999999999999999999"]){
+for(const v of [null,undefined,0,"0","",false,true,NaN,Infinity,-1,1800000,180000000,"1970-01-21","1970-01-21T08:00:00Z","invalid","2026-02-30","99999999999999999999"]){
  assert.equal(date(v),"—");
 }
 assert.equal(date("2026-01-06"),"06/01/2026");
