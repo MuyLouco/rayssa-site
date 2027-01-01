@@ -43,8 +43,8 @@ for(const width of [320,390,1440]){
  await page.goto(origin+"/painel.html");try{await page.locator("#panelView").waitFor({state:"visible",timeout:10000})}catch(e){console.error("Panel startup",page.url(),await page.locator("#accessGuard").innerText().catch(()=>"no gate"),requests,errors);throw e}await page.waitForFunction(()=>document.getElementById("dashAccounts").textContent==="14");
  const check=async()=>{const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth-innerWidth,off:[...document.querySelectorAll("body *")].map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right,left:e.getBoundingClientRect().left})).filter(e=>e.right>innerWidth+1||e.left< -1).slice(0,15)}));if(overflow.width)console.log(overflow);assert.equal(overflow.width,0,"horizontal overflow")};
  const tab=async name=>{const direct=page.locator(`[data-tab="${name}"]:visible`);if(!await direct.count())await page.locator("#adminMoreTrigger").click();await page.locator(`[data-tab="${name}"]:visible`).first().click();await page.locator(`[data-view="${name}"]`).waitFor({state:"visible"});await check()};
+ assert.equal(await page.locator('[data-view="lab"],[data-tab="lab"],[data-go="lab"]').count(),0);
  assert(!requests.includes("/api/owner/diagnostics"),"diagnostics should load only when opened");
- await tab("lab");const beforeLab=posts.length;await page.getByRole("button",{name:"Verificar agora"}).click();await page.locator(".labCheckGrid").getByText("Atualizado",{exact:true}).waitFor();await page.locator(".labCheckGrid").getByText("Conectado",{exact:true}).waitFor();assert.equal(posts.length,beforeLab);await check();
  await tab("diagnostics");await page.getByText("Cenários planejados",{exact:true}).waitFor();assert(requests.includes("/api/owner/diagnostics"));
  const sections=page.locator(".diagSections");await sections.getByRole("button",{name:"Integrações",exact:true}).click();await page.getByText("Contrato de mídia Zone",{exact:true}).waitFor();await check();await sections.getByRole("button",{name:"Comandos",exact:true}).click();await check();
  await page.getByLabel("Buscar comando ou alias").fill("tiktok");await page.locator(".diagCommand").filter({hasText:"tiktok"}).first().locator("summary").click();await page.getByText("Entrega de mídia simulada",{exact:true}).waitFor();await page.locator(".diagCommandDetail").getByText("Validação",{exact:true}).waitFor();const [download]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"CSV",exact:true}).click()]);assert.equal(download.suggestedFilename(),"rayssa-comandos.csv");
@@ -73,8 +73,8 @@ for(const width of [320,390,1440]){
  await page.locator("#ownerTheme").click();assert.equal(await page.locator(".ownerApp").evaluate(el=>el.classList.contains("dark")),false);await check();
  for(const action of ["whatsapp.groups.list","rent.list","rent.renew","rent.client.set","rent.owner.set","rent.move_group","rent.cancel","rent.plan.price_set"])assert(posts.some(p=>p.body?.action===action),action);
  for(const path of ["/api/owner/event","/api/owner/wallets/adjust","/api/owner/notifications/send","/api/owner/alerts/read","/api/owner/maintenance"])assert(posts.some(p=>p.path===path),path);
- console.log("OK",width,"10 módulos, Lab, diagnósticos, player call, controles, hash e responsividade");await page.close();
+ console.log("OK",width,"9 módulos, diagnósticos, player call, controles, hash e responsividade");await page.close();
 }
-for(const role of ["guest","member"]){const {page,requests}=await setup(390,role);await page.goto(origin+"/painel.html#lab");await page.waitForURL("**/inicio.html");assert(!requests.some(p=>p.startsWith("/api/owner/")));console.log("OK acesso negado:",role);await page.close()}
+for(const role of ["guest","member"]){const {page,requests}=await setup(390,role);await page.goto(origin+"/painel.html#call-player");await page.waitForURL("**/inicio.html");assert(!requests.some(p=>p.startsWith("/api/owner/")));console.log("OK acesso negado:",role);await page.close()}
 assert.deepEqual(errors,[]);
 }finally{await browser.close();server.kill()}
