@@ -286,11 +286,14 @@ function rentStatusClass(r) {
   return 'active'
 }
 
-function fmtDate(ms) {
-  const n = Number(ms || 0)
-  if (!n) return '—'
-  try { return new Date(n).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }) }
-  catch { return '—' }
+function fmtDate(value) {
+  let ms
+  if(typeof value==='number'||(typeof value==='string'&&/^\d+(?:\.\d+)?$/.test(value.trim()))){
+    const n=Number(value); ms=n<100_000_000_000?n*1000:n
+  } else if(typeof value==='string'&&/^\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}/.test(value.trim())) ms=Date.parse(value)
+  else return '—'
+  if(!Number.isFinite(ms)||ms<Date.UTC(2000,0,1)||!Number.isFinite(new Date(ms).getTime()))return '—'
+  return new Date(ms).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})
 }
 
 function updateRentSummary(summary = {}) {
@@ -600,7 +603,7 @@ async function openCustomer(email){
     $('#walletCustomerName').textContent=d.profile?.displayName||email;$('#walletCustomerEmail').textContent=email;$('#walletAdminBalance').textContent=fmtMoney(d.wallet?.balance||0);renderWalletAdminHistory(d.wallet?.ledger||[]);card?.scrollIntoView({behavior:'smooth',block:'start'})
   }catch(e){log(e.message,'bad')}
 }
-function renderWalletAdminHistory(rows){const box=$('#walletAdminHistory');if(!box)return;box.innerHTML=rows.length?rows.slice(0,30).map(x=>`<div class="walletAdminRow"><span class="${x.type==='debito'?'debit':'credit'}">${x.type==='debito'?'−':'+'}</span><div><b>${escapeHtml(x.reason||'Ajuste')}</b><small>${new Date(x.createdAt).toLocaleString('pt-BR')}</small></div><strong>${x.type==='debito'?'-':'+'}${fmtMoney(Math.abs(x.amount||0))}</strong></div>`).join(''):'<div class="emptyState"><b>Sem movimentações.</b></div>'}
+function renderWalletAdminHistory(rows){const box=$('#walletAdminHistory');if(!box)return;box.innerHTML=rows.length?rows.slice(0,30).map(x=>`<div class="walletAdminRow"><span class="${x.type==='debito'?'debit':'credit'}">${x.type==='debito'?'−':'+'}</span><div><b>${escapeHtml(x.reason||'Ajuste')}</b><small>${fmtDate(x.createdAt)}</small></div><strong>${x.type==='debito'?'-':'+'}${fmtMoney(Math.abs(x.amount||0))}</strong></div>`).join(''):'<div class="emptyState"><b>Sem movimentações.</b></div>'}
 $('#refreshCustomers')?.addEventListener('click',loadCustomers)
 let customerSearchTimer=null
 $('#customerSearch')?.addEventListener('input',()=>{clearTimeout(customerSearchTimer);customerSearchTimer=setTimeout(loadCustomers,250)})
@@ -623,7 +626,7 @@ $('#walletAdjustSubmit')?.addEventListener('click',async()=>{
 })
 
 
-async function loadOwnerAlerts(){const box=$('#ownerAlertList');if(!box)return;box.innerHTML='<div class="muted">Carregando eventos…</div>';try{const r=await apiFetch('/api/owner/alerts',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha');const items=d.items||[];box.innerHTML=items.length?items.map(x=>`<article class="ownerAlertItem ${x.read?'':'unread'}"><span></span><div><small>${escapePanel(String(x.type||'EVENTO').toUpperCase())}</small><b>${escapePanel(x.title)}</b><p>${escapePanel(x.body)}</p></div><time>${new Date(x.createdAt).toLocaleString('pt-BR')}</time></article>`).join(''):'<div class="muted">Nenhum evento recente.</div>'}catch{box.innerHTML='<div class="muted">Não foi possível carregar os eventos.</div>'}}
+async function loadOwnerAlerts(){const box=$('#ownerAlertList');if(!box)return;box.innerHTML='<div class="muted">Carregando eventos…</div>';try{const r=await apiFetch('/api/owner/alerts',{credentials:'same-origin',cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw new Error('Falha');const items=d.items||[];box.innerHTML=items.length?items.map(x=>`<article class="ownerAlertItem ${x.read?'':'unread'}"><span></span><div><small>${escapePanel(String(x.type||'EVENTO').toUpperCase())}</small><b>${escapePanel(x.title)}</b><p>${escapePanel(x.body)}</p></div><time>${fmtDate(x.createdAt)}</time></article>`).join(''):'<div class="muted">Nenhum evento recente.</div>'}catch{box.innerHTML='<div class="muted">Não foi possível carregar os eventos.</div>'}}
 function escapePanel(v=''){const d=document.createElement('div');d.textContent=String(v);return d.innerHTML}
 $('#markOwnerAlertsRead')?.addEventListener('click',async()=>{try{await apiFetch('/api/owner/alerts/read',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:'{}'});loadOwnerAlerts()}catch{}})
 
