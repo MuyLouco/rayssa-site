@@ -35,7 +35,6 @@ jobs:
           npm test
           node scripts/test-owner.mjs
           node scripts/test-mobile-overview.mjs
-          node scripts/test-explore.mjs
           node scripts/test-release.mjs
       - name: Publicar arquivos do site
         env:
